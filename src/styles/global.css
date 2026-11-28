@@ -188,6 +188,12 @@ summary:focus-visible,
   outline-offset: 2px;
 }
 
+/* Skip-link target: receives focus so the next Tab starts inside main,
+   but it is a landmark, not a control, so it gets no ring. */
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--oc-background); }

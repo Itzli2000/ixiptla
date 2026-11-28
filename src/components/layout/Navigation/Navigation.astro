@@ -87,14 +87,13 @@ const isActive = (route: string) => Astro.url.pathname === route;
       <LanguageSwitcher />
 
       <button
-        class="lg:hidden sidenav-toggle p-2 text-stone-500 hover:text-(--oc-primary) transition-colors"
+        class="lg:hidden sidenav-toggle inline-flex items-center justify-center size-11 text-stone-500 hover:text-(--oc-primary) transition-colors"
         type="button"
         aria-label={t("navigation.menuToggle")}
         aria-expanded="false"
         aria-controls="mobile-sidenav"
       >
-        <!-- mb-1.5 keeps the 46px button height the icon-font glyph had -->
-        <Icon name="mdi:menu" class="block w-6 h-6 mb-1.5" aria-hidden="true" />
+        <Icon name="mdi:menu" class="block w-6 h-6" aria-hidden="true" />
       </button>
     </div>
   </div>

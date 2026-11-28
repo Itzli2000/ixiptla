@@ -8,19 +8,42 @@ const currentPath = Astro.url.pathname;
 const t = useTranslations(lang);
 
 const otherLang: Language = lang === "en" ? "es" : "en";
-const otherLangPath = currentPath.replace(new RegExp(`^/${lang}`), `/${otherLang}`);
-const otherLangLabel = lang === "en" ? "Español" : "English";
+// trailingSlash: "never"
+const otherLangPath =
+  currentPath.replace(new RegExp(`^/${lang}(?=/|$)`), `/${otherLang}`).replace(/(.)\/+$/, "$1");
 const otherLangCode = otherLang.toUpperCase();
 ---
 
 <div class="language-switcher" role="navigation" aria-label={t("navigation.languageSwitcher")}>
   <a
     href={otherLangPath}
-    class="px-2 py-1 bg-dark text-light hover:bg-secondary hover:text-dark rounded transition-colors duration-300"
-    aria-label={`${otherLangCode} – ${otherLangLabel}`}
+    class="language-switcher-link max-lg:inline-flex max-lg:items-center max-lg:justify-center max-lg:min-w-11 max-lg:min-h-11 px-2 py-1 bg-dark text-light hover:bg-secondary hover:text-dark rounded transition-colors duration-300"
+    aria-label={`${otherLangCode} – ${t("navigation.switchLanguage")}`}
     hreflang={otherLang}
-    lang={otherLang}
+    data-base-href={otherLangPath}
   >
     {otherLangCode}
   </a>
 </div>
+
+<script>
+  // The site is static, so the query string (e.g. ?culture=) and hash only
+  // exist in the browser: carry them over to the other language. Filters
+  // update the URL with history.replaceState (no event), so the href is also
+  // refreshed right when the link is used.
+  function withCurrentQuery(link: HTMLAnchorElement): void {
+    const base = link.dataset.baseHref;
+    if (base) link.href = base + window.location.search + window.location.hash;
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    document
+      .querySelectorAll<HTMLAnchorElement>(".language-switcher-link")
+      .forEach((link) => {
+        withCurrentQuery(link);
+        for (const type of ["pointerdown", "focus", "click"]) {
+          link.addEventListener(type, () => withCurrentQuery(link));
+        }
+      });
+  });
+</script>
