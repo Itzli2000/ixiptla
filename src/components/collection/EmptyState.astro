@@ -30,8 +30,8 @@ const getContent = () => {
         description: hasFilters 
           ? t("collection.empty.description")
           : t("collection.empty.noFilters"),
-        action: hasFilters ? t("collection.empty.action") : t("collection.empty.exploreAll"),
-        actionEvent: hasFilters ? "clearAllFilters" : "showAllArtifacts"
+        action: t("collection.empty.clearAll"),
+        actionEvent: "clearAllFilters"
       };
     case "no-artifacts":
       return {
@@ -107,7 +107,7 @@ const content = getContent();
     <div class="empty-state-actions">
       <button 
         class="btn btn-outline btn-primary action-button"
-        onclick={`window.dispatchEvent(new CustomEvent('${content.actionEvent}'))`}
+        onclick={`document.dispatchEvent(new CustomEvent('${content.actionEvent}'))`}
         aria-label={content.action}
       >
         {content.action}

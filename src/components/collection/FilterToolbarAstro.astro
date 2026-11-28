@@ -88,7 +88,7 @@ const materials = [...new Set(artifacts
           data-filter="period"
           aria-label={`Filter by ${t("collection.filters.period")}`}
         >
-          <option value="all">{t("collection.cultures.all")}</option>
+          <option value="all">{t("collection.filters.allPeriods")}</option>
           {periods.map((period) => (
             <option value={period.toLowerCase()}>
               {period}
@@ -108,7 +108,7 @@ const materials = [...new Set(artifacts
           data-filter="material"
           aria-label={`Filter by ${t("collection.filters.material")}`}
         >
-          <option value="all">{t("collection.cultures.all")}</option>
+          <option value="all">{t("collection.filters.allMaterials")}</option>
           {materials.map((material) => (
             <option value={material?.toLowerCase() || ''}>
               {material}
