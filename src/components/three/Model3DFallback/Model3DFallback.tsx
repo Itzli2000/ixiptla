@@ -23,6 +23,8 @@ export function Model3DFallback({
       if (!prefersReducedMotion) {
         meshRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1;
         meshRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.3) * 0.05;
+        // frameloop="demand": keep this idle animation running only while the fallback is shown
+        state.invalidate();
       }
       const scaleFactor = hovered ? 1.05 : 1;
       meshRef.current.scale.setScalar(scaleFactor);

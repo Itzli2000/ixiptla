@@ -3,7 +3,8 @@ import { Icon } from 'astro-icon/components';
 import { useTranslations } from "../../i18n/utils";
 import es from "../../i18n/languages/es.json";
 import en from "../../i18n/languages/en.json";
-import { Scene3D } from "../three/Scene3D/Scene3D";
+import { Scene3DLauncher } from "../three/Scene3DLauncher/Scene3DLauncher";
+import { getViewerStrings } from "../three/viewerStrings";
 import { getCollectionStats } from "../../utils/cultures";
 
 interface Props {
@@ -15,6 +16,7 @@ const t = useTranslations(lang);
 const translations = lang === 'es' ? es : en;
 const technologyFeatures = translations.home.technology.features;
 const stats = await getCollectionStats(lang);
+const viewerStrings = getViewerStrings(t, lang);
 ---
 
 <section
@@ -49,11 +51,14 @@ const stats = await getCollectionStats(lang);
     <!-- Right: Tech demo -->
     <div class="relative bg-(--oc-surface-container-high) p-8 flex flex-col items-center">
       <div class="w-full aspect-video bg-(--oc-surface-container-lowest) relative overflow-hidden mb-8">
-        <Scene3D
+        <Scene3DLauncher
           client:visible
           modelPath="/images/models/colibri.glb"
-          lang={lang}
+          strings={viewerStrings}
           initialModelScale={[3, 3, 3]}
+          posterSrc="/images/colibri.png"
+          posterAlt={t("home.technology.demo.title")}
+          buttonLabel={t("artifact.explore3D")}
         />
       </div>
       <div class="grid grid-cols-3 gap-4 w-full">
