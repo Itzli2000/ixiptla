@@ -13,14 +13,24 @@ All commands are run from the root of the project:
 | `yarn build` | Builds production site to `./dist/` |
 | `yarn preview` | Previews build locally before deployment |
 
-### Releases
+### Release Management
 
-Releases use the globally installed `release-cli` (pnpm global; not a repo script). It runs branch → version → changelog → commit → push → PR, and is a dry run unless `-x` is passed:
+Releases use the globally installed `release-cli` (pnpm global, `~/Library/pnpm/release-cli`; source in `factorai-libs/packages/release-cli`). The old `scripts/prepare-release.js` was removed on purpose: do not reintroduce it.
 
-```bash
-release-cli release --type <patch|minor|major> --issue-id IXIPTLA-<n> --base-branch <branch>        # dry run
-release-cli release --type <patch|minor|major> --issue-id IXIPTLA-<n> --base-branch <branch> -x     # execute
-```
+1. Feature branch → PR to `develop` (merge commit, not squash).
+2. Review `develop` on its Vercel deploy (`preview.ixiptla.com`, protected; use a Vercel share link for QA).
+3. From an up-to-date `develop`, run `release-cli` as a dry run first, then the same command with `-x`:
+
+   ```bash
+   release-cli release --type <patch|minor|major> --issue-id IXIPTLA-<NNN> --base-branch develop
+   release-cli release --type <patch|minor|major> --issue-id IXIPTLA-<NNN> --base-branch develop -x
+   ```
+
+   It creates `release/<type>-<issueId>`, bumps `package.json`, updates `CHANGELOG.md`, commits `chore(release): ixiptla@<version>`, pushes and opens the PR to `main`.
+4. Merge the release PR to `main` (merge commit). Vercel deploys production (`ixiptla.com`).
+5. Create the GitHub release `vX.Y.Z` on the `main` merge commit, with notes generated from the previous tag, marked as latest (`release-cli` does not create tags or releases).
+
+Commits and PRs in this repo carry no AI attribution trailers.
 
 ## Architecture Overview
 
