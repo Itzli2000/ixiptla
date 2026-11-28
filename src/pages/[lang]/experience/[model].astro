@@ -9,6 +9,7 @@ import {
 } from "../../../data/models";
 import type { Language } from "../../../types";
 import { Icon } from "astro-icon/components";
+import { getViewerStrings } from "../../../components/three/viewerStrings";
 
 export function getStaticPaths() {
   const languages: Language[] = ["en", "es"];
@@ -29,6 +30,7 @@ const t = useTranslations(lang);
 const { model } = Astro.params;
 const modelPath = model ? getModelPath(model) : null;
 const info = model ? getModelInfo(model, lang) : null;
+const viewerStrings = getViewerStrings(t, lang);
 ---
 
 <ExperienceLayout
@@ -67,7 +69,7 @@ const info = model ? getModelInfo(model, lang) : null;
     <div class="w-full h-full">
       {
         modelPath ? (
-          <Scene3D client:only="react" modelPath={modelPath} lang={lang} />
+          <Scene3D client:only="react" modelPath={modelPath} strings={viewerStrings} />
         ) : (
           <div class="w-full h-full flex items-center justify-center">
             <p class="text-xl text-base-content">

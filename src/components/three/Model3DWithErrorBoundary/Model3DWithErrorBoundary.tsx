@@ -1,15 +1,16 @@
-import React, { Component, type ReactNode } from 'react';
+import React, { Component } from 'react';
 import { Html } from '@react-three/drei';
 import { Model3D } from '../Model3D/Model3D';
 import { Model3DFallback } from '../Model3DFallback/Model3DFallback';
 import ModelError from '../../common/ModelError/ModelError';
+import type { ModelErrorStrings } from '../viewerStrings';
 
 interface Props {
   modelPath: string;
   scale?: [number, number, number];
   position?: [number, number, number];
   rotation?: [number, number, number];
-  lang?: 'en' | 'es';
+  strings: ModelErrorStrings;
 }
 
 interface State {
@@ -19,7 +20,7 @@ interface State {
 }
 
 export default class Model3DWithErrorBoundary extends Component<Props, State> {
-  private retryTimer: NodeJS.Timeout | null = null;
+  private retryTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(props: Props) {
     super(props);
@@ -85,7 +86,7 @@ export default class Model3DWithErrorBoundary extends Component<Props, State> {
             <div role="alert">
               <ModelError
                 onRetry={this.handleManualRetry}
-                lang={this.props.lang}
+                strings={this.props.strings}
                 errorType="loadError"
                 variant="compact"
               />
@@ -101,7 +102,6 @@ export default class Model3DWithErrorBoundary extends Component<Props, State> {
         scale={this.props.scale}
         position={this.props.position}
         rotation={this.props.rotation}
-        lang={this.props.lang}
       />
     );
   }
