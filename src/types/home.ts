@@ -1,11 +1,16 @@
+import type { CultureId } from '../utils/cultures';
+
 export interface CultureInfo {
-  id: string;
+  id: CultureId;
   name: string;
   description: string;
   icon: string;
-  artifactCount: number;
   slug: string;
   color: string;
   image: string;
   tags?: string[];
+}
+
+export interface CultureWithCount extends CultureInfo {
+  artifactCount: number;
 }

@@ -1,14 +1,14 @@
 ---
 title: "Yax Pasaj Chan Yopaat"
 culture: "Maya"
-period: "Clásico Tardío (763 - 810 d.C.)"
+period: "Late Classic (reign AD 763–c. 810)"
 image: "yax.png"
-museum: "Copán Ruinas"
+museum: "Unknown"
 location: "Copán, Honduras"
-dimensions: "No especificadas"
-material: "Piedra tallada"
-technique: "Escultura y glifos mayas"
+dimensions: "Not specified"
+material: "Carved stone"
+technique: "Sculpture and Maya glyphs"
 slug: "yax-pasaj-chan-yopaat"
-description: "Yax Pasaj Chan Yopaat was one of the most prominent rulers of the ancient Maya city of Copán, Honduras. His name means 'First Dawn of the Sky', reflecting his connection to Maya mythology and the cosmic order. He ascended the throne in 763 AD as the sixteenth king of Copán and ruled during a period of cultural and architectural resurgence after a stage of decline."
+description: "Yax Pasaj Chan Yopaat was one of the most prominent rulers of the ancient Maya city of Copán, Honduras. He ascended the throne in AD 763 as the sixteenth king of Copán and ruled during a period of cultural and architectural resurgence after a stage of decline. The period dates correspond to his reign; the original monument this replica is based on has not been identified."
 has3DModel: true
---- 
+---

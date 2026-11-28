@@ -1,0 +1,87 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BreadcrumbNavigation from "../../components/ui/BreadcrumbNavigation.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getCollectionStats } from "../../utils/cultures";
+import type { Language } from "../../types";
+import type { BreadcrumbItem } from "../../types/artifact";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "es" } }];
+}
+
+const lang = getLangFromUrl(Astro.url) as Language;
+const t = useTranslations(lang);
+const stats = await getCollectionStats(lang);
+
+const breadcrumbItems: BreadcrumbItem[] = [
+  { label: t("navigation.home"), href: `/${lang}` },
+  { label: t("navigation.about"), current: true, ariaCurrent: "page" },
+];
+
+const sections = [
+  { id: "origin", title: t("about.origin.title"), body: t("about.origin.body") },
+  {
+    id: "process",
+    title: t("about.process.title"),
+    body: t("about.process.body")
+      .replace("{models}", String(stats.models3D))
+      .replace("{pieces}", String(stats.pieces)),
+  },
+  { id: "information", title: t("about.information.title"), body: t("about.information.body") },
+];
+---
+
+<Layout title={t("about.seoTitle")} description={t("about.seoDescription")} lang={lang}>
+  <main class="pb-24 px-4 sm:px-8 md:px-16 mx-auto min-h-screen">
+    <header class="border-b border-(--oc-outline-variant)/15 pb-12 mb-16">
+      <div class="mb-6">
+        <BreadcrumbNavigation items={breadcrumbItems} lang={lang} t={t} />
+      </div>
+      <span class="font-label text-(--oc-tertiary) uppercase tracking-[0.2em] text-xs mb-4 block">
+        {t("about.overline")}
+      </span>
+      <h1 class="font-headline text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-(--oc-primary) leading-none uppercase">
+        {t("about.title")}
+      </h1>
+      <p class="font-body text-(--oc-on-surface-variant) text-lg leading-relaxed mt-8 max-w-3xl">
+        {t("about.intro")}
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+      <div class="lg:col-span-8 space-y-16">
+        {sections.map((section) => (
+          <section id={section.id} aria-labelledby={`${section.id}-title`}>
+            <h2
+              id={`${section.id}-title`}
+              class="font-label text-(--oc-primary) uppercase text-xs tracking-widest mb-6 border-l-2 border-(--oc-primary) pl-4"
+            >
+              {section.title}
+            </h2>
+            <p class="font-body text-(--oc-on-surface) text-base sm:text-lg leading-relaxed">
+              {section.body}
+            </p>
+          </section>
+        ))}
+      </div>
+
+      <aside class="lg:col-span-4">
+        <div class="bg-(--oc-surface-container-low) p-8 space-y-6">
+          <h2 class="font-label text-(--oc-tertiary) uppercase text-xs tracking-widest">
+            {t("about.errors.title")}
+          </h2>
+          <p class="font-body text-sm text-(--oc-on-surface-variant) leading-relaxed">
+            {t("about.errors.body")}
+          </p>
+          <a
+            href={`/${lang}/contact`}
+            class="inline-block obsidian-gradient text-(--oc-on-primary) px-8 py-3 font-label uppercase text-[10px] tracking-[0.3em] font-bold hover:opacity-90 transition-all"
+          >
+            {t("about.errors.cta")}
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+</Layout>

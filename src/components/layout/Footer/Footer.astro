@@ -12,28 +12,27 @@ const routes = {
   home: `/${lang}`,
   collection: `/${lang}/collection`,
   contact: `/${lang}/contact`,
+  about: `/${lang}/about`,
 };
-
-const cultures = [
-  { name: 'Maya', link: `/${lang}/collection?culture=maya` },
-  { name: 'Mexica', link: `/${lang}/collection?culture=mexica` },
-  { name: 'Acolhua', link: `/${lang}/collection?culture=acolhua` },
-  { name: 'Mixteca', link: `/${lang}/collection?culture=mixteca` },
-  { name: 'Teotihuacan', link: `/${lang}/collection?culture=teotihuacana` },
-];
 ---
 
 <footer class="px-4 sm:px-8 lg:px-24 py-12 bg-(--oc-surface-container-lowest) border-t border-(--oc-outline-variant)/15">
   <div class="flex flex-col md:flex-row justify-between items-start gap-8">
-    <!-- Left side: Brand + Copyright -->
-    <div>
+    <!-- Left side: Brand, origin notice + credits -->
+    <div class="max-w-xl">
       <span class="font-label font-bold text-(--oc-primary) tracking-tighter">{t('common.brandFull')}</span>
-      <p class="font-label text-[10px] text-stone-500 uppercase tracking-widest mt-2">
+      <p class="font-body text-xs text-stone-400 mt-3 leading-relaxed">
+        {t('footer.notice')}
+        <a href={routes.about} class="underline hover:text-(--oc-primary) transition-colors duration-300 ml-1">
+          {t('footer.noticeLink')}
+        </a>
+      </p>
+      <p class="font-label text-[10px] text-stone-500 uppercase tracking-widest mt-3">
         &copy; {currentYear} {t('common.copyright')}
       </p>
     </div>
 
-    <!-- Right side: Nav + Culture links -->
+    <!-- Right side: Nav links -->
     <div class="flex gap-8 font-label text-[10px] text-stone-500 uppercase tracking-widest">
       <div class="flex flex-col gap-2">
         <a href={routes.home} class="hover:text-(--oc-primary) transition-colors duration-300">
@@ -42,16 +41,12 @@ const cultures = [
         <a href={routes.collection} class="hover:text-(--oc-primary) transition-colors duration-300">
           {t('navigation.collection')}
         </a>
+        <a href={routes.about} class="hover:text-(--oc-primary) transition-colors duration-300">
+          {t('navigation.about')}
+        </a>
         <a href={routes.contact} class="hover:text-(--oc-primary) transition-colors duration-300">
           {t('navigation.contact')}
         </a>
-      </div>
-      <div class="flex flex-col gap-2">
-        {cultures.map((culture) => (
-          <a href={culture.link} class="hover:text-(--oc-primary) transition-colors duration-300">
-            {culture.name}
-          </a>
-        ))}
       </div>
     </div>
   </div>

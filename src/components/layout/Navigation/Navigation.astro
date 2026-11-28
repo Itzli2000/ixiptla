@@ -11,6 +11,7 @@ const t = useTranslations(lang);
 const routes = {
   home: `/${lang}`,
   collection: `/${lang}/collection`,
+  about: `/${lang}/about`,
   contact: `/${lang}/contact`,
 };
 
@@ -52,6 +53,18 @@ const isActive = (route: string) => Astro.url.pathname === route;
           aria-current={isActive(routes.collection) ? "page" : undefined}
         >
           {t("navigation.collection")}
+        </a>
+        <a
+          href={routes.about}
+          class:list={[
+            "font-label text-sm uppercase tracking-widest transition-colors duration-300",
+            isActive(routes.about)
+              ? "text-(--oc-primary) border-b-2 border-(--oc-primary) pb-1"
+              : "text-stone-500 hover:text-(--oc-primary)",
+          ]}
+          aria-current={isActive(routes.about) ? "page" : undefined}
+        >
+          {t("navigation.about")}
         </a>
         <a
           href={routes.contact}

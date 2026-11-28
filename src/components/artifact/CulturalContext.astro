@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import type { Language } from "../../types";
+import { getCulturalContextKey } from "../../utils/cultures";
 
 interface Props {
   artifact: {
@@ -17,7 +18,7 @@ interface Props {
 
 const { artifact, lang, t } = Astro.props;
 
-const cultureKey = artifact.culture === 'Teotihuacan' ? 'Teotihuacan' : artifact.culture;
+const cultureKey = getCulturalContextKey(artifact.culture);
 const culturalContext = {
   significance: t(`artifact.culturalContexts.${cultureKey}.significance`),
   artistry: t(`artifact.culturalContexts.${cultureKey}.artistry`),
@@ -137,7 +138,7 @@ const culturalContext = {
         {t("artifact.context.exploreCTA")}
       </p>
       <a
-        href={`/${lang}/collection?culture=${artifact.culture}`}
+        href={`/${lang}/collection`}
         class="inline-flex items-center gap-2 bg-linear-to-tr from-(--oc-primary) to-(--oc-primary-container) text-(--oc-on-primary) px-10 py-4 font-label uppercase tracking-widest text-xs font-bold transition-transform active:scale-95"
       >
         <Icon name="mdi:arrow-right" class="w-5 h-5" />

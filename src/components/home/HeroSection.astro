@@ -2,8 +2,6 @@
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { useTranslations } from '../../i18n/utils';
-import es from '../../i18n/languages/es.json';
-import en from '../../i18n/languages/en.json';
 import { getImageByFilename } from '../../utils/imageMapping';
 
 interface Props {
@@ -12,8 +10,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const translations = lang === 'es' ? es : en;
-const heroFeatures = translations.home.hero.features;
 const heroImage = getImageByFilename('colibri.png');
 
 const titleWords = t('home.hero.title').split(' ');
@@ -46,7 +42,7 @@ const titleHighlight = titleWords[titleWords.length - 1];
         </a>
         <a
           class="px-8 py-4 font-label text-sm font-bold uppercase tracking-widest text-(--oc-tertiary) border border-transparent hover:bg-(--oc-surface-container-high)"
-          href={`/${lang}/contact`}
+          href={`/${lang}/about`}
           aria-label={t('home.hero.secondaryCTA')}
         >
           {t('home.hero.secondaryCTA')}

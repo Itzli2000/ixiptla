@@ -1,7 +1,8 @@
 ---
 import { useTranslations } from '../../i18n/utils';
-import { cultureData, getCulturesWithArtifacts } from '../../data/cultureData';
-import { getCultureLink, formatArtifactCount } from '../../utils/homeHelpers';
+import { getCulturesWithArtifacts } from '../../data/cultureData';
+import { formatArtifactCount } from '../../utils/homeHelpers';
+import { getCollectionStats } from '../../utils/cultures';
 
 interface Props {
   lang: 'en' | 'es';
@@ -9,7 +10,10 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const availableCultures = getCulturesWithArtifacts();
+const { countsByCulture } = await getCollectionStats(lang);
+const availableCultures = getCulturesWithArtifacts(countsByCulture);
+const collectionLink = `/${lang}/collection`;
+const cultureName = (id: string) => t(`collection.cultures.${id}`);
 ---
 
 <section
@@ -38,22 +42,21 @@ const availableCultures = getCulturesWithArtifacts();
   <!-- Culture Cards Grid -->
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" data-reveal-stagger>
     {availableCultures.map((culture, index) => {
-      const cultureLink = getCultureLink(culture, lang);
       const artifactCountText = formatArtifactCount(culture.artifactCount, lang);
 
       return (
         <a
-          href={cultureLink}
+          href={collectionLink}
           data-reveal
           class="bg-(--oc-surface-container-low) group block relative overflow-hidden hover:bg-(--oc-surface-bright) transition-colors duration-300"
           style={`--reveal-index: ${index}`}
-          aria-label={`${t('home.featuredCollections.exploreCollectionCTA')} ${culture.name}`}
+          aria-label={`${t('home.featuredCollections.exploreCollectionCTA')} ${cultureName(culture.id)}`}
         >
           <!-- Culture Image -->
           <div class="relative aspect-square overflow-hidden bg-(--oc-surface-container-lowest)">
             <img
               src={culture.image}
-              alt={culture.name}
+              alt={cultureName(culture.id)}
               class="w-full h-full object-contain grayscale opacity-60 group-hover:scale-105 group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-700"
               loading="lazy"
             />
@@ -66,7 +69,7 @@ const availableCultures = getCulturesWithArtifacts();
           <!-- Content -->
           <div class="p-8">
             <h4 class="font-headline text-3xl font-bold text-(--oc-on-surface) mb-4 group-hover:text-(--oc-primary) transition-colors duration-300">
-              {culture.name}
+              {cultureName(culture.id)}
             </h4>
             <p class="font-body text-sm text-stone-400 mb-6 leading-relaxed">
               {t('home.featuredCollections.cultures.' + culture.id) !== 'home.featuredCollections.cultures.' + culture.id
@@ -82,7 +85,7 @@ const availableCultures = getCulturesWithArtifacts();
               {!culture.tags && (
                 <>
                   <span class="px-2 py-1 bg-(--oc-surface-container-lowest) font-label text-[10px] text-stone-500">
-                    {culture.name}
+                    {cultureName(culture.id)}
                   </span>
                   <span class="px-2 py-1 bg-(--oc-surface-container-lowest) font-label text-[10px] text-stone-500">
                     {t('home.featuredCollections.regionTag')}
@@ -110,9 +113,9 @@ const availableCultures = getCulturesWithArtifacts();
       "itemListElement": availableCultures.map((culture, index) => ({
         "@type": "Thing",
         "position": index + 1,
-        "name": culture.name,
+        "name": cultureName(culture.id),
         "description": culture.description,
-        "url": `https://ixiptla.com${getCultureLink(culture, lang)}`
+        "url": `https://ixiptla.com${collectionLink}`
       }))
     }
   })}></script>

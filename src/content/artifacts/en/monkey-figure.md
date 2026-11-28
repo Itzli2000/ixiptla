@@ -1,14 +1,14 @@
 ---
 title: "Monkey Figure"
-culture: "Teotihuacán"
-period: "Desconocido"
+culture: "Teotihuacan"
+period: "Unknown"
 image: "mono2.png"
-museum: "Desconocido"
+museum: "Unknown"
 location: "Unknown"
-dimensions: "Desconocidas"
-material: "Desconocido"
-technique: "Desconocida"
+dimensions: "Unknown"
+material: "Unknown"
+technique: "Unknown"
 slug: "monkey-figure"
-description: "No information available. Possibly Aztec or Teotihuacan."
+description: "There is no documented information about this piece. Its cultural attribution is uncertain: it could be Teotihuacan or Mexica (Aztec); the culture listed is provisional and not confirmed by any source."
 has3DModel: false
---- 
+---

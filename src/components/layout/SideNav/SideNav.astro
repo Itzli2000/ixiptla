@@ -9,6 +9,7 @@ const t = useTranslations(lang);
 const routes = {
   home: `/${lang}`,
   collection: `/${lang}/collection`,
+  about: `/${lang}/about`,
   contact: `/${lang}/contact`,
 };
 
@@ -26,6 +27,12 @@ const navItems = [
     label: t("navigation.collection"),
     icon: "grid_view",
     isActive: pathname.startsWith(routes.collection),
+  },
+  {
+    href: routes.about,
+    label: t("navigation.about"),
+    icon: "info",
+    isActive: pathname.startsWith(routes.about),
   },
   {
     href: routes.contact,

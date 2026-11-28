@@ -4,6 +4,7 @@ const ROUTE_SEGMENTS = {
   home: "",
   collection: "collection",
   contact: "contact",
+  about: "about",
   experience: "experience",
 } as const;
 

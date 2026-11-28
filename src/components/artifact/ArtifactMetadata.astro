@@ -56,12 +56,15 @@ const { artifact, lang, t } = Astro.props;
         <!-- Location -->
         <div class="bg-(--oc-surface-container-lowest) p-6 border-l-2 border-(--oc-tertiary)">
           <dt class="font-label text-[10px] uppercase tracking-widest text-stone-500 mb-1">
-            {t("artifact.metadata.location")}
+            {t("artifact.metadata.museum")}
           </dt>
           <dd class="font-label text-sm text-(--oc-on-surface)">
             {artifact.museum}
           </dd>
-          <dd class="font-label text-xs text-stone-500 mt-1">
+          <dt class="font-label text-[10px] uppercase tracking-widest text-stone-500 mt-4 mb-1">
+            {t("artifact.metadata.provenance")}
+          </dt>
+          <dd class="font-label text-sm text-(--oc-on-surface)">
             {artifact.location}
           </dd>
         </div>

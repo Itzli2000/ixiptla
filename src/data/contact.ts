@@ -9,7 +9,7 @@ export const contactDataEs: ContactPageData = {
   hero: {
     title: 'Contacto',
     subtitle: 'Museo Virtual Ixiptla',
-    description: 'Conecta con nuestro equipo de expertos en arte mesoamericano. Estamos aquí para ayudarte con consultas sobre investigación, soporte técnico, colaboraciones educativas o cualquier pregunta sobre nuestras colecciones arqueológicas.'
+    description: 'Escríbenos si tienes preguntas sobre las piezas, encontraste un error en la información, quieres usar los modelos con fines educativos o tienes un problema técnico con el sitio.'
   },
   breadcrumb: {
     home: 'Inicio',
@@ -18,7 +18,7 @@ export const contactDataEs: ContactPageData = {
   contactInfo: {
     introduction: {
       title: 'Conecta con Nosotros',
-      description: 'Nuestro equipo está comprometido con la preservación y difusión del patrimonio cultural mesoamericano. Nos encanta conectar con investigadores, educadores, estudiantes y entusiastas del arte prehispánico.'
+      description: 'Ixiptla es un proyecto personal de divulgación del patrimonio cultural mesoamericano. Nos encanta conectar con investigadores, docentes, estudiantes y personas interesadas en el arte prehispánico.'
     },
     methods: [
       {
@@ -34,9 +34,9 @@ export const contactDataEs: ContactPageData = {
         id: 'response-time',
         type: 'phone',
         title: 'Tiempo de Respuesta',
-        value: '24-48 horas',
+        value: 'Unos días',
         icon: 'mdi:clock-outline',
-        description: 'Generalmente respondemos dentro de 24-48 horas en días hábiles. Para consultas urgentes, por favor indícalo en el asunto.'
+        description: 'Es un proyecto personal, así que respondemos en cuanto podemos, normalmente en unos días.'
       },
       {
         id: 'location',
@@ -44,21 +44,20 @@ export const contactDataEs: ContactPageData = {
         title: 'Ubicación del Proyecto',
         value: 'México',
         icon: 'mdi:map-marker',
-        description: 'Proyecto desarrollado en México, enfocado en la preservación del patrimonio cultural mesoamericano.'
+        description: 'Proyecto desarrollado en México, dedicado a la divulgación del patrimonio cultural mesoamericano.'
       }
     ],
     reasons: [
       {
         id: 'research',
         title: 'Consultas de Investigación',
-        description: 'Colaboramos con investigadores académicos y estudiantes interesados en culturas mesoamericanas.',
+        description: 'Si investigas o estudias culturas mesoamericanas, con gusto platicamos.',
         icon: 'mdi:book-open-variant',
         examplesTitle: 'Ejemplos:',
         examples: [
           'Solicitudes de información sobre artefactos específicos',
-          'Colaboraciones en proyectos de investigación',
-          'Acceso a datos técnicos de modelos 3D',
-          'Referencias bibliográficas especializadas'
+          'Correcciones o fuentes sobre los datos de las piezas',
+          'Preguntas sobre cómo se hicieron los modelos 3D'
         ]
       },
       {
@@ -76,34 +75,32 @@ export const contactDataEs: ContactPageData = {
       },
       {
         id: 'educational',
-        title: 'Alianzas Educativas',
-        description: 'Colaboraciones con instituciones educativas para integrar nuestros recursos en curricula.',
+        title: 'Uso Educativo',
+        description: 'Si quieres usar los modelos en una clase o actividad de divulgación sin fines comerciales.',
         icon: 'mdi:school',
         examplesTitle: 'Ejemplos:',
         examples: [
-          'Integración en programas educativos',
-          'Talleres y presentaciones',
+          'Uso en clases o talleres',
           'Recursos para docentes',
           'Proyectos de divulgación cultural'
         ]
       },
       {
         id: 'partnerships',
-        title: 'Colaboraciones Institucionales',
-        description: 'Trabajamos con museos, universidades y organizaciones culturales para expandir nuestro alcance.',
+        title: 'Colaboraciones',
+        description: 'Ixiptla es un proyecto independiente, abierto a colaborar con museos, universidades y organizaciones culturales.',
         icon: 'mdi:handshake',
         examplesTitle: 'Ejemplos:',
         examples: [
-          'Alianzas con museos e instituciones',
-          'Intercambio de colecciones digitales',
-          'Proyectos de digitalización conjunta',
+          'Propuestas de colaboración',
+          'Proyectos de digitalización',
           'Eventos y exposiciones virtuales'
         ]
       }
     ],
     responseTime: {
       title: 'Tiempo de Respuesta',
-      description: 'Generalmente respondemos dentro de 24-48 horas en días hábiles.'
+      description: 'Normalmente respondemos en unos días.'
     }
   }
 };
@@ -112,7 +109,7 @@ export const contactDataEn: ContactPageData = {
   hero: {
     title: 'Contact',
     subtitle: 'Ixiptla Virtual Museum',
-    description: 'Connect with our team of Mesoamerican art experts. We\'re here to help with research inquiries, technical support, educational collaborations, or any questions about our archaeological collections.'
+    description: 'Write to us if you have questions about the pieces, spotted an error in the information, want to use the models for educational purposes, or have a technical problem with the site.'
   },
   breadcrumb: {
     home: 'Home',
@@ -121,7 +118,7 @@ export const contactDataEn: ContactPageData = {
   contactInfo: {
     introduction: {
       title: 'Connect with Us',
-      description: 'Our team is committed to preserving and sharing Mesoamerican cultural heritage. We love connecting with researchers, educators, students, and pre-Hispanic art enthusiasts.'
+      description: 'Ixiptla is a personal project to share Mesoamerican cultural heritage. We love connecting with researchers, educators, students, and anyone interested in pre-Hispanic art.'
     },
     methods: [
       {
@@ -137,9 +134,9 @@ export const contactDataEn: ContactPageData = {
         id: 'response-time',
         type: 'phone',
         title: 'Response Time',
-        value: '24-48 hours',
+        value: 'A few days',
         icon: 'mdi:clock-outline',
-        description: 'We typically respond within 24-48 hours on business days. For urgent inquiries, please indicate so in the subject line.'
+        description: 'This is a personal project, so we reply as soon as we can, usually within a few days.'
       },
       {
         id: 'location',
@@ -147,21 +144,20 @@ export const contactDataEn: ContactPageData = {
         title: 'Project Location',
         value: 'Mexico',
         icon: 'mdi:map-marker',
-        description: 'Project developed in Mexico, focused on preserving Mesoamerican cultural heritage.'
+        description: 'Project developed in Mexico, dedicated to sharing Mesoamerican cultural heritage.'
       }
     ],
     reasons: [
       {
         id: 'research',
         title: 'Research Inquiries',
-        description: 'We collaborate with academic researchers and students interested in Mesoamerican cultures.',
+        description: 'If you research or study Mesoamerican cultures, we would be glad to talk.',
         icon: 'mdi:book-open-variant',
         examplesTitle: 'Examples:',
         examples: [
           'Requests for information about specific artifacts',
-          'Research project collaborations',
-          'Access to 3D model technical data',
-          'Specialized bibliographic references'
+          'Corrections or sources for the pieces\' data',
+          'Questions about how the 3D models were made'
         ]
       },
       {
@@ -179,34 +175,32 @@ export const contactDataEn: ContactPageData = {
       },
       {
         id: 'educational',
-        title: 'Educational Partnerships',
-        description: 'Collaborations with educational institutions to integrate our resources into curricula.',
+        title: 'Educational Use',
+        description: 'If you want to use the models in a class or a non-commercial outreach activity.',
         icon: 'mdi:school',
         examplesTitle: 'Examples:',
         examples: [
-          'Integration into educational programs',
-          'Workshops and presentations',
+          'Use in classes or workshops',
           'Resources for educators',
           'Cultural outreach projects'
         ]
       },
       {
         id: 'partnerships',
-        title: 'Institutional Collaborations',
-        description: 'We work with museums, universities, and cultural organizations to expand our reach.',
+        title: 'Collaborations',
+        description: 'Ixiptla is an independent project, open to collaborating with museums, universities, and cultural organizations.',
         icon: 'mdi:handshake',
         examplesTitle: 'Examples:',
         examples: [
-          'Partnerships with museums and institutions',
-          'Digital collection exchanges',
-          'Joint digitization projects',
+          'Collaboration proposals',
+          'Digitization projects',
           'Virtual events and exhibitions'
         ]
       }
     ],
     responseTime: {
       title: 'Response Time',
-      description: 'We typically respond within 24-48 hours on business days.'
+      description: 'We usually reply within a few days.'
     }
   }
 };

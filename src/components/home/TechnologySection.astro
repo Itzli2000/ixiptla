@@ -4,6 +4,7 @@ import { useTranslations } from "../../i18n/utils";
 import es from "../../i18n/languages/es.json";
 import en from "../../i18n/languages/en.json";
 import { Scene3D } from "../three/Scene3D/Scene3D";
+import { getCollectionStats } from "../../utils/cultures";
 
 interface Props {
   lang: "en" | "es";
@@ -13,6 +14,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const translations = lang === 'es' ? es : en;
 const technologyFeatures = translations.home.technology.features;
+const stats = await getCollectionStats(lang);
 ---
 
 <section
@@ -56,16 +58,16 @@ const technologyFeatures = translations.home.technology.features;
       </div>
       <div class="grid grid-cols-3 gap-4 w-full">
         <div class="bg-(--oc-surface-container-lowest) p-4 text-center">
-          <p class="font-label text-(--oc-primary) text-xl font-bold">25+</p>
+          <p class="font-label text-(--oc-primary) text-xl font-bold">{stats.models3D}</p>
           <p class="font-label text-[8px] text-stone-500 uppercase">{t("home.technology.stats.models")}</p>
         </div>
         <div class="bg-(--oc-surface-container-lowest) p-4 text-center">
-          <p class="font-label text-(--oc-primary) text-xl font-bold">4K</p>
-          <p class="font-label text-[8px] text-stone-500 uppercase">{t("home.technology.stats.resolution")}</p>
+          <p class="font-label text-(--oc-primary) text-xl font-bold">{stats.pieces}</p>
+          <p class="font-label text-[8px] text-stone-500 uppercase">{t("home.technology.stats.pieces")}</p>
         </div>
         <div class="bg-(--oc-surface-container-lowest) p-4 text-center">
-          <p class="font-label text-(--oc-primary) text-xl font-bold">0.1mm</p>
-          <p class="font-label text-[8px] text-stone-500 uppercase">{t("home.technology.stats.precision")}</p>
+          <p class="font-label text-(--oc-primary) text-xl font-bold">{stats.cultures}</p>
+          <p class="font-label text-[8px] text-stone-500 uppercase">{t("home.technology.stats.cultures")}</p>
         </div>
       </div>
     </div>

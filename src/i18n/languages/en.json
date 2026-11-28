@@ -5,21 +5,15 @@
   },
   "home": {
     "title": "Ixiptla - Mesoamerican Archaeological Replicas Collection",
-    "description": "Discover ancient Mesoamerican art through archaeological replicas from Maya, Mexica, Acolhua cultures and more. Virtual museum with interactive 3D experiences.",
-    "keywords": "archaeological replicas, mesoamerican art, maya culture, mexica, acolhua, virtual museum, prehispanic replicas",
+    "description": "Discover Mesoamerican art through 3D-digitized archaeological replicas from the Maya, Mexica, Mixtec and Teotihuacan cultures. A non-commercial educational project.",
+    "keywords": "archaeological replicas, mesoamerican art, maya culture, mexica, mixtec, teotihuacan, 3D models, prehispanic replicas",
     "hero": {
-      "title": "Digitally Preserved Mesoamerican Heritage",
-      "subtitle": "Museum-Quality Archaeological Replicas",
-      "description": "Explore the cultural richness of Maya, Mexica, Acolhua, Mixteca, and Teotihuacan civilizations through meticulously documented replicas and immersive educational experiences.",
+      "title": "Mesoamerican Heritage, Digitized",
+      "subtitle": "Archaeological Replicas Digitized in 3D",
+      "description": "Explore the cultural richness of the Maya, Mexica, Mixtec and Teotihuacan civilizations through 3D-digitized replicas, along with historical information for general audiences.",
       "primaryCTA": "Explore Collection",
       "secondaryCTA": "Learn About Ixiptla",
-      "features": [
-        "51+ high-fidelity archaeological replicas",
-        "5 documented Mesoamerican cultures",
-        "Interactive 3D models available",
-        "Culturally sensitive educational content"
-      ],
-      "imageAlt": "Maya ceremonial vessel in hummingbird shape, archaeological replica with traditional painted motifs",
+      "imageAlt": "Hummingbird-shaped cup, polychrome ceramic replica",
       "artifactRef": "Artifact Reference"
     },
     "featuredCollections": {
@@ -33,11 +27,10 @@
         "mexica": "Powerful empire builders and skilled artisans",
         "acolhua": "Refined culture and architectural achievements",
         "mixteca": "Master craftsmen of gold and precious stones",
-        "teotihuacan": "Mysterious civilization of monumental architecture"
+        "teotihuacan": "Great city of the Central Highlands, with monumental architecture"
       },
       "viewAllCTA": "View All Cultures",
       "exploreCollectionCTA": "Explore Collection",
-      "artifactCount": "{count} artifacts",
       "learnMore": "Learn More",
       "available": "Available",
       "modal": {
@@ -49,18 +42,18 @@
     "technology": {
       "title": "Technology Serving Heritage",
       "subtitle": "Innovation with Cultural Purpose",
-      "description": "We employ cutting-edge technologies to create museum experiences that respect the sacredness of each piece while facilitating interactive learning and deep contemplation.",
+      "description": "We use photogrammetry and in-browser 3D visualization so you can explore each replica interactively, with respect for the meaning of each piece.",
       "cta": "Experience 3D Models",
       "learnMoreCTA": "Learn About Our Technology",
       "experienceText": "Experience the convergence of modern technology and ancestral heritage in our immersive 3D experiences.",
       "features": [
         {
-          "title": "High-Resolution 3D Models",
-          "description": "Detailed digital replicas capturing every surface and texture"
+          "title": "Interactive 3D Models",
+          "description": "Replicas digitized through photogrammetry, with their shape, color and texture"
         },
         {
           "title": "Interactive Archaeological Exploration",
-          "description": "Examine artifacts from every angle with precision detail"
+          "description": "Examine the pieces from every angle"
         },
         {
           "title": "Educational Cultural Context",
@@ -72,9 +65,9 @@
         }
       ],
       "stats": {
-        "models": "Models_3D",
-        "resolution": "Resolution",
-        "precision": "Precision"
+        "models": "3D Models",
+        "pieces": "Pieces",
+        "cultures": "Cultures"
       },
       "demo": {
         "title": "Interactive 3D Model",
@@ -83,7 +76,6 @@
         "rotate": "Rotate",
         "zoom": "Zoom",
         "models3D": "3D Models",
-        "resolution": "Resolution",
         "rotateDesc": "Drag to rotate the model and view it from all angles",
         "zoomDesc": "Use mouse wheel to zoom in and examine fine details"
       }
@@ -96,16 +88,17 @@
   "navigation": {
     "home": "Home",
     "collection": "Collection",
-    "contact": "Contact"
+    "contact": "Contact",
+    "about": "About"
   },
   "hero": {
-    "imageAlt": "Maya ceremonial vessel in hummingbird shape, archaeological replica with traditional painted ceramic motifs"
+    "imageAlt": "Hummingbird-shaped cup, polychrome ceramic replica"
   },
   "collection": {
     "title": "Archaeological Replicas Collection",
     "subtitle": "Ixiptla Museum",
     "description": "Explore our curated collection of Mesoamerican archaeological replicas: Maya vessels, Mexica sculptures, Teotihuacan figurines and more historical pieces.",
-    "pageDescription": "Complete catalog of archaeological replicas from pre-Columbian Mexican cultures. Each piece includes historical information, crafting techniques and cultural context.",
+    "pageDescription": "Catalog of archaeological replicas from Mesoamerican cultures. Each piece includes historical information, crafting techniques and cultural context.",
     "cta": "View Collection",
     "filters": {
       "title": "Filter Collection",
@@ -127,7 +120,7 @@
       "maya": "Maya",
       "mexica": "Mexica",
       "acolhua": "Acolhua",
-      "mixteca": "Mixteca",
+      "mixteca": "Mixtec",
       "teotihuacan": "Teotihuacan",
       "all": "All Cultures"
     },
@@ -147,7 +140,7 @@
         "title": "Suggestions:",
         "checkSpelling": "Check your search spelling",
         "useGeneral": "Try more general words",
-        "searchCulture": "Search by culture (Maya, Mexica, Acolhua)",
+        "searchCulture": "Search by culture (Maya, Mexica, Mixtec)",
         "searchMaterial": "Search by materials (ceramic, jade, obsidian)"
       }
     },
@@ -205,7 +198,9 @@
       "material": "Material",
       "technique": "Technique",
       "location": "Museum Location",
-      "archaeologicalNote": "This piece represents the rich Mesoamerican artistic tradition, reflecting techniques and symbolisms that have endured through generations."
+      "archaeologicalNote": "This piece represents the rich Mesoamerican artistic tradition, reflecting techniques and symbolisms that have endured through generations.",
+      "museum": "Museum (original piece)",
+      "provenance": "Provenance"
     },
     "interaction": {
       "instructions": "Use mouse to rotate, scroll to zoom, drag to pan",
@@ -223,7 +218,7 @@
       "title": "Explore in 3D",
       "cta": "View Experience",
       "description": "Discover this piece in an immersive 3D experience that allows you to explore every detail from all angles.",
-      "enhancedDescription": "Experience museum-quality 3D rendering with professional lighting and detailed texture mapping.",
+      "enhancedDescription": "Explore the 3D model of the replica, digitized through photogrammetry.",
       "interactiveFeatures": "Interactive Features",
       "zoomDetail": "Zoom to see fine details",
       "rotateView": "Rotate for complete view",
@@ -251,12 +246,12 @@
         "legacy": "The Maya legacy endures today, influencing contemporary art and keeping alive a millennial tradition."
       },
       "Mexica": {
-        "significance": "The Mexica culture represented the pinnacle of political and artistic power in pre-Hispanic Mexico, creating works of great religious and social symbolism.",
+        "significance": "The Mexica culture was one of the political and artistic powers of pre-Hispanic Mexico, creating works of great religious and social symbolism.",
         "artistry": "Their art combines naturalistic elements with geometric abstractions, reflecting their complex worldview and social structure.",
         "legacy": "Mexica techniques and motifs have profoundly influenced contemporary Mexican art and national cultural identity."
       },
       "Teotihuacan": {
-        "significance": "Teotihuacán was the first great metropolis of America, developing a distinctive artistic style that influenced all of Mesoamerica.",
+        "significance": "Teotihuacan was one of the first great cities of Mesoamerica and developed a distinctive artistic style that influenced much of the region.",
         "artistry": "Its art is characterized by monumentality, the use of vibrant colors, and the representation of deities and cosmological symbols.",
         "legacy": "Teotihuacán influence extended for centuries, establishing aesthetic patterns that endure in Mesoamerican art."
       },
@@ -266,15 +261,14 @@
         "legacy": "Acolhua techniques influenced the development of Postclassic period art in central Mexico."
       },
       "Mixteca": {
-        "significance": "The Mixtec civilization was one of the most culturally sophisticated in Mesoamerica, renowned for their exceptional craftsmanship in goldwork, ceramics, and codex painting.",
-        "artistry": "Mixtec artisans created elaborate polychrome pottery, intricate bone carvings, and masterful metalwork that represented the pinnacle of Mesoamerican artistic achievement.",
-        "legacy": "The Mixtec artistic legacy endures through their codices, which are among the finest pre-Columbian manuscripts, and their goldsmithing techniques that influenced artisans across Mesoamerica."
+        "significance": "The Mixtec culture stood out in Mesoamerica for its goldwork, ceramics and codex painting.",
+        "artistry": "Mixtec artisans created polychrome pottery, bone carvings and metalwork regarded as some of the most outstanding expressions of Mesoamerican art.",
+        "legacy": "The Mixtec legacy endures in their codices, among the best-known pre-Hispanic manuscripts, and in goldsmithing techniques that influenced other regions of Mesoamerica."
       }
     },
     "related": {
       "title": "Related Artifacts",
       "subtitle": "Discover other fascinating pieces that share history and cultural tradition with this extraordinary work.",
-      "sameCulture": "More from {culture}",
       "samePeriod": "From the same period",
       "similarType": "Similar artifacts",
       "exploreMore": "Explore More",
@@ -282,7 +276,7 @@
       "noRelated": "No related artifacts found",
       "noRelatedDescription": "We didn't find related pieces at this time, but we invite you to explore our complete collection.",
       "ctaTitle": "Explore the complete collection",
-      "ctaDescription": "Discover hundreds of Mesoamerican archaeological pieces with immersive 3D experiences and detailed cultural context."
+      "ctaDescription": "Discover every piece in the collection, with 3D models and cultural context."
     },
     "navigation": {
       "previous": "Previous Artifact",
@@ -316,7 +310,8 @@
         "primary": "Go to Home",
         "secondary": "View Collection"
       }
-    }
+    },
+    "description": "Sorry, the page you're looking for doesn't exist or has been moved."
   },
   "errors": {
     "general": {
@@ -341,11 +336,13 @@
   "common": {
     "brandName": "IXIPTLA",
     "brandSubtitle": "Digital Excavation Lab",
-    "copyright": "OBSIDIAN CODEX SYSTEM. ALL RIGHTS RESERVED.",
+    "copyright": "Ixiptla · Site and digital models by Ariel Molina",
     "brandFull": "IXIPTLA DIGITAL EXCAVATION LAB"
   },
   "footer": {
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "notice": "Non-commercial educational project · Models digitized from INAH replicas.",
+    "noticeLink": "About the replicas"
   },
   "contact": {
     "methods": {
@@ -356,10 +353,6 @@
       "title": "Why Contact Us?",
       "description": "Discover the different ways we can collaborate with you"
     },
-    "about": {
-      "title": "About Ixiptla",
-      "description": "Ixiptla, a Nahuatl word meaning «sacred representation», is more than a virtual museum. We are a bridge between past and present, using modern technology to preserve and share the cultural richness of Mesoamerican civilizations."
-    },
     "header": {
       "overline": "Ixiptla Virtual Museum",
       "ref": "Ref: IXP-CONTACT-2024",
@@ -367,35 +360,30 @@
       "location": "Location: CDMX Node"
     },
     "form": {
-      "correspondentName": "Correspondent Name",
-      "digitalAddress": "Digital Address",
-      "inquiryClassification": "Inquiry Classification",
-      "transmissionContent": "Transmission Content",
-      "submit": "Dispatch Transmission",
-      "disclaimer": "All transmissions are logged into the permanent digital ledger.",
+      "correspondentName": "Name",
+      "digitalAddress": "Email",
+      "inquiryClassification": "Subject",
+      "transmissionContent": "Message",
+      "submit": "Send",
+      "disclaimer": "This form does not send messages yet. For now, please reach us by email.",
       "namePlaceholder": "FULL NAME",
-      "emailPlaceholder": "EMAIL@INSTITUTION.ORG",
-      "messagePlaceholder": "DESCRIBE THE NATURE OF YOUR INQUIRY...",
+      "emailPlaceholder": "YOU@EMAIL.COM",
+      "messagePlaceholder": "WRITE YOUR MESSAGE...",
       "subjects": [
-        "Metadata Standard Inquiry",
-        "High-Res Asset Request",
-        "Institutional Partnership",
-        "Physical Access to Lab",
-        "Report Discrepancy"
+        "General question",
+        "Report an error in the information",
+        "Technical problem with the site",
+        "Collaboration",
+        "Other"
       ]
     },
     "sidebar": {
-      "missionTitle": "Digital Curator Mission",
-      "missionText": "The IXIPTLA Digital Archive operates at the intersection of ancestral heritage and computational permanence. Our mission is the pixel-perfect preservation of Mesoamerican material culture.",
-      "readProtocol": "Read Protocol Documentation",
-      "physicalNode": "Physical Node",
+      "missionTitle": "About the project",
+      "missionText": "Ixiptla is a personal, educational project that digitizes replicas of Mesoamerican pieces to bring them closer to more people.",
+      "readProtocol": "View the Collection",
+      "physicalNode": "Location",
       "digitalPresence": "Digital Presence",
-      "whyContact": "Why Contact Us?",
-      "protocol": "Protocol",
-      "response": "Response",
-      "encryption": "Encryption",
-      "availability": "Availability",
-      "hours": "HOURS"
+      "whyContact": "Why Contact Us?"
     }
   },
   "experience": {
@@ -415,13 +403,37 @@
     "site": {
       "name": "Ixiptla Virtual Museum",
       "description": "Digital collection of Mesoamerican archaeological replicas with interactive 3D experiences",
-      "author": "Ixiptla Team",
+      "author": "Ariel Molina",
       "keywords": "virtual museum, mesoamerican archaeology, historical replicas, maya culture, mexica, prehispanic art"
     },
     "artifact": {
       "titleTemplate": "{title} - {culture} | Ixiptla Museum",
       "descriptionTemplate": "Discover {title}, {culture} replica from {period} period. {description}",
       "keywordsTemplate": "{culture}, {period}, mesoamerican archaeology, {material}, prehispanic art"
+    }
+  },
+  "about": {
+    "seoTitle": "About Ixiptla · About the replicas",
+    "seoDescription": "Ixiptla is a personal, educational, non-commercial project: 3D models digitized from replicas acquired from INAH.",
+    "overline": "About the replicas",
+    "title": "About Ixiptla",
+    "intro": "Ixiptla —a Nahuatl word that refers to the representation or image of the sacred— is a personal project to bring Mesoamerican heritage closer to more people through 3D models.",
+    "origin": {
+      "title": "Origin notice",
+      "body": "Ixiptla is a personal, educational, non-commercial project. The 3D models were digitized from replicas acquired from INAH (Mexico's National Institute of Anthropology and History); they are not scans of original artifacts. The original pieces from Mexico are part of Mexico's national heritage under INAH's custody; those from other countries, such as the Copán piece (Honduras), belong to the heritage of their country of origin."
+    },
+    "process": {
+      "title": "How the models were made",
+      "body": "Each model was captured through photogrammetry with the Polycam app (photo mode) on an iPhone, from the physical replica. The collection currently has {pieces} pieces, {models} of them with a 3D model. These are models for general education: they are not metrically accurate and do not replace the scientific documentation of the original pieces."
+    },
+    "information": {
+      "title": "About the information",
+      "body": "Historical information is for general education. It was reviewed with the help of an archaeologist and public sources, but it may contain errors or omissions."
+    },
+    "errors": {
+      "title": "Spotted an error?",
+      "body": "If you see something incorrect or have a source that improves it, let us know and we'll fix it.",
+      "cta": "Let us know"
     }
   }
 }
