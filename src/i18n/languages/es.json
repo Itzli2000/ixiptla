@@ -109,12 +109,16 @@
       "clear": "Limpiar Filtros",
       "apply": "Aplicar Filtros",
       "only3D": "Solo 3D",
-      "all": "Todos"
+      "all": "Todos",
+      "allPeriods": "Todos los periodos",
+      "allMaterials": "Todos los materiales"
     },
     "search": {
       "placeholder": "Buscar artefactos...",
       "results": "{count} resultados encontrados",
-      "noResults": "No se encontraron artefactos que coincidan con tus criterios"
+      "noResults": "No se encontraron artefactos que coincidan con tus criterios",
+      "countOne": "{count} pieza",
+      "countOther": "{count} piezas"
     },
     "cultures": {
       "maya": "Maya",
@@ -135,14 +139,14 @@
       "description": "Intenta ajustar tus filtros o términos de búsqueda",
       "action": "Limpiar todos los filtros",
       "noFilters": "Intenta usar diferentes términos de búsqueda",
-      "exploreAll": "Explorar toda la colección",
       "suggestions": {
         "title": "Sugerencias:",
         "checkSpelling": "Verifica la ortografía de tu búsqueda",
         "useGeneral": "Intenta con palabras más generales",
         "searchCulture": "Busca por cultura (Maya, Mexica, Mixteca)",
         "searchMaterial": "Busca por materiales (cerámica, jade, obsidiana)"
-      }
+      },
+      "clearAll": "Limpiar búsqueda y filtros"
     },
     "errors": {
       "noArtifacts": {

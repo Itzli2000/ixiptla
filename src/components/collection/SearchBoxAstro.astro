@@ -248,6 +248,9 @@ const searchPlaceholder = placeholder || t("collection.search.placeholder");
       this.searchInput.addEventListener('keydown', this.handleKeyDown.bind(this));
       this.clearButton.addEventListener('click', this.handleClear.bind(this));
       this.searchForm.addEventListener('submit', this.handleSubmit.bind(this));
+      // The empty state's "clear search and filters" action resets the query too;
+      // CollectionManager already drops it from its state, so only the input needs resetting.
+      document.addEventListener('clearAllFilters', this.resetInput.bind(this));
 
       // Initial state
       this.updateClearButton();
@@ -283,6 +286,12 @@ const searchPlaceholder = placeholder || t("collection.search.placeholder");
         this.updateClearButton();
         this.performSearch('');
       }
+    }
+
+    private resetInput() {
+      if (this.debounceTimer) clearTimeout(this.debounceTimer);
+      if (this.searchInput) this.searchInput.value = '';
+      this.updateClearButton();
     }
 
     private updateClearButton() {
