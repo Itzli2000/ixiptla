@@ -10,6 +10,7 @@ import EnhancedArtifactCard from "./EnhancedArtifactCard.astro";
 import EmptyState from "./EmptyState.astro";
 import LoadingSkeleton from "./LoadingSkeleton.astro";
 import type { Language } from "../../types";
+import { getCultureFilterValue } from "../../utils/cultures";
 
 const lang = getLangFromUrl(Astro.url) as Language;
 const t = useTranslations(lang);
@@ -98,7 +99,7 @@ const alternateURLs = Astro.site
           {sortedArtifacts.map((artifact, index) => (
             <div
               class="artifact-item"
-              data-culture={artifact.data.culture.toLowerCase()}
+              data-culture={getCultureFilterValue(artifact.data.culture)}
               data-period={artifact.data.period.toLowerCase()}
               data-material={artifact.data.material?.toLowerCase() || ''}
               data-has-3d={Boolean(artifact.data.has3DModel || false)}
@@ -168,6 +169,14 @@ const alternateURLs = Astro.site
     searchQuery: string;
   }
 
+  import { getCultureFilterValue } from "../../utils/cultureIds";
+
+  /** Culture filter from the `?culture=` URL param, normalized so ES/EN names and accents match. */
+  function getCultureFromUrl(): string {
+    const param = new URLSearchParams(window.location.search).get('culture');
+    return param ? getCultureFilterValue(param) : 'all';
+  }
+
   class CollectionManager {
     private grid: HTMLElement | null;
     private emptyState: HTMLElement | null;
@@ -194,6 +203,8 @@ const alternateURLs = Astro.site
       document.addEventListener('filtersChanged', this.handleFiltersChanged.bind(this));
       document.addEventListener('collectionSearch', this.handleSearch.bind(this));
       document.addEventListener('clearAllFilters', this.clearAllFilters.bind(this));
+
+      this.filters.culture = getCultureFromUrl();
 
       // Initial render
       this.applyFiltersAndSearch();

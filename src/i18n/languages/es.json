@@ -271,6 +271,7 @@
       "subtitle": "Descubre otras piezas fascinantes que comparten historia y tradición cultural con esta extraordinaria obra.",
       "samePeriod": "Del mismo período",
       "similarType": "Artefactos similares",
+      "sameCulture": "Más de {culture}",
       "exploreMore": "Explorar Más",
       "viewAll": "Ver Todo",
       "noRelated": "No se encontraron artefactos relacionados",
