@@ -1,4 +1,5 @@
 ---
+import { Icon } from 'astro-icon/components';
 import { useTranslations } from '../../i18n/utils';
 
 interface Props {
@@ -11,7 +12,7 @@ const t = useTranslations(lang);
 
 <section class="px-4 sm:px-8 lg:px-24 mb-48 flex justify-center" data-reveal>
   <div class="max-w-4xl text-center">
-    <span class="material-symbols-outlined text-(--oc-primary) text-4xl mb-6 block">format_quote</span>
+    <Icon name="mdi:format-quote-close" class="text-(--oc-primary) w-6 h-6 mb-6 mx-auto block" aria-hidden="true" />
     <h2 class="font-headline text-2xl sm:text-4xl md:text-5xl italic font-light text-(--oc-on-surface-variant) leading-tight">
       "{t('home.quote.text')}{' '}
       <span class="text-(--oc-on-surface) font-normal not-italic underline decoration-(--oc-primary) underline-offset-8">

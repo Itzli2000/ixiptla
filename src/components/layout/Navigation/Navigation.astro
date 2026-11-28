@@ -20,12 +20,12 @@ const isActive = (route: string) => Astro.url.pathname === route;
 
 <nav
   class="fixed top-0 z-50 w-full bg-(--oc-background)"
-  aria-label="Main navigation"
+  aria-label={t("navigation.mainLabel")}
 >
   <div class="flex justify-between items-center w-full px-4 sm:px-8 py-3 sm:py-4">
     <!-- Left side: Logo + Desktop Nav -->
     <div class="flex items-center gap-8 shrink-0">
-      <a href={routes.home} aria-label="Ixiptla Home" class="flex items-center">
+      <a href={routes.home} aria-label={t("navigation.homeLink")} class="flex items-center">
         <Icon name="logo" class="w-auto h-6 sm:h-8 md:h-10" />
       </a>
 
@@ -88,10 +88,13 @@ const isActive = (route: string) => Astro.url.pathname === route;
 
       <button
         class="lg:hidden sidenav-toggle p-2 text-stone-500 hover:text-(--oc-primary) transition-colors"
-        aria-label="Toggle menu"
+        type="button"
+        aria-label={t("navigation.menuToggle")}
         aria-expanded="false"
+        aria-controls="mobile-sidenav"
       >
-        <span class="material-symbols-outlined text-2xl">menu</span>
+        <!-- mb-1.5 keeps the 46px button height the icon-font glyph had -->
+        <Icon name="mdi:menu" class="block w-6 h-6 mb-1.5" aria-hidden="true" />
       </button>
     </div>
   </div>

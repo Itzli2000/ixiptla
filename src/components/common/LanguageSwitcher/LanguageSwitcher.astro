@@ -1,23 +1,26 @@
 ---
-import { getLangFromUrl } from "../../../i18n/utils";
+import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
 import type { Language } from "../../../types";
 
 const lang = getLangFromUrl(Astro.url) as Language;
 const currentPath = Astro.url.pathname;
 
+const t = useTranslations(lang);
+
 const otherLang: Language = lang === "en" ? "es" : "en";
 const otherLangPath = currentPath.replace(new RegExp(`^/${lang}`), `/${otherLang}`);
 const otherLangLabel = lang === "en" ? "Español" : "English";
+const otherLangCode = otherLang.toUpperCase();
 ---
 
-<div class="language-switcher" role="navigation" aria-label="Language switcher">
+<div class="language-switcher" role="navigation" aria-label={t("navigation.languageSwitcher")}>
   <a
     href={otherLangPath}
     class="px-2 py-1 bg-dark text-light hover:bg-secondary hover:text-dark rounded transition-colors duration-300"
-    aria-label={`Switch to ${otherLangLabel}`}
+    aria-label={`${otherLangCode} – ${otherLangLabel}`}
     hreflang={otherLang}
     lang={otherLang}
   >
-    {lang === "en" ? "ES" : "EN"}
+    {otherLangCode}
   </a>
 </div>

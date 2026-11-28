@@ -19,25 +19,25 @@ const navItems = [
   {
     href: routes.home,
     label: t("navigation.home"),
-    icon: "home",
+    icon: "mdi:home-outline",
     isActive: pathname === routes.home || pathname === `${routes.home}/`,
   },
   {
     href: routes.collection,
     label: t("navigation.collection"),
-    icon: "grid_view",
+    icon: "mdi:view-grid-outline",
     isActive: pathname.startsWith(routes.collection),
   },
   {
     href: routes.about,
     label: t("navigation.about"),
-    icon: "info",
+    icon: "mdi:information-outline",
     isActive: pathname.startsWith(routes.about),
   },
   {
     href: routes.contact,
     label: t("navigation.contact"),
-    icon: "mail",
+    icon: "mdi:email-outline",
     isActive: pathname.startsWith(routes.contact),
   },
 ];
@@ -50,8 +50,9 @@ const navItems = [
 ></div>
 
 <aside
+  id="mobile-sidenav"
   class="sidenav-drawer fixed left-0 top-0 h-full flex flex-col pt-8 px-4 bg-(--oc-surface-container-lowest) w-72 z-[70] -translate-x-full transition-transform duration-300 lg:hidden"
-  aria-label="Mobile navigation"
+  aria-label={t("navigation.mobileLabel")}
 >
   <!-- Header -->
   <div class="px-4 mb-8">
@@ -75,7 +76,7 @@ const navItems = [
               : "text-stone-600 hover:text-stone-300 hover:bg-(--oc-surface-container-low)",
           ]}
         >
-          <span class="material-symbols-outlined">{item.icon}</span>
+          <Icon name={item.icon} class="block w-6 h-6 shrink-0" aria-hidden="true" />
           {item.label}
         </a>
       ))

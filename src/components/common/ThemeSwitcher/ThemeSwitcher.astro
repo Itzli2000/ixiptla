@@ -1,14 +1,18 @@
 ---
+import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
+
 interface Props {
   class?: string;
 }
 
 const { class: className = "" } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
 <button
   class={`swap swap-rotate theme-toggle ${className}`}
-  aria-label="Toggle dark mode"
+  aria-label={t("accessibility.darkMode")}
+  aria-pressed="true"
   type="button"
 >
   <!-- sun icon (dark mode active) -->
@@ -40,23 +44,31 @@ const { class: className = "" } = Astro.props;
   (function() {
     var DARK = "ixpitla";
     var LIGHT = "ixpitla-light";
+    var FADE_CLASS = "theme-transition";
+    var FADE_MS = 350;
 
-    function getTheme() {
+    function getStored() {
       try {
         var saved = localStorage.getItem("theme");
-        if (saved === "ixpitla-dark") saved = null;
+        if (saved === "ixpitla-dark") return DARK; // legacy value
         if (saved === DARK || saved === LIGHT) return saved;
+      } catch(e) {}
+      return null;
+    }
+
+    function getTheme() {
+      var saved = getStored();
+      if (saved) return saved;
+      try {
+        if (window.matchMedia("(prefers-color-scheme: light)").matches) return LIGHT;
       } catch(e) {}
       return DARK;
     }
 
     function syncAllButtons(theme) {
       document.querySelectorAll(".theme-toggle").forEach(function(btn) {
-        if (theme === LIGHT) {
-          btn.classList.add("swap-active");
-        } else {
-          btn.classList.remove("swap-active");
-        }
+        btn.classList.toggle("swap-active", theme === LIGHT);
+        btn.setAttribute("aria-pressed", theme === DARK ? "true" : "false");
       });
     }
 
@@ -65,8 +77,14 @@ const { class: className = "" } = Astro.props;
       syncAllButtons(theme);
     }
 
-    // Apply immediately
-    applyTheme(getTheme());
+    var fadeTimer;
+    function switchTheme(theme) {
+      var root = document.documentElement;
+      root.classList.add(FADE_CLASS);
+      applyTheme(theme);
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(function() { root.classList.remove(FADE_CLASS); }, FADE_MS);
+    }
 
     function setup() {
       document.querySelectorAll(".theme-toggle").forEach(function(btn) {
@@ -76,20 +94,29 @@ const { class: className = "" } = Astro.props;
         btn.addEventListener("click", function() {
           var current = document.documentElement.getAttribute("data-theme");
           var next = (current === LIGHT) ? DARK : LIGHT;
-          applyTheme(next);
+          switchTheme(next);
           try { localStorage.setItem("theme", next); } catch(e) {}
         });
       });
     }
 
+    applyTheme(getTheme());
     setup();
+
+    // This inline script re-runs after every client-side navigation;
+    // register document/window listeners only once.
+    if (window.__ixThemeListeners) return;
+    window.__ixThemeListeners = true;
+
     document.addEventListener("DOMContentLoaded", setup);
     document.addEventListener("astro:page-load", function() {
       applyTheme(getTheme());
       setup();
     });
-    document.addEventListener("astro:before-swap", function() {
-      applyTheme(getTheme());
-    });
+    try {
+      window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", function() {
+        if (!getStored()) switchTheme(getTheme());
+      });
+    } catch(e) {}
   })();
 </script>

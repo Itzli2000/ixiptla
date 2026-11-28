@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import { Font } from "astro:assets";
 import Navigation from "../components/layout/Navigation/Navigation.astro";
 import Footer from "../components/layout/Footer/Footer.astro";
 import SideNav from "../components/layout/SideNav/SideNav.astro";
@@ -103,36 +104,49 @@ if (currentArtifact) {
 <!doctype html>
 <html lang={lang}>
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script is:inline>
-      // Set theme immediately to prevent FOUC
+      // Set theme (and the html.js flag used by scroll reveals) before first
+      // paint to prevent FOUC. Stored choice wins; otherwise follow the OS.
       (function() {
         var DARK = "ixpitla", LIGHT = "ixpitla-light";
         function getTheme() {
           try {
             var s = localStorage.getItem("theme");
-            if (s === "ixpitla-dark") s = null;
-            return (s === DARK || s === LIGHT) ? s : DARK;
-          } catch(e) { return DARK; }
+            if (s === "ixpitla-dark") return DARK;
+            if (s === DARK || s === LIGHT) return s;
+          } catch(e) {}
+          try {
+            if (window.matchMedia("(prefers-color-scheme: light)").matches) return LIGHT;
+          } catch(e) {}
+          return DARK;
         }
-        document.documentElement.setAttribute("data-theme", getTheme());
+        var root = document.documentElement;
+        root.setAttribute("data-theme", getTheme());
+        root.classList.add("js");
+        if (window.__ixThemeSwap) return;
+        window.__ixThemeSwap = true;
         // For Astro View Transitions: apply theme to NEW document before swap
         document.addEventListener("astro:before-swap", function(e) {
           e.newDocument.documentElement.setAttribute("data-theme", getTheme());
+          e.newDocument.documentElement.classList.add("js");
         });
       })();
     </script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#131313" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Self-hosted fonts (astro.config.mjs). Preload only the body face:
+         it renders the LCP text on the home and about pages. -->
+    <Font cssVariable="--font-inter" preload={[{ subset: "latin", style: "normal" }]} />
+    <Font cssVariable="--font-newsreader" />
+    <Font cssVariable="--font-space-grotesk" />
 
     <!-- Favicon and Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
-
-    <!-- Performance optimizations -->
-    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- SEO Meta Tags -->
     <title>{title}</title>
     <meta name="description" content={description} />

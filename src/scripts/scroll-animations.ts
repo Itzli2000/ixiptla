@@ -147,6 +147,9 @@ function initParallax(): void {
 	});
 }
 
+const ANIMATED_SELECTOR =
+	"[data-reveal], [data-counter], [data-progress], [data-parallax]";
+
 // Initialize all scroll animations
 function init(): void {
 	initScrollReveal();
@@ -155,14 +158,14 @@ function init(): void {
 	initParallax();
 }
 
-// Support Astro view transitions
-document.addEventListener("astro:page-load", init);
-
-// Fallback for non-view-transition pages
-if (!document.querySelector("[data-astro-transition]")) {
-	if (document.readyState === "loading") {
-		document.addEventListener("DOMContentLoaded", init);
-	} else {
-		init();
-	}
+// Tear down everything created for the outgoing page so triggers and
+// tweens do not pile up across client-side navigations.
+function cleanup(): void {
+	ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+	gsap.killTweensOf(ANIMATED_SELECTOR);
 }
+
+// With <ClientRouter />, astro:page-load fires on the initial load and after
+// every navigation, so it is the single init entry point.
+document.addEventListener("astro:page-load", init);
+document.addEventListener("astro:before-swap", cleanup);

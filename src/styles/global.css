@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Space+Grotesk:wght@300..700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
 @import "tailwindcss";
 
 /* ============================================
@@ -99,10 +97,11 @@
   --theme-transition-duration: 0.3s;
   --theme-transition-timing: ease-in-out;
 
-  /* Font families */
-  --font-family-headers: 'Newsreader', ui-serif, Georgia, serif;
-  --font-family-base: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-family-label: 'Space Grotesk', ui-monospace, monospace;
+  /* Font families: --font-* are emitted by Astro's <Font> component
+     (self-hosted faces + metric-adjusted fallbacks, see astro.config.mjs) */
+  --font-family-headers: var(--font-newsreader, ui-serif, Georgia, serif);
+  --font-family-base: var(--font-inter, ui-sans-serif, system-ui, sans-serif);
+  --font-family-label: var(--font-space-grotesk, ui-monospace, monospace);
   --font-weight-headers-default: 700;
 
   /* Design tokens (replaces @codigo-obsidiana/design-tokens) */
@@ -179,16 +178,14 @@ body {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
   outline: 2px solid var(--oc-primary);
   outline-offset: 2px;
-}
-
-/* Material Symbols */
-.material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-  display: inline-block;
-  line-height: 1;
 }
 
 /* Scrollbar styling */
@@ -256,44 +253,36 @@ h1, h2, h3, h4, h5, h6 {
    Scroll Reveal Animation System
    ============================================ */
 
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(20px);
-  will-change: transform, opacity;
-}
-
-[data-reveal="left"] {
-  transform: translateX(-20px);
-}
-
-[data-reveal="right"] {
-  transform: translateX(20px);
-}
-
-[data-reveal="scale"] {
-  transform: scale(0.97);
-}
-
-[data-reveal].revealed {
-  opacity: 1;
-  transform: translateY(0) translateX(0) scale(1);
-  transition: opacity 0.9s var(--ease-spring),
-    transform 0.9s var(--ease-spring);
-}
-
-[data-reveal-stagger] > [data-reveal] {
-  transition-delay: calc(var(--reveal-index, 0) * 0.06s);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-    will-change: auto;
+/* Content is only hidden for the entrance animation when JS is running
+   (html.js is set by the inline head script) and the user has not asked
+   for reduced motion. Without JS, or with reduced motion, it stays visible. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
   }
 
-  [data-reveal].revealed {
-    transition: none;
+  html.js [data-reveal="left"] {
+    transform: translateX(-20px);
+  }
+
+  html.js [data-reveal="right"] {
+    transform: translateX(20px);
+  }
+
+  html.js [data-reveal="scale"] {
+    transform: scale(0.97);
+  }
+
+  html.js [data-reveal].revealed {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+    transition: opacity 0.9s var(--ease-spring),
+      transform 0.9s var(--ease-spring);
+  }
+
+  html.js [data-reveal-stagger] > [data-reveal] {
+    transition-delay: calc(var(--reveal-index, 0) * 0.06s);
   }
 }
 
@@ -301,12 +290,16 @@ h1, h2, h3, h4, h5, h6 {
    Theme Transition
    ============================================ */
 
+/* Only active while ThemeSwitcher toggles the theme (it adds and then
+   removes html.theme-transition), so it never overrides component
+   transitions such as hover scales. */
 @media (prefers-reduced-motion: no-preference) {
-  :root {
-    * {
-      transition: background-color var(--theme-transition-duration) var(--theme-transition-timing),
-                  color var(--theme-transition-duration) var(--theme-transition-timing),
-                  border-color var(--theme-transition-duration) var(--theme-transition-timing);
-    }
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: background-color var(--theme-transition-duration) var(--theme-transition-timing),
+                color var(--theme-transition-duration) var(--theme-transition-timing),
+                border-color var(--theme-transition-duration) var(--theme-transition-timing);
   }
 }

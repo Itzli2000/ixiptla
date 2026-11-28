@@ -89,7 +89,12 @@
     "home": "Inicio",
     "collection": "Colección",
     "contact": "Contacto",
-    "about": "Acerca de"
+    "about": "Acerca de",
+    "mainLabel": "Navegación principal",
+    "mobileLabel": "Navegación móvil",
+    "homeLink": "Ixiptla, inicio",
+    "menuToggle": "Menú",
+    "languageSwitcher": "Idioma"
   },
   "hero": {
     "imageAlt": "Copa en forma de colibrí, réplica de cerámica policroma"
@@ -411,7 +416,8 @@
     }
   },
   "accessibility": {
-    "skipToContent": "Saltar al contenido"
+    "skipToContent": "Saltar al contenido",
+    "darkMode": "Modo oscuro"
   },
   "seo": {
     "site": {
