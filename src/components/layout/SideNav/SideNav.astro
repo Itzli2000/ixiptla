@@ -19,25 +19,25 @@ const navItems = [
   {
     href: routes.home,
     label: t("navigation.home"),
-    icon: "home",
+    icon: "mdi:home-outline",
     isActive: pathname === routes.home || pathname === `${routes.home}/`,
   },
   {
     href: routes.collection,
     label: t("navigation.collection"),
-    icon: "grid_view",
+    icon: "mdi:view-grid-outline",
     isActive: pathname.startsWith(routes.collection),
   },
   {
     href: routes.about,
     label: t("navigation.about"),
-    icon: "info",
+    icon: "mdi:information-outline",
     isActive: pathname.startsWith(routes.about),
   },
   {
     href: routes.contact,
     label: t("navigation.contact"),
-    icon: "mail",
+    icon: "mdi:email-outline",
     isActive: pathname.startsWith(routes.contact),
   },
 ];
@@ -50,8 +50,10 @@ const navItems = [
 ></div>
 
 <aside
+  id="mobile-sidenav"
+  inert
   class="sidenav-drawer fixed left-0 top-0 h-full flex flex-col pt-8 px-4 bg-(--oc-surface-container-lowest) w-72 z-[70] -translate-x-full transition-transform duration-300 lg:hidden"
-  aria-label="Mobile navigation"
+  aria-label={t("navigation.mobileLabel")}
 >
   <!-- Header -->
   <div class="px-4 mb-8">
@@ -72,10 +74,10 @@ const navItems = [
             "sidenav-link flex items-center gap-4 px-4 py-3 font-label text-xs uppercase tracking-widest transition-all",
             item.isActive
               ? "text-(--oc-primary) bg-(--oc-surface-container-high) font-bold border-l-4 border-(--oc-primary)"
-              : "text-stone-600 hover:text-stone-300 hover:bg-(--oc-surface-container-low)",
+              : "text-(--oc-on-surface-variant) hover:text-(--oc-on-surface) hover:bg-(--oc-surface-container-low)",
           ]}
         >
-          <span class="material-symbols-outlined">{item.icon}</span>
+          <Icon name={item.icon} class="block w-6 h-6 shrink-0" aria-hidden="true" />
           {item.label}
         </a>
       ))
@@ -85,44 +87,105 @@ const navItems = [
 </aside>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
-    const overlay = document.querySelector(".sidenav-overlay") as HTMLElement;
-    const drawer = document.querySelector(".sidenav-drawer") as HTMLElement;
-    const toggleBtn = document.querySelector(".sidenav-toggle") as HTMLElement;
+  let controller: AbortController | undefined;
 
+  function setupSideNav(): void {
+    controller?.abort();
+    controller = new AbortController();
+    const { signal } = controller;
+
+    const overlay = document.querySelector<HTMLElement>(".sidenav-overlay");
+    const drawer = document.querySelector<HTMLElement>(".sidenav-drawer");
+    const toggleBtn = document.querySelector<HTMLElement>(".sidenav-toggle");
     if (!overlay || !drawer || !toggleBtn) return;
+
+    // Everything outside the drawer that must not be reachable while it is open.
+    const background = () =>
+      [document.querySelector("main"), document.querySelector("footer")].filter(
+        (el): el is HTMLElement => el !== null,
+      );
+
+    const isOpen = () => !drawer.classList.contains("-translate-x-full");
+
+    const focusables = () =>
+      Array.from(
+        drawer.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
 
     const openDrawer = () => {
       overlay.classList.remove("hidden");
       drawer.classList.remove("-translate-x-full");
+      drawer.inert = false;
+      background().forEach((el) => (el.inert = true));
       toggleBtn.setAttribute("aria-expanded", "true");
       document.body.style.overflow = "hidden";
+      focusables()[0]?.focus();
     };
 
-    const closeDrawer = () => {
+    const closeDrawer = ({ restoreFocus = false } = {}) => {
       overlay.classList.add("hidden");
       drawer.classList.add("-translate-x-full");
+      drawer.inert = true;
+      background().forEach((el) => (el.inert = false));
       toggleBtn.setAttribute("aria-expanded", "false");
       document.body.style.overflow = "";
+      if (restoreFocus) toggleBtn.focus();
     };
 
-    toggleBtn.addEventListener("click", () => {
-      const isOpen = !drawer.classList.contains("-translate-x-full");
-      isOpen ? closeDrawer() : openDrawer();
+    toggleBtn.addEventListener(
+      "click",
+      () => (isOpen() ? closeDrawer() : openDrawer()),
+      { signal },
+    );
+    overlay.addEventListener("click", () => closeDrawer({ restoreFocus: true }), {
+      signal,
     });
-
-    overlay.addEventListener("click", closeDrawer);
-
-    // Close on nav link click
     drawer.querySelectorAll(".sidenav-link").forEach((link) => {
-      link.addEventListener("click", closeDrawer);
+      link.addEventListener("click", () => closeDrawer(), { signal });
     });
 
-    // Close on Escape
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !drawer.classList.contains("-translate-x-full")) {
-        closeDrawer();
-      }
-    });
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if (!isOpen()) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeDrawer({ restoreFocus: true });
+          return;
+        }
+        if (e.key !== "Tab") return;
+        // Keep focus cycling inside the drawer.
+        const items = focusables();
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey && (active === first || !drawer.contains(active))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (active === last || !drawer.contains(active))) {
+          e.preventDefault();
+          first.focus();
+        }
+      },
+      { signal },
+    );
+
+    // The drawer is lg:hidden; never leave the page locked behind it.
+    window.matchMedia("(min-width: 1024px)").addEventListener(
+      "change",
+      (e) => {
+        if (e.matches && isOpen()) closeDrawer();
+      },
+      { signal },
+    );
+  }
+
+  document.addEventListener("astro:page-load", setupSideNav);
+  document.addEventListener("astro:before-swap", () => {
+    controller?.abort();
+    document.body.style.overflow = "";
   });
 </script>

@@ -1,0 +1,114 @@
+---
+/**
+ * Theme bootstrap for <head>. Must be rendered right after the charset and
+ * viewport metas, in every layout, so data-theme is set before first paint.
+ *
+ * Rules:
+ * - A stored override (localStorage "theme") wins; otherwise follow the OS.
+ * - Choosing the theme the OS already uses clears the override.
+ * - OS changes only repaint; they never write or clear storage.
+ * - Other tabs stay in sync through the storage event.
+ * - Astro view transitions: the theme is applied to the incoming document
+ *   in astro:before-swap so navigation never flashes the wrong theme.
+ *
+ * Exposes window.__ixTheme for ThemeSwitcher.
+ */
+---
+
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#131313" />
+<script is:inline>
+  (function () {
+    var KEY = "theme";
+    var DARK = "ixpitla";
+    var LIGHT = "ixpitla-light";
+    var COLORS = { ixpitla: "#131313", "ixpitla-light": "#fef9f2" };
+    var FADE_CLASS = "theme-transition";
+    var FADE_MS = 350;
+    var mq = null;
+    try { mq = window.matchMedia("(prefers-color-scheme: light)"); } catch (e) {}
+
+    function system() {
+      return mq && mq.matches ? LIGHT : DARK;
+    }
+
+    function stored() {
+      try {
+        var s = localStorage.getItem(KEY);
+        if (s === "ixpitla-dark") {
+          // Legacy value from an older theme switcher.
+          localStorage.setItem(KEY, DARK);
+          return DARK;
+        }
+        return s === DARK || s === LIGHT ? s : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function resolve() {
+      return stored() || system();
+    }
+
+    function paint(doc, theme) {
+      var root = doc.documentElement;
+      root.setAttribute("data-theme", theme);
+      root.classList.add("js");
+      var meta = doc.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", COLORS[theme]);
+    }
+
+    paint(document, resolve());
+
+    // This script can be re-evaluated; register listeners once.
+    if (window.__ixTheme) return;
+
+    var listeners = [];
+    var fadeTimer;
+
+    function repaint(theme) {
+      var root = document.documentElement;
+      root.classList.add(FADE_CLASS);
+      paint(document, theme);
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(function () {
+        root.classList.remove(FADE_CLASS);
+      }, FADE_MS);
+      for (var i = 0; i < listeners.length; i++) listeners[i](theme);
+    }
+
+    window.__ixTheme = {
+      DARK: DARK,
+      LIGHT: LIGHT,
+      current: function () {
+        return document.documentElement.getAttribute("data-theme") === LIGHT ? LIGHT : DARK;
+      },
+      choose: function (theme) {
+        try {
+          if (theme === system()) localStorage.removeItem(KEY);
+          else localStorage.setItem(KEY, theme);
+        } catch (e) {}
+        repaint(theme);
+      },
+      onChange: function (fn) {
+        listeners.push(fn);
+      },
+    };
+
+    document.addEventListener("astro:before-swap", function (e) {
+      paint(e.newDocument, resolve());
+    });
+
+    if (mq) {
+      var onSystemChange = function () {
+        if (!stored()) repaint(system());
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
+      else if (mq.addListener) mq.addListener(onSystemChange);
+    }
+
+    window.addEventListener("storage", function (e) {
+      if (e.key === KEY || e.key === null) repaint(resolve());
+    });
+  })();
+</script>

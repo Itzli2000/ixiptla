@@ -1,5 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import { Font } from "astro:assets";
+import ThemeHead from "../components/common/ThemeSwitcher/ThemeHead.astro";
 import "../styles/global.css";
 import type { Language } from "../types";
 import { useTranslations } from "../i18n/utils";
@@ -48,8 +50,13 @@ const pageKeywords = `${lang === "es" ? "experiencia 3D" : "3D experience"}, ${s
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <ThemeHead />
     <meta name="format-detection" content="telephone=no" />
-    <meta name="theme-color" content="#131313" />
+
+    <!-- Self-hosted fonts (astro.config.mjs) -->
+    <Font cssVariable="--font-inter" />
+    <Font cssVariable="--font-newsreader" />
+    <Font cssVariable="--font-space-grotesk" />
 
     <!-- Favicon and Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

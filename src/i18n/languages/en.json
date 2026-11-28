@@ -89,7 +89,13 @@
     "home": "Home",
     "collection": "Collection",
     "contact": "Contact",
-    "about": "About"
+    "about": "About",
+    "mainLabel": "Main navigation",
+    "mobileLabel": "Mobile navigation",
+    "homeLink": "Ixiptla home",
+    "menuToggle": "Menu",
+    "languageSwitcher": "Language",
+    "switchLanguage": "View in Spanish"
   },
   "hero": {
     "imageAlt": "Hummingbird-shaped cup, polychrome ceramic replica"
@@ -411,7 +417,8 @@
     }
   },
   "accessibility": {
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "darkMode": "Dark mode"
   },
   "seo": {
     "site": {

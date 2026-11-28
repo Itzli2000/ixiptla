@@ -1,14 +1,18 @@
 ---
+import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
+
 interface Props {
   class?: string;
 }
 
 const { class: className = "" } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
 <button
-  class={`swap swap-rotate theme-toggle ${className}`}
-  aria-label="Toggle dark mode"
+  class={`swap swap-rotate theme-toggle max-lg:size-11 ${className}`}
+  aria-label={t("accessibility.darkMode")}
+  aria-pressed="true"
   type="button"
 >
   <!-- sun icon (dark mode active) -->
@@ -37,59 +41,31 @@ const { class: className = "" } = Astro.props;
 </button>
 
 <script is:inline>
-  (function() {
-    var DARK = "ixpitla";
-    var LIGHT = "ixpitla-light";
+  // Theme state lives in ThemeHead.astro (window.__ixTheme). This only wires
+  // the buttons; it re-runs after each client-side navigation.
+  (function () {
+    var api = window.__ixTheme;
+    if (!api) return;
 
-    function getTheme() {
-      try {
-        var saved = localStorage.getItem("theme");
-        if (saved === "ixpitla-dark") saved = null;
-        if (saved === DARK || saved === LIGHT) return saved;
-      } catch(e) {}
-      return DARK;
-    }
-
-    function syncAllButtons(theme) {
-      document.querySelectorAll(".theme-toggle").forEach(function(btn) {
-        if (theme === LIGHT) {
-          btn.classList.add("swap-active");
-        } else {
-          btn.classList.remove("swap-active");
-        }
-      });
-    }
-
-    function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      syncAllButtons(theme);
-    }
-
-    // Apply immediately
-    applyTheme(getTheme());
-
-    function setup() {
-      document.querySelectorAll(".theme-toggle").forEach(function(btn) {
+    function sync(theme) {
+      document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+        btn.classList.toggle("swap-active", theme === api.LIGHT);
+        btn.setAttribute("aria-pressed", theme === api.DARK ? "true" : "false");
         if (btn.dataset.themeReady) return;
         btn.dataset.themeReady = "1";
-
-        btn.addEventListener("click", function() {
-          var current = document.documentElement.getAttribute("data-theme");
-          var next = (current === LIGHT) ? DARK : LIGHT;
-          applyTheme(next);
-          try { localStorage.setItem("theme", next); } catch(e) {}
+        btn.addEventListener("click", function () {
+          api.choose(api.current() === api.LIGHT ? api.DARK : api.LIGHT);
         });
       });
     }
 
-    setup();
-    document.addEventListener("DOMContentLoaded", setup);
-    document.addEventListener("astro:page-load", function() {
-      applyTheme(getTheme());
-      setup();
-    });
-    document.addEventListener("astro:before-swap", function() {
-      applyTheme(getTheme());
+    sync(api.current());
+
+    if (window.__ixThemeButtons) return;
+    window.__ixThemeButtons = true;
+    api.onChange(sync);
+    document.addEventListener("astro:page-load", function () {
+      sync(api.current());
     });
   })();
 </script>
