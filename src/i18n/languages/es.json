@@ -357,7 +357,16 @@
       "inquiryClassification": "Asunto",
       "transmissionContent": "Mensaje",
       "submit": "Enviar",
-      "disclaimer": "El formulario aún no envía mensajes. Por ahora, escríbenos por correo electrónico.",
+      "disclaimer": "Tu mensaje se envía a nuestro correo a través de Web3Forms. Solo usamos tus datos para responderte.",
+      "unavailable": "El formulario no está disponible en este momento. Por ahora, escríbenos por correo electrónico.",
+      "sending": "Enviando...",
+      "success": "Gracias, tu mensaje fue enviado. Te responderemos lo antes posible.",
+      "error": "No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por correo electrónico.",
+      "validation": {
+        "required": "Este campo es obligatorio.",
+        "email": "Escribe un correo electrónico válido.",
+        "messageTooShort": "El mensaje debe tener al menos 10 caracteres."
+      },
       "namePlaceholder": "NOMBRE COMPLETO",
       "emailPlaceholder": "TU@CORREO.COM",
       "messagePlaceholder": "ESCRIBE TU MENSAJE...",

@@ -29,6 +29,7 @@ const formLabels = {
   messagePlaceholder: t('contact.form.messagePlaceholder'),
   submit: t('contact.form.submit'),
   disclaimer: t('contact.form.disclaimer'),
+  unavailable: t('contact.form.unavailable'),
   missionTitle: t('contact.sidebar.missionTitle'),
   missionText: t('contact.sidebar.missionText'),
   missionLink: t('contact.sidebar.readProtocol'),
@@ -37,6 +38,22 @@ const formLabels = {
 };
 
 const subjectOptions = translations.contact.form.subjects;
+
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
+const formEnabled = web3formsKey.length > 0;
+
+const formMessages = {
+  sending: t('contact.form.sending'),
+  success: t('contact.form.success'),
+  error: t('contact.form.error'),
+  required: t('contact.form.validation.required'),
+  email: t('contact.form.validation.email'),
+  messageTooShort: t('contact.form.validation.messageTooShort'),
+};
+
+const inputClass = "w-full bg-(--oc-surface-container-lowest) border-none text-(--oc-on-surface) font-body p-4 placeholder:text-(--oc-outline)/30 placeholder:uppercase placeholder:text-[10px] placeholder:tracking-widest focus:border-b-2 focus:border-(--oc-tertiary) focus:ring-0 transition-all aria-[invalid=true]:border-b-2 aria-[invalid=true]:border-(--oc-primary)";
+const labelClass = "font-label text-[10px] uppercase tracking-[0.3em] text-(--oc-tertiary) block mb-4";
+const fieldErrorClass = "field-error font-label text-[10px] tracking-widest text-(--oc-primary) min-h-4";
 ---
 
 <Layout title={hero.title} description={hero.description} lang={lang}>
@@ -85,63 +102,106 @@ const subjectOptions = translations.contact.form.subjects;
       <!-- Main Form Section -->
       <div class="lg:col-span-8 order-1 lg:order-2">
         <div class="bg-(--oc-surface-container-low) p-6 sm:p-10 md:p-16 relative overflow-hidden">
-          <form action="#" class="relative z-10 space-y-12">
+          <form
+            id="contact-form"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+            novalidate
+            data-enabled={formEnabled ? "true" : "false"}
+            data-messages={JSON.stringify(formMessages)}
+            class="relative z-10 space-y-12"
+          >
+            <input type="hidden" name="access_key" value={web3formsKey} />
+            <input type="hidden" name="from_name" value="Ixiptla" />
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
               <div class="space-y-4">
-                <label class="font-label text-[10px] uppercase tracking-[0.3em] text-(--oc-tertiary) block mb-4">
+                <label for="contact-name" class={labelClass}>
                   {formLabels.name}
                 </label>
                 <input
+                  id="contact-name"
+                  name="name"
                   type="text"
-                  class="w-full bg-(--oc-surface-container-lowest) border-none text-(--oc-on-surface) font-body p-4 placeholder:text-(--oc-outline)/30 placeholder:uppercase placeholder:text-[10px] placeholder:tracking-widest focus:border-b-2 focus:border-(--oc-tertiary) focus:ring-0 transition-all"
+                  required
+                  maxlength="120"
+                  autocomplete="name"
+                  aria-describedby="contact-name-error"
+                  class={inputClass}
                   placeholder={formLabels.namePlaceholder}
                 />
+                <p id="contact-name-error" class={fieldErrorClass} aria-live="polite"></p>
               </div>
               <div class="space-y-4">
-                <label class="font-label text-[10px] uppercase tracking-[0.3em] text-(--oc-tertiary) block mb-4">
+                <label for="contact-email" class={labelClass}>
                   {formLabels.email}
                 </label>
                 <input
+                  id="contact-email"
+                  name="email"
                   type="email"
-                  class="w-full bg-(--oc-surface-container-lowest) border-none text-(--oc-on-surface) font-body p-4 placeholder:text-(--oc-outline)/30 placeholder:uppercase placeholder:text-[10px] placeholder:tracking-widest focus:border-b-2 focus:border-(--oc-tertiary) focus:ring-0 transition-all"
+                  required
+                  maxlength="200"
+                  autocomplete="email"
+                  aria-describedby="contact-email-error"
+                  class={inputClass}
                   placeholder={formLabels.emailPlaceholder}
                 />
+                <p id="contact-email-error" class={fieldErrorClass} aria-live="polite"></p>
               </div>
             </div>
 
             <div class="space-y-4">
-              <label class="font-label text-[10px] uppercase tracking-[0.3em] text-(--oc-tertiary) block mb-4">
+              <label for="contact-subject" class={labelClass}>
                 {formLabels.subject}
               </label>
-              <select class="w-full bg-(--oc-surface-container-lowest) border-none text-(--oc-on-surface) font-label uppercase text-[10px] tracking-widest p-4 focus:border-b-2 focus:border-(--oc-tertiary) focus:ring-0 transition-all">
+              <select
+                id="contact-subject"
+                name="subject"
+                class="w-full bg-(--oc-surface-container-lowest) border-none text-(--oc-on-surface) font-label uppercase text-[10px] tracking-widest p-4 focus:border-b-2 focus:border-(--oc-tertiary) focus:ring-0 transition-all"
+              >
                 {subjectOptions.map((option) => (
-                  <option>{option}</option>
+                  <option value={option}>{option}</option>
                 ))}
               </select>
             </div>
 
             <div class="space-y-4">
-              <label class="font-label text-[10px] uppercase tracking-[0.3em] text-(--oc-tertiary) block mb-4">
+              <label for="contact-message" class={labelClass}>
                 {formLabels.message}
               </label>
               <textarea
+                id="contact-message"
+                name="message"
                 rows="6"
-                class="w-full bg-(--oc-surface-container-lowest) border-none text-(--oc-on-surface) font-body p-4 placeholder:text-(--oc-outline)/30 placeholder:uppercase placeholder:text-[10px] placeholder:tracking-widest focus:border-b-2 focus:border-(--oc-tertiary) focus:ring-0 transition-all resize-none"
+                required
+                minlength="10"
+                maxlength="5000"
+                aria-describedby="contact-message-error"
+                class={`${inputClass} resize-none`}
                 placeholder={formLabels.messagePlaceholder}
               ></textarea>
+              <p id="contact-message-error" class={fieldErrorClass} aria-live="polite"></p>
             </div>
 
             <div class="pt-6">
               <button
                 type="submit"
-                disabled
-                aria-disabled="true"
+                disabled={!formEnabled}
+                aria-disabled={formEnabled ? undefined : "true"}
                 class="w-full md:w-auto disabled:opacity-50 disabled:cursor-not-allowed obsidian-gradient text-(--oc-on-primary) px-16 py-5 font-label uppercase text-xs tracking-[0.4em] font-bold hover:opacity-90 active:scale-95 transition-all shadow-xl"
               >
                 {formLabels.submit}
               </button>
+              <p
+                id="contact-status"
+                role="status"
+                aria-live="polite"
+                class="hidden mt-6 font-body text-sm p-4 border-l-2 data-[state=success]:border-(--oc-tertiary) data-[state=success]:text-(--oc-on-surface) data-[state=error]:border-(--oc-primary) data-[state=error]:text-(--oc-primary) data-[state=sending]:border-(--oc-outline-variant) data-[state=sending]:text-(--oc-on-surface-variant)"
+              ></p>
               <p class="mt-4 font-label text-[9px] text-(--oc-outline)/50 uppercase tracking-widest text-center md:text-left">
-                {formLabels.disclaimer}
+                {formEnabled ? formLabels.disclaimer : formLabels.unavailable}
               </p>
             </div>
           </form>
@@ -150,3 +210,84 @@ const subjectOptions = translations.contact.form.subjects;
     </div>
   </main>
 </Layout>
+
+<script>
+  type FormMessages = Record<"sending" | "success" | "error" | "required" | "email" | "messageTooShort", string>;
+
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function setFieldError(field: HTMLInputElement | HTMLTextAreaElement, message: string) {
+    const errorEl = document.getElementById(`${field.id}-error`);
+    if (errorEl) errorEl.textContent = message;
+    if (message) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+  }
+
+  function validateField(field: HTMLInputElement | HTMLTextAreaElement, messages: FormMessages): boolean {
+    const value = field.value.trim();
+    let message = "";
+    if (!value) message = messages.required;
+    else if (field.type === "email" && !EMAIL_PATTERN.test(value)) message = messages.email;
+    else if (field.name === "message" && value.length < 10) message = messages.messageTooShort;
+    setFieldError(field, message);
+    return message === "";
+  }
+
+  function setStatus(statusEl: HTMLElement, state: "sending" | "success" | "error" | "idle", text = "") {
+    statusEl.dataset.state = state;
+    statusEl.textContent = text;
+    statusEl.classList.toggle("hidden", state === "idle");
+  }
+
+  function initContactForm() {
+    const form = document.getElementById("contact-form") as HTMLFormElement | null;
+    if (!form || form.dataset.bound === "true" || form.dataset.enabled !== "true") return;
+    form.dataset.bound = "true";
+
+    const messages = JSON.parse(form.dataset.messages ?? "{}") as FormMessages;
+    const statusEl = document.getElementById("contact-status") as HTMLElement;
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const fields = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[required], textarea[required]")
+    );
+
+    fields.forEach((field) => {
+      field.addEventListener("blur", () => validateField(field, messages));
+      field.addEventListener("input", () => {
+        if (field.getAttribute("aria-invalid") === "true") validateField(field, messages);
+      });
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const results = fields.map((field) => validateField(field, messages));
+      const firstInvalid = fields[results.indexOf(false)];
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      setStatus(statusEl, "sending", messages.sending);
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        });
+        const result = (await response.json().catch(() => ({}))) as { success?: boolean };
+        if (!response.ok || !result.success) throw new Error(`Web3Forms responded ${response.status}`);
+        form.reset();
+        setStatus(statusEl, "success", messages.success);
+      } catch (error) {
+        console.error("Contact form submission failed", error);
+        setStatus(statusEl, "error", messages.error);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
+
+  document.addEventListener("astro:page-load", initContactForm);
+</script>

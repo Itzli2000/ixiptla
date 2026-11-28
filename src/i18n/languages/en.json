@@ -365,7 +365,16 @@
       "inquiryClassification": "Subject",
       "transmissionContent": "Message",
       "submit": "Send",
-      "disclaimer": "This form does not send messages yet. For now, please reach us by email.",
+      "disclaimer": "Your message is delivered to our inbox through Web3Forms. We only use your details to reply to you.",
+      "unavailable": "The form is not available right now. For now, please reach us by email.",
+      "sending": "Sending...",
+      "success": "Thank you, your message was sent. We will reply as soon as we can.",
+      "error": "We could not send your message. Please try again or reach us by email.",
+      "validation": {
+        "required": "This field is required.",
+        "email": "Please enter a valid email address.",
+        "messageTooShort": "Your message must be at least 10 characters long."
+      },
       "namePlaceholder": "FULL NAME",
       "emailPlaceholder": "YOU@EMAIL.COM",
       "messagePlaceholder": "WRITE YOUR MESSAGE...",
