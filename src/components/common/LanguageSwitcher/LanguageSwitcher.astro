@@ -12,18 +12,40 @@ const otherLang: Language = lang === "en" ? "es" : "en";
 const otherLangPath =
   currentPath.replace(new RegExp(`^/${lang}(?=/|$)`), `/${otherLang}`).replace(/(.)\/+$/, "$1");
 const otherLangCode = otherLang.toUpperCase();
+const currentLangCode = lang.toUpperCase();
+
+// Always shown in the same order, "ES / EN", with the current one as plain text.
+const order: Language[] = ["es", "en"];
 ---
 
-<div class="language-switcher" role="navigation" aria-label={t("navigation.languageSwitcher")}>
-  <a
-    href={otherLangPath}
-    class="language-switcher-link max-lg:inline-flex max-lg:items-center max-lg:justify-center max-lg:min-w-11 max-lg:min-h-11 px-2 py-1 bg-dark text-light hover:bg-secondary hover:text-dark rounded transition-colors duration-300"
-    aria-label={`${otherLangCode} – ${t("navigation.switchLanguage")}`}
-    hreflang={otherLang}
-    data-base-href={otherLangPath}
-  >
-    {otherLangCode}
-  </a>
+<div
+  class="language-switcher flex items-center text-v-15 text-v-muted"
+  role="navigation"
+  aria-label={t("navigation.languageSwitcher")}
+>
+  {
+    order.map((code, index) => (
+      <>
+        {index > 0 && <span aria-hidden="true">/</span>}
+        {code === lang ? (
+          <span class="inline-flex min-h-11 min-w-9 items-center justify-center text-v-text" aria-current="true">
+            {currentLangCode}
+          </span>
+        ) : (
+          <a
+            href={otherLangPath}
+            class="language-switcher-link inline-flex min-h-11 min-w-9 items-center justify-center hover:text-v-text"
+            aria-label={`${otherLangCode}, ${t("navigation.switchLanguage")}`}
+            hreflang={otherLang}
+            lang={otherLang}
+            data-base-href={otherLangPath}
+          >
+            {otherLangCode}
+          </a>
+        )}
+      </>
+    ))
+  }
 </div>
 
 <script>

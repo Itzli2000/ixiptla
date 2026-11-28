@@ -1,180 +1,162 @@
 @import "tailwindcss";
 
+/* Raw Vitrina tokens (OKLCH, light and dark variants side by side).
+   Source of truth: @codigo-obsidiana/design-tokens, brand "ixiptla". */
+@import "@codigo-obsidiana/design-tokens/ixiptla/css";
+
+/* Built-in DaisyUI themes off: only the two generated ones exist. */
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* DaisyUI themes "ixiptla" (light, sala de día) and "ixiptla-dark" (dark,
+   sala de noche), generated from @codigo-obsidiana/themes by the
+   ixiptla-daisyui-theme integration in astro.config.mjs. */
+@import "./generated/daisyui-ixiptla.css";
+
 /* ============================================
-   DaisyUI Theme Configuration
-   Obsidian Codex: Dark default, Light available
+   Vitrina semantic layer
+   Only maps package tokens to roles; no color value lives here.
+   data-theme is set before first paint by ThemeHead.astro.
    ============================================ */
 
-@plugin "daisyui" {
-  themes: "ixpitla" --default --prefersdark, "ixpitla-light";
+:root,
+[data-theme="ixiptla"] {
+  --v-bg: var(--color-base-light-100);
+  --v-surface: var(--color-base-light-200);
+  --v-surface-strong: var(--color-base-light-300);
+  --v-text: var(--color-base-light-content);
+  --v-muted: var(--color-base-light-muted);
+  --v-accent: var(--color-accent-light-text);
+  --v-accent-fill: var(--color-accent-light-default);
+  --v-on-accent: var(--color-accent-light-content);
+  --v-line: var(--color-border-light-subtle);
+  --v-line-strong: var(--color-border-light-default);
+  --v-ring: var(--color-ring-light-default);
+  --v-stage-1: var(--color-stage-light-1);
+  --v-stage-2: var(--color-stage-light-2);
+  --v-shadow: var(--color-shadow-light-default);
+  --v-error: var(--color-error-light-text);
 }
 
-@plugin "daisyui/theme" {
-  name: "ixpitla";
-  color-scheme: dark;
-
-  --color-base-100: #131313;
-  --color-base-200: #1c1b1b;
-  --color-base-300: #2a2a2a;
-  --color-base-content: #e5e2e1;
-
-  --color-primary: #ffb59e;
-  --color-primary-content: #5e1700;
-
-  --color-secondary: #bec9be;
-  --color-secondary-content: #29332b;
-
-  --color-accent: #e9c349;
-  --color-accent-content: #3c2f00;
-
-  --color-neutral: #353534;
-  --color-neutral-content: #c4c7c7;
-
-  --color-info: oklch(70% 0.2 220);
-  --color-success: oklch(70% 0.25 140);
-  --color-warning: oklch(85% 0.2 80);
-  --color-error: #ffb4ab;
-  --color-info-content: #131313;
-  --color-success-content: #131313;
-  --color-warning-content: #131313;
-  --color-error-content: #690005;
-
-  --radius-selector: 0px;
-  --radius-field: 0px;
-  --radius-box: 0px;
-  --size-selector: var(--design-size-selector);
-  --size-field: var(--design-size-field);
-  --border: 0px;
-  --depth: 0;
-  --noise: 0;
+[data-theme="ixiptla-dark"] {
+  --v-bg: var(--color-base-dark-100);
+  --v-surface: var(--color-base-dark-200);
+  --v-surface-strong: var(--color-base-dark-300);
+  --v-text: var(--color-base-dark-content);
+  --v-muted: var(--color-base-dark-muted);
+  --v-accent: var(--color-accent-dark-text);
+  --v-accent-fill: var(--color-accent-dark-default);
+  --v-on-accent: var(--color-accent-dark-content);
+  --v-line: var(--color-border-dark-subtle);
+  --v-line-strong: var(--color-border-dark-default);
+  --v-ring: var(--color-ring-dark-default);
+  --v-stage-1: var(--color-stage-dark-1);
+  --v-stage-2: var(--color-stage-dark-2);
+  --v-shadow: var(--color-shadow-dark-default);
+  --v-error: var(--color-error-dark-text);
 }
 
-@plugin "daisyui/theme" {
-  name: "ixpitla-light";
-  color-scheme: light;
-
-  --color-base-100: #fef9f2;
-  --color-base-200: #f2ede6;
-  --color-base-300: #ece7e1;
-  --color-base-content: #1d1c17;
-
-  --color-primary: #8a4b31;
-  --color-primary-content: #fef9f2;
-
-  --color-secondary: #3d6375;
-  --color-secondary-content: #fef9f2;
-
-  --color-accent: #957a00;
-  --color-accent-content: #1d1c17;
-
-  --color-neutral: #5c5c5c;
-  --color-neutral-content: #fef9f2;
-
-  --color-info: oklch(65% 0.2 220);
-  --color-success: oklch(65% 0.25 140);
-  --color-warning: oklch(80% 0.25 80);
-  --color-error: #ba1a1a;
-  --color-info-content: #fef9f2;
-  --color-success-content: #fef9f2;
-  --color-warning-content: #1d1c17;
-  --color-error-content: #fef9f2;
-
-  --radius-selector: 0px;
-  --radius-field: 0px;
-  --radius-box: 0px;
-  --size-selector: var(--design-size-selector);
-  --size-field: var(--design-size-field);
-  --border: 0px;
-  --depth: 0;
-  --noise: 0;
+/* No JS (ThemeHead could not set data-theme): follow the system. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --v-bg: var(--color-base-dark-100);
+    --v-surface: var(--color-base-dark-200);
+    --v-surface-strong: var(--color-base-dark-300);
+    --v-text: var(--color-base-dark-content);
+    --v-muted: var(--color-base-dark-muted);
+    --v-accent: var(--color-accent-dark-text);
+    --v-accent-fill: var(--color-accent-dark-default);
+    --v-on-accent: var(--color-accent-dark-content);
+    --v-line: var(--color-border-dark-subtle);
+    --v-line-strong: var(--color-border-dark-default);
+    --v-ring: var(--color-ring-dark-default);
+    --v-stage-1: var(--color-stage-dark-1);
+    --v-stage-2: var(--color-stage-dark-2);
+    --v-shadow: var(--color-shadow-dark-default);
+    --v-error: var(--color-error-dark-text);
+  }
 }
 
 /* ============================================
-   Obsidian Codex Design System
+   Typography
+   Families: Astro's <Font> emits --font-bodoni-moda / --font-public-sans
+   (self-hosted faces + metric-adjusted fallbacks, see astro.config.mjs);
+   the package's family stacks are the fallback if those are missing.
+   Scale: docs/design/vitrina.md. Not in the token package yet (toolkit
+   follow-up), so it is defined here once.
    ============================================ */
 
 :root {
-  --theme-transition-duration: 0.3s;
-  --theme-transition-timing: ease-in-out;
+  --v-font-display: var(--font-bodoni-moda, var(--font-family-headers));
+  --v-font-text: var(--font-public-sans, var(--font-family-base));
 
-  /* Font families: --font-* are emitted by Astro's <Font> component
-     (self-hosted faces + metric-adjusted fallbacks, see astro.config.mjs) */
-  --font-family-headers: var(--font-newsreader, ui-serif, Georgia, serif);
-  --font-family-base: var(--font-inter, ui-sans-serif, system-ui, sans-serif);
-  --font-family-label: var(--font-space-grotesk, ui-monospace, monospace);
-  --font-weight-headers-default: 700;
+  --v-size-14: 0.875rem;
+  --v-size-15: 0.9375rem;
+  --v-size-17: 1.0625rem;
+  --v-size-19: 1.1875rem;
+  --v-size-22: 1.375rem;
+  --v-size-36: 2.25rem;
+  --v-size-58: 3.625rem;
+  --v-size-hero: clamp(2.5rem, 1.6rem + 3.6vw, 4.125rem);
+  --v-leading-text: 1.65;
+  --v-leading-display: 1.1;
 
-  /* Design tokens (replaces @codigo-obsidiana/design-tokens) */
-  --design-size-selector: 0.25rem;
-  --design-size-field: 0.25rem;
-
-  /* Obsidian Codex surface hierarchy (dark default) */
-  --oc-background: #131313;
-  --oc-surface: #131313;
-  --oc-surface-container-lowest: #0e0e0e;
-  --oc-surface-container-low: #1c1b1b;
-  --oc-surface-container: #201f1f;
-  --oc-surface-container-high: #2a2a2a;
-  --oc-surface-container-highest: #353534;
-  --oc-surface-bright: #3a3939;
-  --oc-on-surface: #e5e2e1;
-  --oc-on-surface-variant: #c4c7c7;
-  --oc-primary: #ffb59e;
-  --oc-primary-container: #290600;
-  --oc-on-primary: #5e1700;
-  --oc-tertiary: #e9c349;
-  --oc-outline-variant: #444748;
-
-  /* Border radius: 0 everywhere */
-  --design-radius-box: 0px;
-  --design-radius-selector: 0px;
-  --design-radius-field: 0px;
-  --design-border-width: 0px;
-
-  /* Animation curves */
-  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.25, 1, 0.5, 1);
+  --v-duration-ui: 150ms;
 }
 
-/* Light mode overrides */
-[data-theme="ixpitla-light"] {
-  --oc-background: #fef9f2;
-  --oc-surface: #fef9f2;
-  --oc-surface-container-lowest: #ffffff;
-  --oc-surface-container-low: #f8f3ec;
-  --oc-surface-container: #f2ede6;
-  --oc-surface-container-high: #ece7e1;
-  --oc-surface-container-highest: #e7e2db;
-  --oc-surface-bright: #fef9f2;
-  --oc-on-surface: #1d1c17;
-  --oc-on-surface-variant: #53433d;
-  --oc-primary: #8a4b31;
-  --oc-primary-container: #ffdbd0;
-  --oc-on-primary: #ffffff;
-  --oc-tertiary: #957a00;
-  --oc-outline-variant: #d8c2ba;
+/* Utilities: text-v-14 … text-v-58, text-v-hero, font-display, font-text,
+   bg-v-bg, text-v-muted, border-v-line, etc. */
+@theme inline {
+  --text-v-14: var(--v-size-14);
+  --text-v-15: var(--v-size-15);
+  --text-v-17: var(--v-size-17);
+  --text-v-19: var(--v-size-19);
+  --text-v-22: var(--v-size-22);
+  --text-v-36: var(--v-size-36);
+  --text-v-58: var(--v-size-58);
+  --text-v-hero: var(--v-size-hero);
+
+  --font-display: var(--v-font-display);
+  --font-text: var(--v-font-text);
+
+  --color-v-bg: var(--v-bg);
+  --color-v-surface: var(--v-surface);
+  --color-v-text: var(--v-text);
+  --color-v-muted: var(--v-muted);
+  --color-v-accent: var(--v-accent);
+  --color-v-line: var(--v-line);
 }
 
 /* ============================================
-   Base Styles
+   Base
    ============================================ */
 
+/* Only 400–500 (Bodoni) and 400–600 (Public Sans) are loaded: use the
+   nearest real weight instead of a faux bold. */
+html {
+  font-synthesis-weight: none;
+}
+
 body {
-  font-family: var(--font-family-base);
-  background-color: var(--oc-background);
-  color: var(--oc-on-surface);
+  font-family: var(--v-font-text);
+  font-size: var(--v-size-17);
+  line-height: var(--v-leading-text);
+  background-color: var(--v-bg);
+  color: var(--v-text);
   padding-top: 4rem;
   overflow-x: hidden;
 }
 
-::selection {
-  background-color: rgba(255, 181, 158, 0.3);
-  color: var(--oc-primary);
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--v-font-display);
+  font-weight: var(--font-weight-headers-default);
+  line-height: var(--v-leading-display);
 }
 
-[data-theme="ixpitla-light"] ::selection {
-  background-color: rgba(138, 75, 49, 0.2);
-  color: var(--oc-primary);
+::selection {
+  background-color: color-mix(in oklch, var(--v-accent-fill) 30%, transparent);
+  color: var(--v-text);
 }
 
 a:focus-visible,
@@ -184,7 +166,7 @@ select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--oc-primary);
+  outline: 2px solid var(--v-ring);
   outline-offset: 2px;
 }
 
@@ -194,10 +176,9 @@ main[tabindex="-1"]:focus {
   outline: none;
 }
 
-/* Scrollbar styling */
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--oc-background); }
-::-webkit-scrollbar-thumb { background: var(--oc-surface-container-high); }
+::-webkit-scrollbar-track { background: var(--v-bg); }
+::-webkit-scrollbar-thumb { background: var(--v-line); }
 
 .scrollbar-hide {
   -ms-overflow-style: none;
@@ -208,41 +189,77 @@ main[tabindex="-1"]:focus {
   display: none;
 }
 
+/* Vitrina primary button: text color on page color, solid, no radius. */
+.v-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.5rem;
+  background: var(--v-text);
+  color: var(--v-bg);
+  font-family: var(--v-font-text);
+  font-size: var(--v-size-15);
+  font-weight: var(--font-weight-base-medium);
+  border-radius: var(--design-radius-field);
+  transition: background-color var(--v-duration-ui) ease;
+}
+
+.v-button:hover {
+  background: color-mix(in oklch, var(--v-text) 86%, var(--v-bg));
+}
+
 /* ============================================
-   Typography
+   COMPATIBILITY LAYER: temporary, remove after the page redesigns.
+   Legacy "Obsidian Codex" names used by page components (home,
+   collection, artifact, about, contact, 404), pointed at Vitrina roles so
+   those pages render in the new palette without editing them. Each page
+   redesign should stop using these; delete this block when none remain
+   (grep for --oc-, font-label, font-headline, obsidian-gradient, stone-).
    ============================================ */
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-family-headers);
-  font-weight: var(--font-weight-headers-default);
+:root {
+  --oc-background: var(--v-bg);
+  --oc-surface: var(--v-bg);
+  --oc-surface-container-lowest: var(--v-bg);
+  --oc-surface-container-low: var(--v-surface);
+  --oc-surface-container: var(--v-surface);
+  --oc-surface-container-high: var(--v-surface-strong);
+  --oc-surface-container-highest: var(--v-surface-strong);
+  --oc-surface-bright: var(--v-surface-strong);
+  --oc-on-surface: var(--v-text);
+  --oc-on-surface-variant: var(--v-muted);
+  --oc-primary: var(--v-accent);
+  --oc-primary-container: var(--v-accent-fill);
+  --oc-on-primary: var(--v-on-accent);
+  --oc-tertiary: var(--v-accent);
+  --oc-outline: var(--v-line-strong);
+  --oc-outline-variant: var(--v-line);
+
+  /* Tailwind stone-* text sat on the old dark-only palette and fails AA on
+     the light theme; point it at the muted role. */
+  --color-stone-400: var(--v-muted);
+  --color-stone-500: var(--v-muted);
+  --color-stone-600: var(--v-muted);
+
+  /* Old names kept for page styles that still read them. */
+  --ease-expo-out: var(--design-easing-expo-out);
+  --ease-spring: var(--design-easing-spring);
 }
 
-/* Font utility for label/technical text */
-.font-label {
-  font-family: var(--font-family-label);
-}
+/* Old label font (Space Grotesk) and headline font. */
+.font-label { font-family: var(--v-font-text); }
+.font-headline { font-family: var(--v-font-display); }
+.font-body { font-family: var(--v-font-text); }
 
-.font-headline {
-  font-family: var(--font-family-headers);
-}
-
-.font-body {
-  font-family: var(--font-family-base);
-}
-
-/* ============================================
-   Obsidian Codex Utilities
-   ============================================ */
-
+/* Was a salmon gradient; now the solid Vitrina primary button. Unlayered,
+   so it beats the text-(--oc-on-primary) utility pages pair it with. */
 .obsidian-gradient {
-  background: linear-gradient(45deg, #ffb59e 0%, #290600 100%);
+  background: var(--v-text);
+  color: var(--v-bg);
 }
 
-[data-theme="ixpitla-light"] .obsidian-gradient {
-  background: linear-gradient(45deg, #8a4b31 0%, #3a0b00 100%);
-}
-
-/* Surface classes for tonal layering */
 .bg-oc-lowest { background-color: var(--oc-surface-container-lowest); }
 .bg-oc-low { background-color: var(--oc-surface-container-low); }
 .bg-oc-container { background-color: var(--oc-surface-container); }
@@ -254,6 +271,28 @@ h1, h2, h3, h4, h5, h6 {
 .text-oc-primary { color: var(--oc-primary); }
 .text-oc-tertiary { color: var(--oc-tertiary); }
 .border-oc-outline { border-color: var(--oc-outline-variant); }
+
+/* Experience page (/[lang]/experience/[model]): its scoped styles hardcode
+   white-on-glass controls that vanish on the light theme. The doubled class
+   outranks Astro's scoped .experience-btn[data-astro-cid-*] selector. */
+:root .experience-btn.experience-btn,
+:root .experience-instructions.experience-instructions {
+  color: var(--v-text);
+  background: var(--v-surface);
+  border-color: var(--v-line);
+  border-radius: 0;
+  backdrop-filter: none;
+}
+
+:root .experience-btn.experience-btn:hover {
+  background: var(--v-surface-strong);
+}
+
+:root .experience-container.experience-container {
+  background: var(--v-bg);
+}
+
+/* END COMPATIBILITY LAYER */
 
 /* ============================================
    Scroll Reveal Animation System
@@ -283,8 +322,8 @@ h1, h2, h3, h4, h5, h6 {
   html.js [data-reveal].revealed {
     opacity: 1;
     transform: translateY(0) translateX(0) scale(1);
-    transition: opacity 0.9s var(--ease-spring),
-      transform 0.9s var(--ease-spring);
+    transition: opacity 0.9s var(--design-easing-spring),
+      transform 0.9s var(--design-easing-spring);
   }
 
   html.js [data-reveal-stagger] > [data-reveal] {
@@ -304,8 +343,8 @@ h1, h2, h3, h4, h5, h6 {
   html.theme-transition *,
   html.theme-transition *::before,
   html.theme-transition *::after {
-    transition: background-color var(--theme-transition-duration) var(--theme-transition-timing),
-                color var(--theme-transition-duration) var(--theme-transition-timing),
-                border-color var(--theme-transition-duration) var(--theme-transition-timing);
+    transition: background-color var(--design-transition-duration-theme) var(--design-transition-timing-theme),
+                color var(--design-transition-duration-theme) var(--design-transition-timing-theme),
+                border-color var(--design-transition-duration-theme) var(--design-transition-timing-theme);
   }
 }

@@ -89,7 +89,7 @@
     "home": "Inicio",
     "collection": "Colección",
     "contact": "Contacto",
-    "about": "Acerca de",
+    "about": "Sobre las réplicas",
     "mainLabel": "Navegación principal",
     "mobileLabel": "Navegación móvil",
     "homeLink": "Ixiptla, inicio",
@@ -345,15 +345,12 @@
     }
   },
   "common": {
-    "brandName": "IXIPTLA",
-    "brandSubtitle": "Laboratorio de Excavación Digital",
-    "copyright": "Ixiptla · Sitio y modelos digitales por Ariel Molina",
-    "brandFull": "IXIPTLA LABORATORIO DE EXCAVACIÓN DIGITAL"
+    "brandName": "Ixiptla",
+    "copyright": "Ixiptla. Sitio y modelos digitales por Ariel Molina."
   },
   "footer": {
-    "backToTop": "Volver arriba",
-    "notice": "Proyecto educativo sin fines comerciales · Modelos digitalizados de réplicas INAH.",
-    "noticeLink": "Sobre las réplicas"
+    "notice": "Proyecto educativo sin fines comerciales. Modelos digitalizados de réplicas del INAH.",
+    "navLabel": "Navegación del pie de página"
   },
   "contact": {
     "header": {
