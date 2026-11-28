@@ -86,3 +86,14 @@ Plan:
 3. Exportar en AVIF/WebP, con recorte limpio y sombra de contacto real.
 
 Hasta que existan, se usan los PNG actuales con `<Image>` de Astro y `widths`/`sizes`.
+
+## Pendientes técnicos que el rediseño debe resolver
+
+Se detectaron en los PRs de fixes técnicos (#70 y #71) y caen en archivos que el rediseño va a reescribir:
+
+- `HeroSection.astro` intercepta todos los `a[href^="#"]` con `preventDefault()` y hace scroll suave sin mover el foco. Esto rompe el skip link en la home.
+- `EmptyState.astro` y `LoadingSkeleton.astro` usan `@media (prefers-color-scheme: dark)` en lugar de `[data-theme]`, y variables de DaisyUI 4 (`--b2`/`--b3`) que no existen en DaisyUI 5.
+- El título del hero se corta detrás de la imagen entre 1024 y 1180 px.
+- `global.css` copia los tokens a mano. Hay que reemplazarla por `@codigo-obsidiana/design-tokens@^3` (marca `ixiptla`) y, si se usa DaisyUI, por el tema de `@codigo-obsidiana/themes@^0.2`.
+- El `aria-label` del visor 3D está escrito a mano en ES/EN en `src/components/three/viewerStrings.ts`; hay que moverlo a los JSON de i18n.
+- El botón «Rotación automática» de la experiencia no refleja el cambio hecho con la barra espaciadora.
