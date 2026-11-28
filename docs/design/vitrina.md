@@ -30,7 +30,7 @@ Contraste WCAG medido:
 
 Todo pasa AA para texto normal. Sin opacidades encima de texto: los colores son sólidos.
 
-Botón principal: fondo `--v-text`, texto `--v-bg` (13:1 o más). Sin degradados en botones.
+Botón principal: fondo `--v-text`, texto `--v-bg` (13.4:1 en oscuro, 12.6:1 en claro). Sin degradados en botones.
 
 ## Tipografía
 
