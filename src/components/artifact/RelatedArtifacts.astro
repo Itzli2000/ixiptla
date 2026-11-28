@@ -4,6 +4,7 @@ import { Icon } from "astro-icon/components";
 import { getLangFromUrl } from "../../i18n/utils";
 import { getImageByFilename } from "../../utils/imageMapping";
 import type { Language } from "../../types";
+import { getCultureCollectionUrl } from "../../utils/cultures";
 
 interface Props {
   relatedArtifacts: Array<{
@@ -81,6 +82,13 @@ const displayArtifacts = [...sameCultureArtifacts, ...differentCultureArtifacts]
       >
         <Icon name="mdi:view-grid" class="w-4 h-4" />
         {t("artifact.related.exploreMore")}
+      </a>
+      <a
+        href={getCultureCollectionUrl(lang, currentCulture)}
+        class="inline-flex items-center gap-2 bg-(--oc-surface-container-highest) text-(--oc-on-surface) px-8 py-3 font-label text-[10px] uppercase tracking-[0.2em] hover:bg-(--oc-surface-bright) transition-colors border border-(--oc-outline-variant)/30"
+      >
+        <Icon name="mdi:filter" class="w-4 h-4" />
+        {t("artifact.related.sameCulture").replace('{culture}', currentCulture)}
       </a>
     </div>
   </section>

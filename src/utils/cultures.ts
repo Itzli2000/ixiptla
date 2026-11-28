@@ -1,38 +1,16 @@
 import { getCollection } from 'astro:content';
 import { getCollectionName } from '../i18n/collections';
 import type { Language } from '../types';
+import { CULTURE_IDS, normalizeCultureId, type CultureId } from './cultureIds';
 
-export const CULTURE_IDS = ['maya', 'mexica', 'acolhua', 'mixteca', 'teotihuacan'] as const;
-export type CultureId = typeof CULTURE_IDS[number];
-
-const CULTURE_ALIASES: Record<string, CultureId> = {
-  maya: 'maya',
-  mexica: 'mexica',
-  acolhua: 'acolhua',
-  mixteca: 'mixteca',
-  mixtec: 'mixteca',
-  teotihuacan: 'teotihuacan',
-  teotihuacana: 'teotihuacan',
-};
-
-/** Translation-key segment used by `artifact.culturalContexts.<key>` in the i18n files. */
-const CULTURAL_CONTEXT_KEYS: Record<CultureId, string> = {
-  maya: 'Maya',
-  mexica: 'Mexica',
-  acolhua: 'Acolhua',
-  mixteca: 'Mixteca',
-  teotihuacan: 'Teotihuacan',
-};
-
-export function normalizeCultureId(culture: string): CultureId | undefined {
-  const key = culture.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
-  return CULTURE_ALIASES[key];
-}
-
-export function getCulturalContextKey(culture: string): string {
-  const id = normalizeCultureId(culture);
-  return id ? CULTURAL_CONTEXT_KEYS[id] : culture;
-}
+export {
+  CULTURE_IDS,
+  normalizeCultureId,
+  getCultureFilterValue,
+  getCultureCollectionUrl,
+  getCulturalContextKey,
+} from './cultureIds';
+export type { CultureId } from './cultureIds';
 
 /** Collection stats derived from the content collection, the single source of truth. */
 export interface CollectionStats {

@@ -3,6 +3,7 @@ import { Icon } from "astro-icon/components";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import type { Language } from "../../types";
 import type { ArtifactData } from "../../types/collection";
+import { getCultureFilterValue, normalizeCultureId } from "../../utils/cultures";
 
 interface Props {
   artifacts: ArtifactData[];
@@ -15,7 +16,12 @@ const lang = getLangFromUrl(Astro.url) as Language;
 const t = useTranslations(lang);
 
 // Extract filter options from artifacts
-const cultures = [...new Set(artifacts.map(artifact => artifact.culture))].sort();
+const cultureOptions = [...new Map(
+  artifacts.map((artifact) => {
+    const id = normalizeCultureId(artifact.culture);
+    return [getCultureFilterValue(artifact.culture), id ? t(`collection.cultures.${id}`) : artifact.culture] as const;
+  })
+)].sort(([, a], [, b]) => a.localeCompare(b, lang));
 const periods = [...new Set(artifacts.map(artifact => artifact.period))].sort();
 const materials = [...new Set(artifacts
   .map(artifact => artifact.material)
@@ -63,9 +69,9 @@ const materials = [...new Set(artifacts
           aria-label={`Filter by ${t("collection.filters.culture")}`}
         >
           <option value="all">{t("collection.cultures.all")}</option>
-          {cultures.map((culture) => (
-            <option value={culture.toLowerCase()}>
-              {culture}
+          {cultureOptions.map(([value, label]) => (
+            <option value={value}>
+              {label}
             </option>
           ))}
         </select>
@@ -216,6 +222,8 @@ const materials = [...new Set(artifacts
 </style>
 
 <script>
+  import { getCultureFilterValue } from "../../utils/cultureIds";
+
   interface FilterState {
     culture: string;
     period: string;
@@ -274,8 +282,35 @@ const materials = [...new Set(artifacts
       // Listen for external events
       document.addEventListener('clearAllFilters', this.clearAllFilters.bind(this));
 
+      this.applyCultureFromUrl();
+
       // Initial update
       this.updateFilterCount();
+    }
+
+    private applyCultureFromUrl() {
+      const param = new URLSearchParams(window.location.search).get('culture');
+      if (!param) return;
+
+      const select = this.toolbar?.querySelector<HTMLSelectElement>('select[data-filter="culture"]');
+      const value = getCultureFilterValue(param);
+      const hasOption = Array.from(select?.options ?? []).some((option) => option.value === value);
+      if (!select || !hasOption) return;
+
+      select.value = value;
+      this.filters.culture = value;
+    }
+
+    private syncCultureToUrl() {
+      const url = new URL(window.location.href);
+      if (this.filters.culture === 'all') {
+        url.searchParams.delete('culture');
+      } else {
+        url.searchParams.set('culture', this.filters.culture);
+      }
+      if (url.href !== window.location.href) {
+        history.replaceState(history.state, '', url);
+      }
     }
 
     private toggleFilters() {
@@ -300,6 +335,7 @@ const materials = [...new Set(artifacts
 
       if (filterType && filterType !== 'has3D') {
         this.filters[filterType] = target.value;
+        if (filterType === 'culture') this.syncCultureToUrl();
         this.updateFilterCount();
         this.applyFilters();
       }
@@ -332,6 +368,7 @@ const materials = [...new Set(artifacts
         material: 'all',
         has3D: null
       };
+      this.syncCultureToUrl();
 
       // Reset form elements
       const selects = this.toolbar?.querySelectorAll('select') || [];
@@ -393,12 +430,8 @@ const materials = [...new Set(artifacts
     }
   }
 
-  // Initialize when DOM is loaded
-  document.addEventListener('DOMContentLoaded', () => {
-    new CollectionFilters();
-  });
-
-  // Re-initialize on Astro page navigation
+  // astro:page-load fires on the initial load too (ClientRouter), so a
+  // separate DOMContentLoaded init would register every listener twice.
   document.addEventListener('astro:page-load', () => {
     new CollectionFilters();
   });

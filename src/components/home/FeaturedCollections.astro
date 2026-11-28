@@ -2,7 +2,7 @@
 import { useTranslations } from '../../i18n/utils';
 import { getCulturesWithArtifacts } from '../../data/cultureData';
 import { formatArtifactCount } from '../../utils/homeHelpers';
-import { getCollectionStats } from '../../utils/cultures';
+import { getCollectionStats, getCultureCollectionUrl } from '../../utils/cultures';
 
 interface Props {
   lang: 'en' | 'es';
@@ -12,7 +12,6 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const { countsByCulture } = await getCollectionStats(lang);
 const availableCultures = getCulturesWithArtifacts(countsByCulture);
-const collectionLink = `/${lang}/collection`;
 const cultureName = (id: string) => t(`collection.cultures.${id}`);
 ---
 
@@ -43,10 +42,11 @@ const cultureName = (id: string) => t(`collection.cultures.${id}`);
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" data-reveal-stagger>
     {availableCultures.map((culture, index) => {
       const artifactCountText = formatArtifactCount(culture.artifactCount, lang);
+      const cultureLink = getCultureCollectionUrl(lang, culture.id);
 
       return (
         <a
-          href={collectionLink}
+          href={cultureLink}
           data-reveal
           class="bg-(--oc-surface-container-low) group block relative overflow-hidden hover:bg-(--oc-surface-bright) transition-colors duration-300"
           style={`--reveal-index: ${index}`}
@@ -115,7 +115,7 @@ const cultureName = (id: string) => t(`collection.cultures.${id}`);
         "position": index + 1,
         "name": cultureName(culture.id),
         "description": culture.description,
-        "url": `https://ixiptla.com${collectionLink}`
+        "url": `https://ixiptla.com${getCultureCollectionUrl(lang, culture.id)}`
       }))
     }
   })}></script>

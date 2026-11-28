@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import { getLangFromUrl, useTranslations } from '../../../i18n/utils';
 import type { Language } from '../../../types';
+import { CULTURE_IDS, getCollectionStats, getCultureCollectionUrl } from '../../../utils/cultures';
 
 const lang = getLangFromUrl(Astro.url) as Language;
 const t = useTranslations(lang);
@@ -14,6 +15,11 @@ const routes = {
   contact: `/${lang}/contact`,
   about: `/${lang}/about`,
 };
+
+const { countsByCulture } = await getCollectionStats(lang);
+const cultures = CULTURE_IDS
+  .filter((id) => countsByCulture[id] > 0)
+  .map((id) => ({ name: t(`collection.cultures.${id}`), link: getCultureCollectionUrl(lang, id) }));
 ---
 
 <footer class="px-4 sm:px-8 lg:px-24 py-12 bg-(--oc-surface-container-lowest) border-t border-(--oc-outline-variant)/15">
@@ -32,7 +38,7 @@ const routes = {
       </p>
     </div>
 
-    <!-- Right side: Nav links -->
+    <!-- Right side: Nav + Culture links -->
     <div class="flex gap-8 font-label text-[10px] text-stone-500 uppercase tracking-widest">
       <div class="flex flex-col gap-2">
         <a href={routes.home} class="hover:text-(--oc-primary) transition-colors duration-300">
@@ -47,6 +53,13 @@ const routes = {
         <a href={routes.contact} class="hover:text-(--oc-primary) transition-colors duration-300">
           {t('navigation.contact')}
         </a>
+      </div>
+      <div class="flex flex-col gap-2">
+        {cultures.map((culture) => (
+          <a href={culture.link} class="hover:text-(--oc-primary) transition-colors duration-300">
+            {culture.name}
+          </a>
+        ))}
       </div>
     </div>
   </div>

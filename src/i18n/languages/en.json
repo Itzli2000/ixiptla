@@ -271,6 +271,7 @@
       "subtitle": "Discover other fascinating pieces that share history and cultural tradition with this extraordinary work.",
       "samePeriod": "From the same period",
       "similarType": "Similar artifacts",
+      "sameCulture": "More from {culture}",
       "exploreMore": "Explore More",
       "viewAll": "View All",
       "noRelated": "No related artifacts found",
