@@ -12,9 +12,15 @@ All commands are run from the root of the project:
 | `yarn dev` | Starts local development server at `localhost:4321` |
 | `yarn build` | Builds production site to `./dist/` |
 | `yarn preview` | Previews build locally before deployment |
-| `yarn prepare-release:patch` | Prepares a patch release (updates CHANGELOG.md) |
-| `yarn prepare-release:minor` | Prepares a minor release (updates CHANGELOG.md) |
-| `yarn prepare-release:major` | Prepares a major release (updates CHANGELOG.md) |
+
+### Releases
+
+Releases use the globally installed `release-cli` (pnpm global; not a repo script). It runs branch → version → changelog → commit → push → PR, and is a dry run unless `-x` is passed:
+
+```bash
+release-cli release --type <patch|minor|major> --issue-id IXIPTLA-<n> --base-branch <branch>        # dry run
+release-cli release --type <patch|minor|major> --issue-id IXIPTLA-<n> --base-branch <branch> -x     # execute
+```
 
 ## Architecture Overview
 
