@@ -1,0 +1,282 @@
+---
+import { Image } from "astro:assets";
+import { getImageByFilename } from "../../utils/imageMapping";
+import { getModelPath, type ModelId } from "../../data/models";
+import { getViewerStrings } from "../three/viewerStrings";
+import { getStartAzimuth } from "../three/modelViews";
+import type { TranslationFunction } from "../../i18n/utils";
+
+interface Props {
+  title: string;
+  image: string;
+  /** Model id when the piece has a 3D model; the "Girar en 3D" control only exists then. */
+  model?: string;
+  t: TranslationFunction;
+}
+
+const { title, image: imageFile, model, t } = Astro.props;
+const image = getImageByFilename(imageFile);
+const alt = t("artifact.stage.photoAlt").replace("{title}", title);
+
+// The cut-out is drawn at 70% of a 68vh stage and capped at 86% of the width.
+const ratio = image.width / image.height;
+const sizes = `min(${(0.7 * 68 * ratio).toFixed(1)}vh, 86vw)`;
+const widths = [240, 360, 480, 640, 800, 1200].filter((w) => w < image.width).concat(image.width);
+
+const viewer = model
+  ? JSON.stringify({
+      modelPath: getModelPath(model as ModelId),
+      strings: getViewerStrings(t),
+      showLoader: false,
+      startAzimuth: getStartAzimuth(model),
+    })
+  : undefined;
+---
+
+<section
+  class="stage"
+  aria-label={t("artifact.stage.label")}
+  data-artifact-stage={model ? "" : undefined}
+  data-mode="photo"
+  data-viewer={viewer}
+  data-loading-label={t("artifact.stage.loading")}
+  data-error-label={t("artifact.stage.loadError")}
+>
+  <div class="stage-photo">
+    <div class="stage-object">
+      <Image
+        src={image}
+        alt={alt}
+        widths={widths}
+        sizes={sizes}
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+        class="stage-image"
+      />
+    </div>
+  </div>
+
+  {
+    model && (
+      <>
+        <div class="stage-viewer" data-stage-viewer hidden />
+        <p class="stage-status" data-stage-status role="status" />
+        <div class="stage-controls" role="group" aria-label={t("artifact.stage.label")}>
+          <button type="button" class="stage-toggle" data-stage-mode="photo" aria-pressed="true">
+            {t("artifact.stage.photo")}
+          </button>
+          <button type="button" class="stage-toggle" data-stage-mode="3d" aria-pressed="false">
+            {t("artifact.stage.rotate3D")}
+          </button>
+        </div>
+      </>
+    )
+  }
+</section>
+
+<style>
+  .stage {
+    position: relative;
+    height: 68vh;
+    min-height: 26rem;
+    max-height: 56rem;
+    overflow: hidden;
+    background: radial-gradient(
+      70% 48% at 50% 50%,
+      var(--v-stage-1) 0%,
+      var(--v-stage-2) 50%,
+      var(--v-bg) 82%
+    );
+  }
+
+  @media (min-width: 768px) {
+    .stage {
+      background: radial-gradient(
+        40% 58% at 50% 50%,
+        var(--v-stage-1) 0%,
+        var(--v-stage-2) 50%,
+        var(--v-bg) 80%
+      );
+    }
+  }
+
+  .stage-photo,
+  .stage-viewer {
+    position: absolute;
+    inset: 0;
+    transition: opacity 300ms ease;
+  }
+
+  .stage-photo {
+    display: grid;
+    place-items: center;
+  }
+
+  .stage-object {
+    position: relative;
+    display: flex;
+    height: 70%;
+    max-width: 86vw;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .stage-object :global(.stage-image) {
+    position: relative;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    /* Follows the cut-out's alpha, so it lands under the piece, not under the PNG's padding. */
+    filter: drop-shadow(0 28px 24px var(--v-shadow));
+  }
+
+  /* While the model loads the photo stays; once it is drawn they swap. */
+  .stage-viewer {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .stage[data-mode="3d"] .stage-viewer {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .stage[data-mode="3d"] .stage-photo {
+    opacity: 0;
+  }
+
+  .stage-status {
+    position: absolute;
+    bottom: 5.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.25rem 0.75rem;
+    background: var(--v-bg);
+    color: var(--v-muted);
+    font-size: var(--v-size-14);
+    white-space: nowrap;
+  }
+
+  .stage-status:empty {
+    display: none;
+  }
+
+  .stage-controls {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    z-index: 1;
+    display: flex;
+    transform: translateX(-50%);
+  }
+
+  .stage-toggle {
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 1px solid var(--v-line-strong);
+    background: var(--v-bg);
+    color: var(--v-text);
+    font-family: var(--v-font-text);
+    font-size: var(--v-size-15);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--v-duration-ui) ease, color var(--v-duration-ui) ease;
+  }
+
+  .stage-toggle + .stage-toggle {
+    border-left: 0;
+  }
+
+  .stage-toggle:hover {
+    background: var(--v-surface);
+  }
+
+  .stage-toggle[aria-pressed="true"] {
+    border-color: var(--v-text);
+    background: var(--v-text);
+    color: var(--v-bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage-photo,
+    .stage-viewer,
+    .stage-toggle {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import type { Root } from "react-dom/client";
+
+  function initStage() {
+    const stage = document.querySelector<HTMLElement>("[data-artifact-stage]");
+    if (!stage || stage.dataset.bound) return;
+    stage.dataset.bound = "true";
+
+    const container = stage.querySelector<HTMLElement>("[data-stage-viewer]");
+    const status = stage.querySelector<HTMLElement>("[data-stage-status]");
+    const buttons = stage.querySelectorAll<HTMLButtonElement>("[data-stage-mode]");
+    if (!container || !status || !stage.dataset.viewer) return;
+
+    const props = JSON.parse(stage.dataset.viewer);
+    let root: Root | null = null;
+    let request = 0;
+
+    const press = (mode: string) =>
+      buttons.forEach((button) =>
+        button.setAttribute("aria-pressed", String(button.dataset.stageMode === mode)),
+      );
+
+    const showPhoto = (message = "") => {
+      request++;
+      press("photo");
+      stage.dataset.mode = "photo";
+      root?.unmount();
+      root = null;
+      container.hidden = true;
+      status.textContent = message;
+    };
+
+    const show3D = async () => {
+      if (stage.dataset.mode !== "photo") return;
+      const current = ++request;
+      press("3d");
+      stage.dataset.mode = "loading";
+      status.textContent = stage.dataset.loadingLabel ?? "";
+      container.hidden = false;
+      try {
+        // Three.js, React and the .glb are only fetched from here on.
+        const { mountStageViewer } = await import("../three/StageViewer/mountStageViewer");
+        if (current !== request) return;
+        root = mountStageViewer(container, {
+          ...props,
+          onReady: () => {
+            if (current !== request) return;
+            stage.dataset.mode = "3d";
+            status.textContent = "";
+          },
+        });
+      } catch (error) {
+        console.error(error);
+        if (current === request) showPhoto(stage.dataset.errorLabel);
+      }
+    };
+
+    buttons.forEach((button) =>
+      button.addEventListener("click", () => {
+        if (button.dataset.stageMode === "3d") show3D();
+        else if (stage.dataset.mode !== "photo") showPhoto();
+      }),
+    );
+
+    // Free the WebGL context before a client-side navigation replaces the page.
+    document.addEventListener("astro:before-swap", () => root?.unmount(), { once: true });
+  }
+
+  document.addEventListener("astro:page-load", initStage);
+</script>

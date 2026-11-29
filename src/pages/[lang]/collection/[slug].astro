@@ -1,30 +1,27 @@
 ---
-import { getCollection, getEntry } from "astro:content";
-import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
+import { getCollection } from "astro:content";
+import { useTranslations } from "../../../i18n/utils";
 import { getLocalizedUrl, getAlternateUrls } from "../../../i18n/routes";
 import { getCollectionName } from "../../../i18n/collections";
 import Layout from "../../../layouts/Layout.astro";
 import type { Language } from "../../../types";
-import ArtifactHero from "../../../components/artifact/ArtifactHero.astro";
-import ArtifactMetadata from "../../../components/artifact/ArtifactMetadata.astro";
-import CulturalContext from "../../../components/artifact/CulturalContext.astro";
-import RelatedArtifacts from "../../../components/artifact/RelatedArtifacts.astro";
-import BreadcrumbNavigation from "../../../components/ui/BreadcrumbNavigation.astro";
-import ArtifactNavigation from "../../../components/artifact/ArtifactNavigation.astro";
-import BackToTopButton from "../../../components/ui/BackToTopButton.astro";
 import type { BreadcrumbItem } from "../../../types/artifact";
+import { getModelForSlug } from "../../../data/models";
+import BreadcrumbNavigation from "../../../components/ui/BreadcrumbNavigation.astro";
+import ArtifactStage from "../../../components/artifact/ArtifactStage.astro";
+import ArtifactFicha from "../../../components/artifact/ArtifactFicha.astro";
+import CulturalContext from "../../../components/artifact/CulturalContext.astro";
+import ArtifactNavigation from "../../../components/artifact/ArtifactNavigation.astro";
+import { getArtifactSubline, isKnown } from "../../../components/artifact/artifactText";
 
 export async function getStaticPaths() {
   const languages: Language[] = ["en", "es"];
   const paths: Array<{ params: { lang: Language; slug: string } }> = [];
 
   for (const lang of languages) {
-    const collectionName = lang === "es" ? "artefactos" : "artifacts";
-    const artifacts = await getCollection(collectionName);
+    const artifacts = await getCollection(getCollectionName(lang));
     for (const artifact of artifacts) {
-      paths.push({
-        params: { lang, slug: artifact.data.slug },
-      });
+      paths.push({ params: { lang, slug: artifact.data.slug } });
     }
   }
 
@@ -34,30 +31,26 @@ export async function getStaticPaths() {
 const { lang: langParam, slug } = Astro.params;
 const lang = langParam as Language;
 const t = useTranslations(lang);
-const collectionName = getCollectionName(lang);
 
-const artifacts = await getCollection(collectionName);
-const { data: artifact } = await getEntry(collectionName, slug);
+// Same order as the collection page: alphabetical by title, per language.
+const artifacts = (await getCollection(getCollectionName(lang)))
+  .map((entry) => entry.data)
+  .sort((a, b) => a.title.localeCompare(b.title, lang));
+const index = artifacts.findIndex((a) => a.slug === slug);
+const artifact = artifacts[index]!;
 
-const sameCultureArtifacts = artifacts
-  .filter(
-    (a) => a.data.culture === artifact.culture && a.data.slug !== artifact.slug,
-  )
-  .slice(0, 3);
+const neighbor = (offset: number) => {
+  const item = artifacts[(index + offset + artifacts.length) % artifacts.length]!;
+  return {
+    title: item.title,
+    culture: item.culture,
+    href: getLocalizedUrl("collection", lang, item.slug),
+  };
+};
 
-const differentCultureArtifacts = artifacts
-  .filter((a) => a.data.culture !== artifact.culture)
-  .slice(0, 3);
-
-const allRelatedArtifacts = [
-  ...sameCultureArtifacts,
-  ...differentCultureArtifacts,
-];
-
-const currentIndex = artifacts.findIndex((a) => a.data.slug === artifact.slug);
-const prevArtifact = currentIndex > 0 ? artifacts[currentIndex - 1] : null;
-const nextArtifact =
-  currentIndex < artifacts.length - 1 ? artifacts[currentIndex + 1] : null;
+const model = getModelForSlug(artifact.slug);
+const experienceUrl = model ? `/${lang}/experience/${model}` : undefined;
+const subline = getArtifactSubline(artifact);
 
 const title = t("seo.artifact.titleTemplate")
   .replace("{title}", artifact.title)
@@ -70,33 +63,53 @@ const description = t("seo.artifact.descriptionTemplate")
   .replace("{description}", artifact.description.slice(0, 120) + "...");
 
 const alternateUrlPaths = getAlternateUrls("collection", artifact.slug);
-let canonicalURL: URL | undefined;
-let imageURL: string = `/images/${artifact.image}`;
-let alternateURLs: { en: URL; es: URL } | undefined;
-
-if (Astro.site) {
-  canonicalURL = new URL(
-    getLocalizedUrl("collection", lang, artifact.slug),
-    Astro.site,
-  );
-  imageURL = new URL(`/images/${artifact.image}`, Astro.site).toString();
-  alternateURLs = {
-    en: new URL(alternateUrlPaths.en, Astro.site),
-    es: new URL(alternateUrlPaths.es, Astro.site),
-  };
-}
+const imagePath = `/images/${artifact.image}`;
+const site = Astro.site;
+const canonicalURL = site
+  ? new URL(getLocalizedUrl("collection", lang, artifact.slug), site)
+  : undefined;
+const imageURL = site ? new URL(imagePath, site).toString() : imagePath;
+const alternateURLs = site
+  ? {
+      en: new URL(alternateUrlPaths.en, site),
+      es: new URL(alternateUrlPaths.es, site),
+    }
+  : undefined;
 
 const breadcrumbItems: BreadcrumbItem[] = [
-  {
-    label: t("artifact.home"),
-    href: `${getLocalizedUrl("home", lang)}#collection`,
-  },
-  {
-    label: t("artifact.collection"),
-    href: getLocalizedUrl("collection", lang),
-  },
+  { label: t("artifact.home"), href: getLocalizedUrl("home", lang) },
+  { label: t("artifact.collection"), href: getLocalizedUrl("collection", lang) },
   { label: artifact.title, current: true, ariaCurrent: "page" },
 ];
+
+// Structured data that only states what the site knows: this page shows a
+// replica, and the replica is based on an original piece held elsewhere.
+// Unknown frontmatter values are left out rather than published as facts.
+const original: Record<string, unknown> = {
+  "@type": "VisualArtwork",
+  name: artifact.title,
+  description: artifact.description,
+};
+if (isKnown(artifact.material)) original.material = artifact.material;
+if (isKnown(artifact.period)) original.temporalCoverage = artifact.period;
+if (isKnown(artifact.location)) {
+  original.locationCreated = { "@type": "Place", name: artifact.location };
+}
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ItemPage",
+  ...(canonicalURL ? { "@id": `${canonicalURL}#page`, url: canonicalURL.toString() } : {}),
+  name: artifact.title,
+  inLanguage: lang,
+  primaryImageOfPage: imageURL,
+  mainEntity: {
+    "@type": "VisualArtwork",
+    name: t("artifact.stage.photoAlt").replace("{title}", artifact.title),
+    image: imageURL,
+    isBasedOn: original,
+  },
+};
 ---
 
 <Layout
@@ -106,79 +119,33 @@ const breadcrumbItems: BreadcrumbItem[] = [
   image={imageURL}
   canonicalURL={canonicalURL}
   alternateURLs={alternateURLs}
-  currentArtifact={artifact}
 >
-  <main class="min-h-screen">
-    <a
-      href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary text-primary-content px-4 py-2 rounded-lg z-50"
-    >
-      {t("artifact.accessibility.skipToContent")}
-    </a>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <BreadcrumbNavigation items={breadcrumbItems} lang={lang} t={t} className="mb-2! sm:mb-4!" />
+  </div>
 
-    <section class="px-4 sm:px-6 lg:px-8 section-elevated">
-      <div class="max-w-7xl mx-auto">
-        <BreadcrumbNavigation items={breadcrumbItems} lang={lang} t={t} />
+  <ArtifactStage title={artifact.title} image={artifact.image} model={model} t={t} />
+
+  <article class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="artifact-title">
+    <div class="grid gap-12 pt-12 pb-16 lg:grid-cols-12 lg:gap-18 lg:pt-14 lg:pb-24">
+      <div class="lg:col-span-7">
+        <h1 id="artifact-title" class="font-display text-v-36 leading-[1.05] sm:text-v-58 sm:leading-[1.02]">
+          {artifact.title}
+        </h1>
+        {subline && <p class="mt-3 text-v-17 text-v-muted">{subline}</p>}
+        <p class="mt-7 max-w-[62ch] text-v-19 leading-[1.7]">{artifact.description}</p>
       </div>
-    </section>
-
-    <section
-      id="main-content"
-      class="px-4 sm:px-6 lg:px-8"
-      aria-labelledby="artifact-title"
-    >
-      <div class="max-w-7xl mx-auto">
-        <ArtifactHero artifact={artifact} lang={lang} t={t} />
+      <div class="lg:col-span-5">
+        <ArtifactFicha artifact={artifact} experienceUrl={experienceUrl} t={t} />
       </div>
-    </section>
+    </div>
 
-    <section
-      class="px-4 sm:px-6 lg:px-8 py-16 lg:py-24 section-sunken"
-      aria-labelledby="metadata-title"
-    >
-      <div class="max-w-7xl mx-auto">
-        <ArtifactMetadata artifact={artifact} lang={lang} t={t} />
-      </div>
-    </section>
+    <div class="border-t border-v-line pt-12 pb-16 lg:pb-24">
+      <CulturalContext culture={artifact.culture} t={t} />
+    </div>
 
-    <section
-      class="px-4 sm:px-6 lg:px-8 py-16 lg:py-24 section-elevated"
-      aria-labelledby="cultural-context-title"
-    >
-      <CulturalContext artifact={artifact} lang={lang} t={t} />
-    </section>
+    <ArtifactNavigation previous={neighbor(-1)} next={neighbor(1)} t={t} />
+  </article>
 
-    <section
-      class="px-4 sm:px-6 lg:px-8"
-      aria-labelledby="related-artifacts-title"
-    >
-      <RelatedArtifacts
-        relatedArtifacts={allRelatedArtifacts}
-        currentCulture={artifact.culture}
-        lang={lang}
-        t={t}
-      />
-    </section>
-
-    <ArtifactNavigation
-      prevArtifact={prevArtifact}
-      nextArtifact={nextArtifact}
-      lang={lang}
-      t={t}
-    />
-
-    <BackToTopButton lang={lang} t={t} />
-  </main>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 </Layout>
-
-<style>
-  html {
-    scroll-behavior: smooth;
-  }
-
-  a:focus-visible,
-  button:focus-visible {
-    outline: 2px solid rgb(var(--primary));
-    outline-offset: 2px;
-  }
-</style>
