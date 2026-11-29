@@ -1,10 +1,12 @@
 ---
+import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
-import HeroSection from "../../components/home/HeroSection.astro";
-import QuoteSection from "../../components/home/QuoteSection.astro";
-import FeaturedCollections from "../../components/home/FeaturedCollections.astro";
-import TechnologySection from "../../components/home/TechnologySection.astro";
-import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import StageHero from "../../components/home/StageHero.astro";
+import CollectionShelf from "../../components/home/CollectionShelf.astro";
+import MakingOf from "../../components/home/MakingOf.astro";
+import { getLangFromUrl, useTranslations, getCollectionName } from "../../i18n/utils";
+import { getCollectionStats } from "../../utils/cultures";
+import { pickStagePiece, sortForShelf } from "../../utils/homeHelpers";
 import type { Language } from "../../types";
 
 export function getStaticPaths() {
@@ -13,11 +15,39 @@ export function getStaticPaths() {
 
 const lang = getLangFromUrl(Astro.url) as Language;
 const t = useTranslations(lang);
+const artifacts = await getCollection(getCollectionName(lang));
+const stats = await getCollectionStats(lang);
+const stagePiece = pickStagePiece(artifacts);
+const shelf = sortForShelf(artifacts, lang);
+
+const site = Astro.site ?? new URL("https://ixiptla.com");
+const pageUrl = new URL(`/${lang}`, site).href;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${pageUrl}#webpage`,
+  url: pageUrl,
+  name: t("home.title"),
+  description: t("home.description"),
+  inLanguage: lang,
+  isPartOf: { "@id": `${site.href}#website` },
+  mainEntity: {
+    "@type": "ItemList",
+    name: t("home.shelf.title"),
+    numberOfItems: shelf.length,
+    itemListElement: shelf.map(({ data }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: new URL(`/${lang}/collection/${data.slug}`, site).href,
+      name: data.title,
+    })),
+  },
+};
 ---
 
-<Layout title={t("home.title")} description={t("home.description")} lang={lang}>
-  <HeroSection lang={lang} />
-  <QuoteSection lang={lang} />
-  <FeaturedCollections lang={lang} />
-  <TechnologySection lang={lang} />
+<Layout title={t("home.title")} description={t("home.description")} lang={lang} transparentNav>
+  {stagePiece && <StageHero lang={lang} piece={stagePiece} stats={stats} />}
+  <CollectionShelf lang={lang} pieces={shelf} stats={stats} />
+  <MakingOf lang={lang} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
 </Layout>

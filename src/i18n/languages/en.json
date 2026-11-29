@@ -7,82 +7,21 @@
     "title": "Ixiptla - Mesoamerican Archaeological Replicas Collection",
     "description": "Discover Mesoamerican art through 3D-digitized archaeological replicas from the Maya, Mexica, Mixtec and Teotihuacan cultures. A non-commercial educational project.",
     "keywords": "archaeological replicas, mesoamerican art, maya culture, mexica, mixtec, teotihuacan, 3D models, prehispanic replicas",
-    "hero": {
-      "title": "Mesoamerican Heritage, Digitized",
-      "subtitle": "Archaeological Replicas Digitized in 3D",
-      "description": "Explore the cultural richness of the Maya, Mexica, Mixtec and Teotihuacan civilizations through 3D-digitized replicas, along with historical information for general audiences.",
-      "primaryCTA": "Explore Collection",
-      "secondaryCTA": "Learn About Ixiptla",
-      "imageAlt": "Hummingbird-shaped cup, polychrome ceramic replica",
-      "artifactRef": "Artifact Reference"
+    "stage": {
+      "title": "Replicas you can turn in your hands.",
+      "subtitle": "A collection of {pieces} Mesoamerican pieces bought from INAH, {models} of them digitized in 3D.",
+      "imageAlt": "Replica of {title}",
+      "open3D": "Open in 3D",
+      "openPiece": "See the piece"
     },
-    "featuredCollections": {
-      "title": "Represented Cultures",
-      "subtitle": "Diversity of the Mesoamerican World",
-      "description": "Each culture contributes a unique perspective to the rich Mesoamerican tapestry. Explore the artistic traditions, worldviews, and technological legacies that define our heritage.",
-      "overline": "Featured Cultures",
-      "regionTag": "Mesoamerica",
-      "cultures": {
-        "maya": "Sophisticated astronomical and mathematical knowledge",
-        "mexica": "Powerful empire builders and skilled artisans",
-        "acolhua": "Refined culture and architectural achievements",
-        "mixteca": "Master craftsmen of gold and precious stones",
-        "teotihuacan": "Great city of the Central Highlands, with monumental architecture"
-      },
-      "viewAllCTA": "View All Cultures",
-      "exploreCollectionCTA": "Explore Collection",
-      "learnMore": "Learn More",
-      "available": "Available",
-      "modal": {
-        "artifacts": "Artifacts:",
-        "period": "Period:",
-        "close": "Close"
-      }
+    "shelf": {
+      "title": "The collection",
+      "count": "{pieces} pieces, {models} with a 3D model",
+      "model3DSr": "with a 3D model"
     },
-    "technology": {
-      "title": "Technology Serving Heritage",
-      "subtitle": "Innovation with Cultural Purpose",
-      "description": "We use photogrammetry and in-browser 3D visualization so you can explore each replica interactively, with respect for the meaning of each piece.",
-      "cta": "Experience 3D Models",
-      "learnMoreCTA": "Learn About Our Technology",
-      "experienceText": "Experience the convergence of modern technology and ancestral heritage in our immersive 3D experiences.",
-      "features": [
-        {
-          "title": "Interactive 3D Models",
-          "description": "Replicas digitized through photogrammetry, with their shape, color and texture"
-        },
-        {
-          "title": "Interactive Archaeological Exploration",
-          "description": "Examine the pieces from every angle"
-        },
-        {
-          "title": "Educational Cultural Context",
-          "description": "Rich historical background and cultural significance"
-        },
-        {
-          "title": "Accessible from Anywhere",
-          "description": "Global access to Mesoamerican heritage from any device"
-        }
-      ],
-      "stats": {
-        "models": "3D Models",
-        "pieces": "Pieces",
-        "cultures": "Cultures"
-      },
-      "demo": {
-        "title": "Interactive 3D Model",
-        "controls": "Rotate • Zoom • Explore",
-        "loading": "Loading...",
-        "rotate": "Rotate",
-        "zoom": "Zoom",
-        "models3D": "3D Models",
-        "rotateDesc": "Drag to rotate the model and view it from all angles",
-        "zoomDesc": "Use mouse wheel to zoom in and examine fine details"
-      }
-    },
-    "quote": {
-      "text": "Digital archaeology is not just documentation; it is an act of",
-      "highlight": "resistance against time"
+    "makingOf": {
+      "title": "How they were made",
+      "text": "The replicas with a model were captured by photogrammetry with Polycam: many photos taken around the piece are combined into a 3D model you can turn in your browser."
     }
   },
   "navigation": {

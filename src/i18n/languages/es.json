@@ -7,82 +7,21 @@
     "title": "Ixiptla - Colección de Réplicas Arqueológicas Mesoamericanas",
     "description": "Descubre el arte mesoamericano a través de réplicas arqueológicas de las culturas maya, mexica, mixteca y teotihuacana, digitalizadas en 3D. Proyecto educativo sin fines comerciales.",
     "keywords": "réplicas arqueológicas, arte mesoamericano, cultura maya, mexica, mixteca, teotihuacana, modelos 3D, réplicas prehispánicas",
-    "hero": {
-      "title": "Patrimonio Mesoamericano Digitalizado",
-      "subtitle": "Réplicas Arqueológicas Digitalizadas en 3D",
-      "description": "Explora la riqueza cultural de las civilizaciones maya, mexica, mixteca y teotihuacana a través de réplicas digitalizadas en 3D, acompañadas de información histórica de divulgación.",
-      "primaryCTA": "Explorar Colección",
-      "secondaryCTA": "Conocer Ixiptla",
-      "imageAlt": "Copa en forma de colibrí, réplica de cerámica policroma",
-      "artifactRef": "Referencia del Artefacto"
+    "stage": {
+      "title": "Réplicas que puedes girar en tus manos.",
+      "subtitle": "Una colección de {pieces} piezas mesoamericanas adquiridas al INAH, {models} de ellas digitalizadas en 3D.",
+      "imageAlt": "Réplica de {title}",
+      "open3D": "Abrir en 3D",
+      "openPiece": "Ver la pieza"
     },
-    "featuredCollections": {
-      "title": "Culturas Representadas",
-      "subtitle": "Diversidad del Mundo Mesoamericano",
-      "description": "Cada cultura aporta una perspectiva única del rico tapiz mesoamericano. Explora las tradiciones artísticas, cosmovisiones y legados tecnológicos que definen nuestro patrimonio.",
-      "overline": "Culturas Representadas",
-      "regionTag": "Mesoamérica",
-      "cultures": {
-        "maya": "Conocimiento astronómico y matemático sofisticado",
-        "mexica": "Poderosos constructores de imperios y artesanos habilidosos",
-        "acolhua": "Cultura refinada y logros arquitectónicos",
-        "mixteca": "Maestros orfebres del oro y las piedras preciosas",
-        "teotihuacan": "Gran ciudad del Altiplano Central, de arquitectura monumental"
-      },
-      "viewAllCTA": "Ver Todas las Culturas",
-      "exploreCollectionCTA": "Explorar Colección",
-      "learnMore": "Conocer Más",
-      "available": "Disponible",
-      "modal": {
-        "artifacts": "Artefactos:",
-        "period": "Época:",
-        "close": "Cerrar"
-      }
+    "shelf": {
+      "title": "La colección",
+      "count": "{pieces} piezas, {models} con modelo 3D",
+      "model3DSr": "con modelo 3D"
     },
-    "technology": {
-      "title": "Tecnología al Servicio del Patrimonio",
-      "subtitle": "Innovación con Propósito Cultural",
-      "description": "Usamos fotogrametría y visualización 3D en el navegador para que puedas explorar cada réplica de forma interactiva, con respeto por el significado de cada pieza.",
-      "cta": "Experimentar Modelos 3D",
-      "learnMoreCTA": "Conocer Nuestra Tecnología",
-      "experienceText": "Experimenta la convergencia entre tecnología moderna y patrimonio ancestral en nuestras experiencias 3D inmersivas.",
-      "features": [
-        {
-          "title": "Modelos 3D Interactivos",
-          "description": "Réplicas digitalizadas por fotogrametría, con su forma, color y textura"
-        },
-        {
-          "title": "Exploración Arqueológica Interactiva",
-          "description": "Examina las piezas desde todos los ángulos"
-        },
-        {
-          "title": "Contexto Cultural Educativo",
-          "description": "Trasfondo histórico rico y significado cultural"
-        },
-        {
-          "title": "Accesible desde Cualquier Lugar",
-          "description": "Acceso global al patrimonio mesoamericano desde cualquier dispositivo"
-        }
-      ],
-      "stats": {
-        "models": "Modelos 3D",
-        "pieces": "Piezas",
-        "cultures": "Culturas"
-      },
-      "demo": {
-        "title": "Modelo 3D Interactivo",
-        "controls": "Rotar • Acercar • Explorar",
-        "loading": "Cargando...",
-        "rotate": "Rotar",
-        "zoom": "Zoom",
-        "models3D": "Modelos 3D",
-        "rotateDesc": "Arrastra para rotar el modelo y verlo desde todos los ángulos",
-        "zoomDesc": "Usa la rueda del mouse para acercar y examinar los detalles"
-      }
-    },
-    "quote": {
-      "text": "La arqueología digital no es solo documentación; es un acto de",
-      "highlight": "resistencia contra el tiempo"
+    "makingOf": {
+      "title": "Cómo se hicieron",
+      "text": "Las réplicas con modelo se capturaron por fotogrametría con Polycam: muchas fotos tomadas alrededor de la pieza se combinan en un modelo 3D que puedes girar en el navegador."
     }
   },
   "navigation": {

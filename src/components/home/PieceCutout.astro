@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getVisibleBounds } from '../../utils/homeHelpers';
+
+interface Props {
+  image: ImageMetadata;
+  filename: string;
+  alt: string;
+  /** Rendered height of the visible piece, in px, per breakpoint ("mobile" below 1024px). */
+  pieceHeight: { mobile: number; desktop: number };
+  /** Upper bound for the rendered piece width, in px, per breakpoint. */
+  maxPieceWidth?: { mobile: number; desktop: number };
+  priority?: boolean;
+  class?: string;
+}
+
+const { image, filename, alt, pieceHeight, maxPieceWidth, priority = false, class: className } = Astro.props;
+
+const b = getVisibleBounds(filename, image.width, image.height);
+const visibleW = b.x1 - b.x0;
+const visibleH = b.y1 - b.y0;
+const ratio = visibleW / visibleH;
+
+// The <img> is larger than the visible piece by its transparent padding.
+const imgWidthFor = (height: number, maxWidth?: number) => {
+  const pieceW = Math.min(height * ratio, maxWidth ?? Infinity);
+  return Math.round((pieceW * image.width) / visibleW);
+};
+const sizes = `(min-width: 1024px) ${imgWidthFor(pieceHeight.desktop, maxPieceWidth?.desktop)}px, ${imgWidthFor(pieceHeight.mobile, maxPieceWidth?.mobile)}px`;
+const widths = [240, 400, 600, 800].filter((w) => w < image.width).concat(image.width);
+
+const pct = (n: number) => `${(n * 100).toFixed(3)}%`;
+const style = [
+  `--piece-ratio: ${ratio.toFixed(4)}`,
+  `--img-w: ${pct(image.width / visibleW)}`,
+  `--img-x: ${pct(-b.x0 / visibleW)}`,
+  `--img-y: ${pct(-b.y0 / visibleH)}`,
+].join('; ');
+---
+
+<span class:list={['piece', className]} style={style}>
+  <Image
+    src={image}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding={priority ? 'sync' : 'async'}
+    class="piece-img"
+  />
+</span>
+
+<style>
+  /* The span is exactly the opaque part of the cut-out: its bottom edge is
+     the piece's base. The parent must be a size container (container-type: size). */
+  .piece {
+    position: relative;
+    display: block;
+    isolation: isolate;
+    aspect-ratio: var(--piece-ratio);
+    width: min(var(--piece-max-w, 100cqw), calc(100cqh * var(--piece-ratio)));
+  }
+
+  .piece :global(.piece-img) {
+    position: absolute;
+    left: var(--img-x);
+    top: var(--img-y);
+    width: var(--img-w);
+    max-width: none;
+    height: auto;
+    filter: drop-shadow(0 var(--piece-shadow-y, 18px) var(--piece-shadow-blur, 14px) var(--v-shadow));
+  }
+
+  /* Contact shadow where the piece meets the floor. */
+  .piece::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: -18%;
+    right: -18%;
+    bottom: 0;
+    height: var(--piece-floor-h, 16px);
+    transform: translateY(50%);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--v-shadow), transparent);
+  }
+</style>
