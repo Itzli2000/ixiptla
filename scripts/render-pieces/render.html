@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8" /><title>Piece renders</title></head>
+  <body style="margin: 0">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module">
+      // Renders one piece the way the 3D viewer frames it (Scene3D.tsx, Model3D.tsx):
+      // same normalization, field of view, distance and start angle, on a transparent canvas.
+      import * as THREE from "three";
+      import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+      import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+      const MODEL_HEIGHT = 1.6;
+      const FILL_HEIGHT = 0.7;
+      const FOV = 35;
+
+      // Same as src/components/three/Model3D/smoothNormals.ts.
+      function smoothMissingNormals(root) {
+        root.traverse((mesh) => {
+          if (!mesh.isMesh || mesh.geometry.attributes.normal) return;
+          const g = mesh.geometry, p = g.attributes.position, count = p.count;
+          const ids = new Uint32Array(count), slots = new Map();
+          for (let i = 0; i < count; i++) {
+            const key = `${p.getX(i)},${p.getY(i)},${p.getZ(i)}`;
+            let id = slots.get(key);
+            if (id === undefined) { id = slots.size; slots.set(key, id); }
+            ids[i] = id;
+          }
+          const sums = new Float32Array(slots.size * 3), index = g.index;
+          const v = (n) => (index ? index.getX(n) : n);
+          for (let t = 0; t < (index ? index.count : count) / 3; t++) {
+            const a = v(3 * t), b = v(3 * t + 1), c = v(3 * t + 2);
+            const abx = p.getX(b) - p.getX(a), aby = p.getY(b) - p.getY(a), abz = p.getZ(b) - p.getZ(a);
+            const acx = p.getX(c) - p.getX(a), acy = p.getY(c) - p.getY(a), acz = p.getZ(c) - p.getZ(a);
+            const nx = aby * acz - abz * acy, ny = abz * acx - abx * acz, nz = abx * acy - aby * acx;
+            for (const w of [a, b, c]) { const s = ids[w] * 3; sums[s] += nx; sums[s + 1] += ny; sums[s + 2] += nz; }
+          }
+          const normals = new Float32Array(count * 3);
+          for (let i = 0; i < count; i++) {
+            const s = ids[i] * 3, l = Math.hypot(sums[s], sums[s + 1], sums[s + 2]) || 1;
+            normals[3 * i] = sums[s] / l; normals[3 * i + 1] = sums[s + 1] / l; normals[3 * i + 2] = sums[s + 2] / l;
+          }
+          g.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
+          mesh.material.flatShading = false;
+          mesh.material.needsUpdate = true;
+        });
+      }
+
+      window.render = async ({ model, azimuth, elevation, height, aspect, studio }) => {
+        const width = Math.round(height * aspect);
+        const canvas = document.createElement("canvas");
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+        renderer.setPixelRatio(1);
+        renderer.setSize(width, height, false);
+        renderer.setClearColor(0x000000, 0);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping; // the viewer's (react-three-fiber default)
+        renderer.toneMappingExposure = studio.exposure;
+
+        const scene = new THREE.Scene();
+        scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = studio.environment;
+
+        const loader = new GLTFLoader();
+        loader.setMeshoptDecoder(MeshoptDecoder);
+        const root = (await loader.loadAsync(`/public/images/models/${model}.glb`)).scene;
+        smoothMissingNormals(root);
+
+        const box = new THREE.Box3().setFromObject(root);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const scale = MODEL_HEIGHT / size.y;
+        const group = new THREE.Group();
+        group.add(root);
+        group.scale.setScalar(scale);
+        group.position.set(-center.x * scale, -MODEL_HEIGHT / 2 - box.min.y * scale, -center.z * scale);
+        scene.add(group);
+
+        // FrameCamera, bound by height (the wide desktop stage).
+        const camera = new THREE.PerspectiveCamera(FOV, width / height);
+        const tanHalf = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+        const distance = MODEL_HEIGHT / (2 * FILL_HEIGHT * tanHalf) + (size.z * scale) / 2;
+        const az = THREE.MathUtils.degToRad(azimuth), el = THREE.MathUtils.degToRad(elevation);
+        camera.position.set(distance * Math.cos(el) * Math.sin(az), distance * Math.sin(el), distance * Math.cos(el) * Math.cos(az));
+        camera.near = distance / 50;
+        camera.far = distance * 10;
+        camera.lookAt(0, 0, 0);
+        camera.updateProjectionMatrix();
+        scene.add(camera);
+
+        // Studio lights travel with the camera, so every piece is lit the same way
+        // whatever its angle. Directions are in camera space, pointing at the piece.
+        const light = (color, intensity, x, y, z) => {
+          const d = new THREE.DirectionalLight(color, intensity);
+          const dir = new THREE.Vector3(x, y, z).normalize();
+          d.position.set(dir.x, dir.y, dir.z - 1).multiplyScalar(distance);
+          camera.add(d);
+          scene.add(d.target);
+        };
+        light("#fff4e6", studio.key, -1, 1.15, 0.85); // key, ~45° up from the front left
+        light("#f2f4ff", studio.rake, 1, 0.12, -0.15); // low raking light from the right, for relief
+        light("#ffffff", studio.fill, 0.4, 0.3, 1); // faint front fill
+        light("#f3e9dc", studio.bounce, 0, -1, 0.6); // warm floor bounce, lifts undersides
+
+        renderer.render(scene, camera);
+        const url = canvas.toDataURL("image/png");
+        renderer.dispose();
+        return url;
+      };
+      window.ready = true;
+    </script>
+  </body>
+</html>

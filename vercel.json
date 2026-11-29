@@ -1,4 +1,12 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true,
+      "develop": true
+    }
+  },
   "redirects": [
     {
       "source": "/es/coleccion",
@@ -13,6 +21,11 @@
     {
       "source": "/es/contacto",
       "destination": "/es/contact",
+      "permanent": true
+    },
+    {
+      "source": "/es/acerca",
+      "destination": "/es/about",
       "permanent": true
     }
   ]

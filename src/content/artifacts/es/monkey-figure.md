@@ -9,6 +9,6 @@ dimensions: "Desconocidas"
 material: "Desconocido"
 technique: "Desconocida"
 slug: "monkey-figure"
-description: "No hay información disponible. Posiblemente azteca o teotihuacana."
+description: "No hay información documentada sobre esta pieza. Su atribución cultural es incierta: podría ser teotihuacana o mexica (azteca); la cultura indicada es provisional y no está confirmada por ninguna fuente."
 has3DModel: false
---- 
+---

@@ -1,0 +1,200 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PieceCutout from './PieceCutout.astro';
+import { useTranslations } from '../../i18n/utils';
+import { getImageByFilename } from '../../utils/imageMapping';
+import { getModelForSlug } from '../../data/models';
+import { fill } from '../../utils/homeHelpers';
+import type { CollectionStats } from '../../utils/cultures';
+
+interface Props {
+  lang: 'en' | 'es';
+  piece: CollectionEntry<'artifacts'> | CollectionEntry<'artefactos'>;
+  stats: CollectionStats;
+}
+
+const { lang, piece, stats } = Astro.props;
+const t = useTranslations(lang);
+const { title, culture, period, image, slug } = piece.data;
+const model = piece.data.has3DModel ? getModelForSlug(slug) : undefined;
+const pieceHref = model ? `/${lang}/experience/${model}` : `/${lang}/collection/${slug}`;
+const pieceLinkText = model ? t('home.stage.open3D') : t('home.stage.openPiece');
+---
+
+<section class="stage" aria-labelledby="stage-title">
+  <div class="stage-light" aria-hidden="true"></div>
+
+  <div class="stage-object">
+    <PieceCutout
+      image={getImageByFilename(image)}
+      filename={image}
+      alt={fill(t('home.stage.imageAlt'), { title })}
+      pieceHeight={{ mobile: 300, desktop: 480 }}
+      priority
+      class="stage-piece"
+    />
+  </div>
+
+  <div class="stage-caption">
+    <div class="stage-copy">
+      <h1 id="stage-title" class="font-display text-v-hero text-v-text">
+        {t('home.stage.title')}
+      </h1>
+      <p class="mt-4 text-v-17 text-v-muted">
+        {fill(t('home.stage.subtitle'), { pieces: stats.pieces, models: stats.models3D })}
+      </p>
+    </div>
+
+    <div class="stage-label">
+      <p id="stage-piece-name" class="font-display text-v-22 leading-tight text-v-text">{title}</p>
+      <p class="mt-1 text-v-15 text-v-muted">{t('home.shelf.replicaMeta').replace('{culture}', culture)}, {period}.</p>
+      <a href={pieceHref} class="stage-link text-v-15 text-v-accent" aria-describedby="stage-piece-name">
+        {pieceLinkText}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* The layout pads body (4rem) and main (6rem) for the fixed nav; the stage
+     sits under the transparent nav, so it pulls itself back to the top and
+     reserves the nav's 4rem as its first row. */
+  .stage {
+    --stage-gutter: 1rem;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: -10rem;
+    min-height: max(78svh, 36rem);
+    display: grid;
+    grid-template-rows: 4rem minmax(15rem, 1fr) auto;
+    background: var(--v-bg);
+  }
+
+  .stage-light {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      70% 42% at 50% 34%,
+      var(--v-stage-1) 0%,
+      var(--v-stage-2) 45%,
+      var(--v-bg) 80%
+    );
+    transform-origin: 50% 34%;
+  }
+
+  /* Row 2 only holds the piece. The caption has a row of its own, so the
+     headline can never run under the piece, at any width. */
+  .stage-object {
+    grid-row: 2;
+    container-type: size;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0.75rem var(--stage-gutter) 2rem;
+  }
+
+  .stage-object :global(.stage-piece) {
+    --piece-max-w: 80cqw;
+    --piece-shadow-y: 28px;
+    --piece-shadow-blur: 24px;
+    --piece-floor-h: 22px;
+  }
+
+  .stage-caption {
+    grid-row: 3;
+    display: grid;
+    gap: 1.75rem;
+    padding: 0 var(--stage-gutter) 2.5rem;
+  }
+
+  .stage-copy h1 {
+    max-width: 20ch;
+    letter-spacing: -0.01em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .stage-copy p {
+    max-width: 44ch;
+  }
+
+  .stage-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--v-duration-ui) ease;
+  }
+
+  .stage-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  @media (min-width: 640px) {
+    .stage {
+      --stage-gutter: 2rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .stage-light {
+      background: radial-gradient(
+        42% 55% at 50% 40%,
+        var(--v-stage-1) 0%,
+        var(--v-stage-2) 45%,
+        var(--v-bg) 78%
+      );
+      transform-origin: 50% 40%;
+    }
+
+    .stage-caption {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+      align-items: end;
+      gap: 3rem;
+      padding-bottom: 3rem;
+    }
+
+    .stage-label {
+      text-align: right;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .stage {
+      --stage-gutter: 2.5rem;
+    }
+  }
+
+  /* The one orchestrated moment on the site: the spotlight turns on and the
+     piece is lit by it. The piece stays visible from the first paint (an
+     opacity fade from 0 held back LCP by about a second on mobile), it only
+     goes from dim to fully lit. Nothing animates under reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .stage-light {
+      animation: stage-light-on 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .stage-object :global(.stage-piece) {
+      animation: stage-piece-lit 300ms ease-out 200ms both;
+    }
+  }
+
+  @keyframes stage-light-on {
+    from {
+      opacity: 0;
+      transform: scale(0.88);
+    }
+  }
+
+  @keyframes stage-piece-lit {
+    from {
+      filter: brightness(0.45);
+    }
+  }
+</style>

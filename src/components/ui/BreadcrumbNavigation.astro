@@ -1,5 +1,4 @@
 ---
-import { Icon } from "astro-icon/components";
 import type { Language } from "../../types";
 import type { BreadcrumbItem } from "../../types/artifact";
 
@@ -24,41 +23,30 @@ const breadcrumbSchema = {
 };
 ---
 
-<nav 
-  class={`mb-8 sm:mb-12 ${className}`} 
+<nav
+  class={`mb-8 sm:mb-12 ${className}`}
   aria-label={t("artifact.navigation.breadcrumb")}
-  role="navigation"
 >
-  <ol 
-    class="flex items-center space-x-2 text-sm text-base-content/70 overflow-x-auto pb-2 whitespace-nowrap scrollbar-hide" 
-    role="list"
-  >
+  <ol class="breadcrumb-list flex items-center gap-2 text-v-14 text-v-muted overflow-x-auto whitespace-nowrap scrollbar-hide">
     {items.map((item, index) => (
-      <li class="flex items-center" role="listitem">
-        {/* Separator */}
+      <li class="flex items-center gap-2 min-w-0">
         {index > 0 && (
-          <span class="mx-2 text-base-content/40" aria-hidden="true">
-            <Icon name="mdi:chevron-right" class="w-4 h-4" />
-          </span>
+          <span class="text-v-muted" aria-hidden="true">/</span>
         )}
-        
-        {/* Breadcrumb Item */}
         {item.href && !item.current ? (
           <a
             href={item.href}
-            class="hover:text-primary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50 rounded-md px-1 py-0.5 truncate max-w-32 sm:max-w-none"
-            aria-label={item.label}
+            class="breadcrumb-link inline-flex min-h-11 min-w-11 items-center truncate max-w-40 sm:max-w-none hover:text-v-text"
           >
             {item.label}
           </a>
         ) : (
           <span
-            class={`font-medium truncate max-w-32 sm:max-w-none ${
-              item.current 
-                ? 'text-primary' 
-                : 'text-base-content/90'
-            }`}
-            aria-current={item.current ? 'page' : undefined}
+            class:list={[
+              "inline-flex min-h-11 items-center truncate max-w-40 sm:max-w-none",
+              item.current ? "text-v-text" : "text-v-muted",
+            ]}
+            aria-current={item.current ? "page" : undefined}
           >
             {item.label}
           </span>
@@ -70,56 +58,7 @@ const breadcrumbSchema = {
 </nav>
 
 <style>
-  /* Smooth transitions */
-  a {
-    transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  
-  /* Focus styles */
-  a:focus {
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-  }
-  
-  /* Responsive text truncation */
-  .truncate {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  
-  /* Mobile optimizations */
-  @media (max-width: 640px) {
-    .max-w-32 {
-      max-width: 8rem;
-    }
-    
-    /* Smaller spacing on mobile */
-    .space-x-2 > * + * {
-      margin-left: 0.25rem;
-    }
-    
-    .mx-2 {
-      margin-left: 0.25rem;
-      margin-right: 0.25rem;
-    }
-  }
-  
-  /* Ensure proper alignment */
-  ol {
-    display: flex;
-    align-items: center;
-    min-height: 2rem;
-  }
-  
-  /* Hover effects */
-  a:hover {
-    text-decoration: none;
-    transform: translateY(-1px);
-  }
-  
-  /* Active state */
-  [aria-current="page"] {
-    font-weight: 500;
+  .breadcrumb-link {
+    transition: color var(--v-duration-ui) ease;
   }
 </style>

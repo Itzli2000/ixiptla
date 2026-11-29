@@ -1,12 +1,11 @@
 import React, { Component, type ReactNode } from 'react';
-import { useTranslations, type TranslationFunction } from '../../../i18n/utils';
+import type { ErrorBoundaryStrings } from '../../three/viewerStrings';
 
-interface ErrorBoundaryClassProps {
+interface ErrorBoundaryProps {
   children: ReactNode;
+  strings: ErrorBoundaryStrings;
   fallback?: ReactNode;
   onError?: (error: Error, errorInfo: React.ErrorInfo) => void;
-  lang?: 'en' | 'es';
-  t: TranslationFunction;
 }
 
 interface State {
@@ -14,8 +13,8 @@ interface State {
   error?: Error;
 }
 
-class ErrorBoundaryClass extends Component<ErrorBoundaryClassProps, State> {
-  constructor(props: ErrorBoundaryClassProps) {
+export default class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
+  constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false };
   }
@@ -26,7 +25,7 @@ class ErrorBoundaryClass extends Component<ErrorBoundaryClassProps, State> {
 
   override componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.error('ErrorBoundary caught an error:', error, errorInfo);
-    
+
     if (this.props.onError) {
       this.props.onError(error, errorInfo);
     }
@@ -38,20 +37,18 @@ class ErrorBoundaryClass extends Component<ErrorBoundaryClassProps, State> {
         return this.props.fallback;
       }
 
-      const t = this.props.t;
+      const { strings } = this.props;
 
       return (
-        <div className="flex flex-col items-center justify-center p-8 bg-base-200 rounded-xl">
-          <div className="text-error text-6xl mb-4" aria-hidden="true">⚠</div>
-          <h3 className="text-xl font-semibold mb-2">{t('errors.general.title')}</h3>
-          <p className="text-base-content/70 text-center mb-4">
-            {t('errors.general.description')}
-          </p>
-          <button 
-            className="btn btn-primary btn-sm"
+        <div role="alert" className="max-w-md border border-v-line bg-v-surface p-6 text-center font-text text-v-text">
+          <h3 className="text-v-22">{strings.title}</h3>
+          <p className="mt-2 text-v-15 text-v-muted">{strings.description}</p>
+          <button
+            type="button"
+            className="v-button mt-5"
             onClick={() => this.setState({ hasError: false })}
           >
-            {t('errors.general.retry')}
+            {strings.retry}
           </button>
         </div>
       );
@@ -59,18 +56,4 @@ class ErrorBoundaryClass extends Component<ErrorBoundaryClassProps, State> {
 
     return this.props.children;
   }
-}
-
-interface ErrorBoundaryProps {
-  children: ReactNode;
-  fallback?: ReactNode;
-  onError?: (error: Error, errorInfo: React.ErrorInfo) => void;
-  lang?: 'en' | 'es';
-}
-
-export default function ErrorBoundary(props: ErrorBoundaryProps) {
-  const { lang = 'es', ...restProps } = props;
-  const t = useTranslations(lang);
-
-  return <ErrorBoundaryClass {...restProps} lang={lang} t={t} />;
 }
