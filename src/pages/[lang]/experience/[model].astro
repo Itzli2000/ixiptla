@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import { Scene3D } from "../../../components/three/Scene3D/Scene3D";
 import { getViewerStrings } from "../../../components/three/viewerStrings";
-import { getStartAzimuth } from "../../../components/three/modelViews";
+import { getStartAzimuth, getStartElevation } from "../../../components/three/modelViews";
 import ThemeSwitcher from "../../../components/common/ThemeSwitcher/ThemeSwitcher.astro";
 import { getArtifactSubline } from "../../../components/artifact/artifactText";
 import ExperienceLayout from "../../../layouts/ExperienceLayout.astro";
@@ -51,6 +51,7 @@ const fichaUrl = artifact
             showControls
             defaultAutoRotate
             startAzimuth={getStartAzimuth(model as string)}
+            startElevation={getStartElevation(model as string)}
           />
         </div>
       ) : (

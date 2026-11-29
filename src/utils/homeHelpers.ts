@@ -17,19 +17,21 @@ export interface VisibleBounds {
 
 /**
  * Opaque bounds of the current cut-out PNGs in public/images, measured with
- * sharp (alpha > 16). The PNGs carry different amounts of transparent padding,
+ * sharp (alpha > 16). The four pieces with a 3D model are renders from
+ * scripts/render-pieces, cropped with the same 2% margin; the three photos
+ * still carry different amounts of transparent padding,
  * so the stage and the shelf crop to these bounds to show every piece at the
  * same visual scale, standing on the same base line. Re-measure when an image
  * is replaced; an unknown file falls back to its full frame.
  */
 const MEASURED_BOUNDS: Record<string, VisibleBounds> = {
-  'colibri.png': { width: 500, height: 430, x0: 80, y0: 53, x1: 437, y1: 360 },
-  'mictlan.png': { width: 600, height: 600, x0: 203, y0: 59, x1: 398, y1: 541 },
+  'colibri.png': { width: 2400, height: 2015, x0: 38, y0: 38, x1: 2362, y1: 1977 },
+  'mictlan.png': { width: 1214, height: 2400, x0: 46, y0: 46, x1: 1168, y1: 2354 },
   'mono2.png': { width: 600, height: 600, x0: 183, y0: 77, x1: 416, y1: 522 },
   'monito.png': { width: 600, height: 600, x0: 122, y0: 99, x1: 477, y1: 499 },
   'sacerdotisa.png': { width: 650, height: 650, x0: 202, y0: 74, x1: 448, y1: 575 },
-  'sedente.png': { width: 500, height: 500, x0: 126, y0: 43, x1: 373, y1: 458 },
-  'yax.png': { width: 550, height: 550, x0: 146, y0: 42, x1: 404, y1: 507 },
+  'sedente.png': { width: 1726, height: 2400, x0: 46, y0: 46, x1: 1680, y1: 2354 },
+  'yax.png': { width: 1727, height: 2400, x0: 46, y0: 46, x1: 1681, y1: 2354 },
 };
 
 export function getVisibleBounds(filename: string, width: number, height: number): VisibleBounds {
