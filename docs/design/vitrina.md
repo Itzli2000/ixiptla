@@ -60,7 +60,7 @@ Botón principal: fondo `--v-text`, texto `--v-bg` (13.4:1 en oscuro, 12.6:1 en 
 3. Una sección «Contexto» con el texto cultural, sin repetir los datos de la ficha.
 4. Pieza anterior / siguiente. No hay «relacionadas» por cultura con 7 piezas.
 
-**Navegación.** Wordmark «Ixiptla» en Bodoni; links en Public Sans a 15 px (Colección, Sobre las réplicas, Contacto) y «ES / EN» como texto. Encima del escenario de la home va transparente; en el resto de las páginas usa `--v-bg`. Touch targets de 44 px o más.
+**Navegación.** Logo del colibrí de Ixiptla (`src/assets/icons/logo.svg`, en `currentColor` para que siga el tema; no se reemplaza); links en Public Sans a 15 px (Colección, Sobre las réplicas, Contacto) y «ES / EN» como texto. Encima del escenario de la home va transparente; en el resto de las páginas usa `--v-bg`. Touch targets de 44 px o más.
 
 **Footer.** El aviso de origen corto, el copyright «© Ixiptla. Sitio y modelos digitales por Ariel Molina.» y los links de navegación. Sin columnas decorativas.
 
