@@ -41,6 +41,7 @@ const viewer = model
   data-viewer={viewer}
   data-loading-label={t("artifact.stage.loading")}
   data-error-label={t("artifact.stage.loadError")}
+  data-no-webgl-label={t("artifact.stage.noWebGL")}
 >
   <div class="stage-photo">
     <div class="stage-object">
@@ -212,6 +213,7 @@ const viewer = model
 
 <script>
   import type { Root } from "react-dom/client";
+  import { hasWebGL } from "../three/webgl";
 
   function initStage() {
     const stage = document.querySelector<HTMLElement>("[data-artifact-stage]");
@@ -244,6 +246,11 @@ const viewer = model
 
     const show3D = async () => {
       if (stage.dataset.mode !== "photo") return;
+      // Without WebGL, stay on the photo and say why (Three.js is not even fetched).
+      if (!hasWebGL()) {
+        showPhoto(stage.dataset.noWebglLabel);
+        return;
+      }
       const current = ++request;
       press("3d");
       stage.dataset.mode = "loading";
@@ -260,6 +267,12 @@ const viewer = model
             stage.dataset.mode = "3d";
             status.textContent = "";
           },
+          // Deferred: the viewer reports this from its own effect, and a root
+          // cannot be unmounted while it is still rendering.
+          onError: () =>
+            setTimeout(() => {
+              if (current === request) showPhoto(stage.dataset.noWebglLabel);
+            }),
         });
       } catch (error) {
         console.error(error);

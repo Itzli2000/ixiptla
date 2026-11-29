@@ -19,12 +19,20 @@ export interface LayoutProps {
   title: string;
   description: string;
   lang: Language;
+  /** Share image path; without imageWidth/imageHeight no size is claimed. */
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  /** og:image:alt / twitter:image:alt; defaults to the site name. */
+  imageAlt?: string;
   canonicalURL?: URL;
+  /**
+   * @deprecated Ignored: Layout builds the es/en/x-default alternates from the
+   * page's own path (src/i18n/alternates.ts).
+   */
   alternateURLs?: {
     [key in Language]: URL;
   };
-  currentArtifact?: ArtifactItem;
 }
 
 /**

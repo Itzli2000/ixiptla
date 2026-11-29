@@ -55,7 +55,7 @@ export function getViewerStrings(t: TranslationFunction, _lang?: Language): View
       reload: t('errors.general.reload'),
       messages: {
         failedToLoad,
-        webglError: failedToLoad,
+        webglError: t('errors.model.webglUnavailable'),
         noModelData: t('errors.model.noModelData'),
         initError: t('errors.canvas.initError'),
         loadError: t('errors.canvas.loadError'),

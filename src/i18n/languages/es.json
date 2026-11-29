@@ -34,6 +34,7 @@
     "mobileLabel": "Navegación móvil",
     "homeLink": "Ixiptla, inicio",
     "menuToggle": "Menú",
+    "menuClose": "Cerrar menú",
     "languageSwitcher": "Idioma",
     "switchLanguage": "Ver en inglés"
   },
@@ -81,7 +82,8 @@
       "rotate3D": "Girar en 3D",
       "photoAlt": "Réplica de {title}",
       "loading": "Cargando el modelo 3D…",
-      "loadError": "No se pudo cargar el modelo 3D. Se muestra la foto."
+      "loadError": "No se pudo cargar el modelo 3D. Se muestra la foto.",
+      "noWebGL": "Este navegador no puede mostrar modelos 3D. Se muestra la foto."
     },
     "ficha": {
       "title": "Ficha",
@@ -166,6 +168,7 @@
       "title": "Modelo No Disponible",
       "failedToLoad": "No se pudo cargar el modelo 3D",
       "noModelData": "No se encontraron datos del modelo",
+      "webglUnavailable": "Este navegador o dispositivo no puede mostrar modelos 3D (WebGL no está disponible).",
       "retryLoad": "Reintentar Carga"
     },
     "canvas": {

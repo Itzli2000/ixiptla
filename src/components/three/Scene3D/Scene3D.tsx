@@ -10,13 +10,14 @@ import {
   type KeyboardEvent,
   type RefObject,
 } from "react";
-import { MathUtils, type PerspectiveCamera } from "three";
+import { MathUtils, WebGLRenderer, type PerspectiveCamera, type WebGLRendererParameters } from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import Model3DWithErrorBoundary from "../Model3DWithErrorBoundary/Model3DWithErrorBoundary";
 import type { FittedSize, ShadowStyle } from "../Model3D/Model3D";
 import ErrorBoundary from "../../common/ErrorBoundary/ErrorBoundary";
 import ModelError from "../../common/ModelError/ModelError";
 import type { ViewerStrings } from "../viewerStrings";
+import { hasWebGL } from "../webgl";
 
 /**
  * Props of the Scene3D island. `strings` is resolved in Astro (see getViewerStrings).
@@ -32,6 +33,12 @@ export interface Scene3DComponentProps {
   showLoader?: boolean;
   /** Called once the model is framed and drawn, so a poster can step aside. */
   onReady?: () => void;
+  /**
+   * Called when WebGL is unavailable or the renderer cannot be created. When
+   * given, the caller handles the failure (the artifact stage returns to the
+   * photo); otherwise the viewer shows its own localized error.
+   */
+  onError?: () => void;
   /** Starting camera angle around the model, in degrees (see modelViews.ts). */
   startAzimuth?: number;
   /** @deprecated Models are normalized to one height now; ignored. */
@@ -173,6 +180,7 @@ export function Scene3D({
   showLoader = true,
   startAzimuth = 0,
   onReady,
+  onError,
 }: Scene3DComponentProps) {
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const isCoarsePointer = useMediaQuery("(pointer: coarse)");
@@ -185,6 +193,8 @@ export function Scene3D({
   const [fitted, setFitted] = useState<FittedSize | null>(null);
   const [ready, setReady] = useState(false);
   const [hasCanvasError, setHasCanvasError] = useState(false);
+  // No WebGL at all (blocklisted GPU, disabled 3D APIs) or the renderer failed to start.
+  const [webglFailed, setWebglFailed] = useState(() => !hasWebGL());
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -196,6 +206,26 @@ export function Scene3D({
   useEffect(() => {
     if (prefersReducedMotion) setAutoRotate(false);
   }, [prefersReducedMotion]);
+
+  useEffect(() => {
+    if (webglFailed) onError?.();
+  }, [webglFailed, onError]);
+
+  /**
+   * R3F creates the renderer inside an async effect it never awaits, so a
+   * failing WebGLRenderer would be an unhandled rejection and the viewer would
+   * stay on its loading state. Create it here instead: on failure, report it
+   * and hand R3F a promise that never settles, so it stops quietly.
+   */
+  const createRenderer = useCallback((defaults: WebGLRendererParameters) => {
+    try {
+      return new WebGLRenderer({ ...defaults, alpha: true, antialias: true });
+    } catch (error) {
+      console.warn("3D viewer: WebGL is not available.", error);
+      setWebglFailed(true);
+      return new Promise<never>(() => {});
+    }
+  }, []);
 
   const handleFramed = useCallback(() => {
     setReady(true);
@@ -255,6 +285,15 @@ export function Scene3D({
 
   const rotating = autoRotate && !interacting;
 
+  if (webglFailed) {
+    if (onError) return null;
+    return (
+      <div className="flex h-full w-full items-center justify-center p-4">
+        <ModelError strings={strings.modelError} errorType="webglError" />
+      </div>
+    );
+  }
+
   if (hasCanvasError) {
     return (
       <div className="flex h-full w-full items-center justify-center p-4">
@@ -292,7 +331,7 @@ export function Scene3D({
           <Canvas
             frameloop="demand"
             dpr={[1, 2]}
-            gl={{ alpha: true, antialias: true }}
+            gl={createRenderer}
             camera={{ position: [0, 0.4, 4], fov: FOV }}
             onCreated={({ gl }) => {
               gl.setClearColor(0x000000, 0);

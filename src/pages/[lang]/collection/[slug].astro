@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { useTranslations } from "../../../i18n/utils";
-import { getLocalizedUrl, getAlternateUrls } from "../../../i18n/routes";
+import { getLocalizedUrl } from "../../../i18n/routes";
 import { getCollectionName } from "../../../i18n/collections";
 import Layout from "../../../layouts/Layout.astro";
 import type { Language } from "../../../types";
@@ -77,19 +77,13 @@ const originalLine = [
   .filter(Boolean)
   .join(" ");
 
-const alternateUrlPaths = getAlternateUrls("collection", artifact.slug);
 const imagePath = `/images/${artifact.image}`;
 const site = Astro.site;
 const canonicalURL = site
   ? new URL(getLocalizedUrl("collection", lang, artifact.slug), site)
   : undefined;
 const imageURL = site ? new URL(imagePath, site).toString() : imagePath;
-const alternateURLs = site
-  ? {
-      en: new URL(alternateUrlPaths.en, site),
-      es: new URL(alternateUrlPaths.es, site),
-    }
-  : undefined;
+const imageAlt = t("artifact.stage.photoAlt").replace("{title}", artifact.title);
 
 const breadcrumbItems: BreadcrumbItem[] = [
   { label: t("artifact.home"), href: getLocalizedUrl("home", lang) },
@@ -132,8 +126,8 @@ const structuredData = {
   description={description}
   lang={lang}
   image={imageURL}
+  imageAlt={imageAlt}
   canonicalURL={canonicalURL}
-  alternateURLs={alternateURLs}
 >
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <BreadcrumbNavigation items={breadcrumbItems} lang={lang} t={t} className="mb-2! sm:mb-4!" />

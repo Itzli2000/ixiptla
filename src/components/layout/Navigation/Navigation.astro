@@ -4,6 +4,7 @@ import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
 import LanguageSwitcher from "../../common/LanguageSwitcher/LanguageSwitcher.astro";
 import ThemeSwitcher from "../../common/ThemeSwitcher/ThemeSwitcher.astro";
 import type { Language } from "../../../types";
+import { getNotFoundL10n } from "../../../i18n/notFound";
 
 interface Props {
   /** Transparent bar, for pages whose first section is a full-bleed stage (home). */
@@ -13,72 +14,79 @@ interface Props {
 const { transparent = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url) as Language;
 const t = useTranslations(lang);
+const l10n = getNotFoundL10n(Astro.url);
 
 const home = `/${lang}`;
 const pathname = Astro.url.pathname.replace(/(.)\/+$/, "$1");
 
 const links = [
-  { href: `/${lang}/collection`, label: t("navigation.collection") },
-  { href: `/${lang}/about`, label: t("navigation.about") },
-  { href: `/${lang}/contact`, label: t("navigation.contact") },
+  { href: `/${lang}/collection`, key: "navigation.collection" },
+  { href: `/${lang}/about`, key: "navigation.about" },
+  { href: `/${lang}/contact`, key: "navigation.contact" },
 ].map((link) => ({
   ...link,
   current: pathname === link.href || pathname.startsWith(`${link.href}/`),
 }));
 ---
 
-<nav
+<header
   class:list={[
     "site-nav fixed top-0 z-50 w-full",
     transparent ? "bg-transparent" : "bg-v-bg",
   ]}
-  aria-label={t("navigation.mainLabel")}
 >
-  <div class="flex h-16 items-center justify-between gap-6 px-4 sm:px-8">
-    <a
-      href={home}
-      class="font-display text-v-22 leading-none text-v-text inline-flex min-h-11 items-center"
-      aria-label={t("navigation.homeLink")}
-      aria-current={pathname === home ? "page" : undefined}
-    >
-      {t("common.brandName")}
-    </a>
-
-    <div class="flex items-center gap-2 lg:gap-8">
-      <ul class="hidden lg:flex items-center gap-8" role="list">
-        {
-          links.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class:list={[
-                  "site-nav-link inline-flex min-h-11 items-center text-v-15",
-                  link.current ? "text-v-accent" : "text-v-muted hover:text-v-text",
-                ]}
-                aria-current={link.current ? "page" : undefined}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-
-      <LanguageSwitcher />
-      <ThemeSwitcher />
-
-      <button
-        class="lg:hidden sidenav-toggle inline-flex items-center justify-center size-11 text-v-muted hover:text-v-text"
-        type="button"
-        aria-label={t("navigation.menuToggle")}
-        aria-expanded="false"
-        aria-controls="mobile-sidenav"
+  <nav aria-label={t("navigation.mainLabel")} {...l10n.aria("navigation.mainLabel")}>
+    <div class="flex h-16 items-center justify-between gap-6 px-4 sm:px-8">
+      <a
+        href={home}
+        class="site-logo inline-flex min-h-11 items-center text-v-text"
+        aria-label={t("navigation.homeLink")}
+        aria-current={pathname === home ? "page" : undefined}
+        {...l10n.aria("navigation.homeLink")}
+        {...l10n.href}
       >
-        <Icon name="mdi:menu" class="block w-6 h-6" aria-hidden="true" />
-      </button>
+        <Icon name="logo" class="block w-auto h-6 sm:h-8 md:h-10" aria-hidden="true" />
+      </a>
+
+      <div class="flex items-center gap-2 lg:gap-8">
+        <ul class="hidden lg:flex items-center gap-8" role="list">
+          {
+            links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class:list={[
+                    "site-nav-link inline-flex min-h-11 items-center text-v-15",
+                    link.current ? "text-v-accent" : "text-v-muted hover:text-v-text",
+                  ]}
+                  aria-current={link.current ? "page" : undefined}
+                  {...l10n.text(link.key)}
+                  {...l10n.href}
+                >
+                  {t(link.key)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <LanguageSwitcher />
+        <ThemeSwitcher />
+
+        <button
+          class="lg:hidden sidenav-toggle inline-flex items-center justify-center size-11 text-v-muted hover:text-v-text"
+          type="button"
+          aria-label={t("navigation.menuToggle")}
+          {...l10n.aria("navigation.menuToggle")}
+          aria-expanded="false"
+          aria-controls="mobile-sidenav"
+        >
+          <Icon name="mdi:menu" class="block w-6 h-6" aria-hidden="true" />
+        </button>
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>
+</header>
 
 <style>
   .site-nav-link {

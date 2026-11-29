@@ -206,45 +206,14 @@ main[tabindex="-1"]:focus {
   transition: background-color var(--v-duration-ui) ease;
 }
 
-.v-button:hover {
-  background: color-mix(in oklch, var(--v-text) 86%, var(--v-bg));
+/* Hummingbird logo (src/assets/icons/logo.svg): the file paints black, so
+   follow the link's color (--v-text) to read on both themes. */
+.site-logo svg path {
+  fill: currentColor !important;
 }
 
-/* ============================================
-   Scroll Reveal Animation System
-   ============================================ */
-
-/* Content is only hidden for the entrance animation when JS is running
-   (html.js is set by the inline head script) and the user has not asked
-   for reduced motion. Without JS, or with reduced motion, it stays visible. */
-@media (prefers-reduced-motion: no-preference) {
-  html.js [data-reveal] {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  html.js [data-reveal="left"] {
-    transform: translateX(-20px);
-  }
-
-  html.js [data-reveal="right"] {
-    transform: translateX(20px);
-  }
-
-  html.js [data-reveal="scale"] {
-    transform: scale(0.97);
-  }
-
-  html.js [data-reveal].revealed {
-    opacity: 1;
-    transform: translateY(0) translateX(0) scale(1);
-    transition: opacity 0.9s var(--design-easing-spring),
-      transform 0.9s var(--design-easing-spring);
-  }
-
-  html.js [data-reveal-stagger] > [data-reveal] {
-    transition-delay: calc(var(--reveal-index, 0) * 0.06s);
-  }
+.v-button:hover {
+  background: color-mix(in oklch, var(--v-text) 86%, var(--v-bg));
 }
 
 /* ============================================

@@ -1,9 +1,12 @@
 ---
+import { Icon } from "astro-icon/components";
 import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
+import { getNotFoundL10n } from "../../../i18n/notFound";
 import type { Language } from "../../../types";
 
 const lang = getLangFromUrl(Astro.url) as Language;
 const t = useTranslations(lang);
+const l10n = getNotFoundL10n(Astro.url);
 
 const routes = {
   home: `/${lang}`,
@@ -15,10 +18,10 @@ const routes = {
 const pathname = Astro.url.pathname.replace(/(.)\/+$/, "$1");
 
 const navItems = [
-  { href: routes.home, label: t("navigation.home"), isActive: pathname === routes.home },
-  { href: routes.collection, label: t("navigation.collection"), isActive: pathname.startsWith(routes.collection) },
-  { href: routes.about, label: t("navigation.about"), isActive: pathname.startsWith(routes.about) },
-  { href: routes.contact, label: t("navigation.contact"), isActive: pathname.startsWith(routes.contact) },
+  { href: routes.home, key: "navigation.home", isActive: pathname === routes.home },
+  { href: routes.collection, key: "navigation.collection", isActive: pathname.startsWith(routes.collection) },
+  { href: routes.about, key: "navigation.about", isActive: pathname.startsWith(routes.about) },
+  { href: routes.contact, key: "navigation.contact", isActive: pathname.startsWith(routes.contact) },
 ];
 ---
 
@@ -28,17 +31,37 @@ const navItems = [
   aria-hidden="true"
 ></div>
 
-<aside
+<div
   id="mobile-sidenav"
   inert
-  class="sidenav-drawer fixed left-0 top-0 h-full flex flex-col pt-6 px-6 bg-v-bg border-r border-v-line w-72 z-[70] -translate-x-full transition-transform duration-150 motion-reduce:transition-none lg:hidden"
-  aria-label={t("navigation.mobileLabel")}
+  role="dialog"
+  aria-modal="true"
+  aria-label={t("navigation.menuToggle")}
+  {...l10n.aria("navigation.menuToggle")}
+  class="sidenav-drawer fixed left-0 top-0 h-full flex flex-col pt-[0.625rem] px-6 bg-v-bg border-r border-v-line w-72 z-[70] -translate-x-full transition-transform duration-150 motion-reduce:transition-none lg:hidden"
 >
-  <p class="font-display text-v-22 leading-none text-v-text mb-8 min-h-11 flex items-center">
-    {t("common.brandName")}
-  </p>
+  <div class="mb-8 flex items-center justify-between gap-4">
+    <a
+      href={routes.home}
+      class="site-logo inline-flex min-h-11 items-center text-v-text"
+      aria-label={t("navigation.homeLink")}
+      aria-current={pathname === routes.home ? "page" : undefined}
+      {...l10n.aria("navigation.homeLink")}
+      {...l10n.href}
+    >
+      <Icon name="logo" class="block w-auto h-8" aria-hidden="true" />
+    </a>
+    <button
+      type="button"
+      class="sidenav-close -mr-3 inline-flex items-center justify-center size-11 text-v-muted hover:text-v-text"
+      aria-label={t("navigation.menuClose")}
+      {...l10n.aria("navigation.menuClose")}
+    >
+      <Icon name="mdi:close" class="block w-6 h-6" aria-hidden="true" />
+    </button>
+  </div>
 
-  <nav>
+  <nav aria-label={t("navigation.mobileLabel")} {...l10n.aria("navigation.mobileLabel")}>
     <ul class="flex flex-col" role="list">
       {
         navItems.map((item) => (
@@ -46,19 +69,21 @@ const navItems = [
             <a
               href={item.href}
               aria-current={item.isActive ? "page" : undefined}
+              {...l10n.text(item.key)}
+              {...l10n.href}
               class:list={[
                 "sidenav-link flex items-center min-h-11 py-2 text-v-17 border-b border-v-line",
                 item.isActive ? "text-v-accent" : "text-v-text hover:text-v-accent",
               ]}
             >
-              {item.label}
+              {t(item.key)}
             </a>
           </li>
         ))
       }
     </ul>
   </nav>
-</aside>
+</div>
 
 <script>
   let controller: AbortController | undefined;
@@ -71,13 +96,18 @@ const navItems = [
     const overlay = document.querySelector<HTMLElement>(".sidenav-overlay");
     const drawer = document.querySelector<HTMLElement>(".sidenav-drawer");
     const toggleBtn = document.querySelector<HTMLElement>(".sidenav-toggle");
-    if (!overlay || !drawer || !toggleBtn) return;
+    const closeBtn = drawer?.querySelector<HTMLElement>(".sidenav-close");
+    if (!overlay || !drawer || !toggleBtn || !closeBtn) return;
 
-    // Everything outside the drawer that must not be reachable while it is open.
+    // Everything outside the drawer that must not be reachable while it is open:
+    // the skip link, the header (the drawer has its own close button), main, footer.
     const background = () =>
-      [document.querySelector("main"), document.querySelector("footer")].filter(
-        (el): el is HTMLElement => el !== null,
-      );
+      [
+        document.querySelector("[data-skip-link]"),
+        toggleBtn.closest("header"),
+        document.querySelector("main"),
+        document.querySelector("footer"),
+      ].filter((el): el is HTMLElement => el !== null);
 
     const isOpen = () => !drawer.classList.contains("-translate-x-full");
 
@@ -116,7 +146,10 @@ const navItems = [
     overlay.addEventListener("click", () => closeDrawer({ restoreFocus: true }), {
       signal,
     });
-    drawer.querySelectorAll(".sidenav-link").forEach((link) => {
+    closeBtn.addEventListener("click", () => closeDrawer({ restoreFocus: true }), {
+      signal,
+    });
+    drawer.querySelectorAll("a[href]").forEach((link) => {
       link.addEventListener("click", () => closeDrawer(), { signal });
     });
 
