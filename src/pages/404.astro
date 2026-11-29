@@ -7,7 +7,9 @@ import type { Language } from "../types";
 
 // Vercel serves this one static file for every missing path, so the language
 // is read from the path in the browser. Without JS (or for a path with no
-// language) both languages show.
+// language) both languages show in the content and the chrome stays Spanish;
+// on /en the chrome (nav, drawer, footer, skip link) switches to English from
+// the data-l10n-* strings it carries (src/i18n/notFound.ts).
 const languages: Language[] = ["es", "en"];
 const copy = languages.map((lang) => {
   const t = useTranslations(lang);
@@ -25,7 +27,7 @@ const [es, en] = copy;
 const pieceImage = getImageByFilename("monito.png");
 ---
 
-<Layout title={`${es.title} | ${en.title}`} description={`${es.description} ${en.description}`} lang="es">
+<Layout title={`${es.title} | ${en.title}`} description={`${es.description} ${en.description}`} lang="es" noindex>
   <div class="px-4 sm:px-8 md:px-16 pb-24 max-w-5xl mx-auto">
     <div class="grid gap-10 md:grid-cols-12 md:items-center md:gap-14 min-h-[60vh]">
       <figure class="nf-stage order-last md:col-span-5">
@@ -121,6 +123,22 @@ const pieceImage = getImageByFilename("monito.png");
 </style>
 
 <script>
+  /** Swaps the Spanish chrome rendered for the 404 to English. */
+  function localizeChrome() {
+    document.querySelectorAll<HTMLElement>("[data-l10n-text]").forEach((el) => {
+      el.textContent = el.dataset.l10nText ?? el.textContent;
+    });
+    document.querySelectorAll<HTMLElement>("[data-l10n-aria]").forEach((el) => {
+      if (el.dataset.l10nAria) el.setAttribute("aria-label", el.dataset.l10nAria);
+    });
+    document.querySelectorAll<HTMLAnchorElement>("a[data-l10n-href]").forEach((el) => {
+      el.setAttribute("href", (el.getAttribute("href") ?? "").replace(/^\/es(?=\/|$)/, "/en"));
+    });
+    document.querySelectorAll<HTMLElement>("[data-l10n-view]").forEach((el) => {
+      el.hidden = el.dataset.l10nView !== "en";
+    });
+  }
+
   function localizeNotFound() {
     const root = document.getElementById("not-found");
     if (!root) return;
@@ -135,6 +153,7 @@ const pieceImage = getImageByFilename("monito.png");
     }
 
     if (!lang) return;
+    if (lang === "en") localizeChrome();
     document.querySelectorAll<HTMLElement>("[data-nf-lang]").forEach((el) => {
       el.hidden = el.dataset.nfLang !== lang;
     });

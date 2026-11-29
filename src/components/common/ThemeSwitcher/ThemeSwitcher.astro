@@ -1,5 +1,6 @@
 ---
 import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
+import { getNotFoundL10n } from "../../../i18n/notFound";
 
 interface Props {
   class?: string;
@@ -7,11 +8,13 @@ interface Props {
 
 const { class: className = "" } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
+const l10n = getNotFoundL10n(Astro.url);
 ---
 
 <button
   class={`swap swap-rotate theme-toggle size-11 text-v-muted hover:text-v-text ${className}`}
   aria-label={t("accessibility.darkMode")}
+  {...l10n.aria("accessibility.darkMode")}
   aria-pressed="true"
   type="button"
 >

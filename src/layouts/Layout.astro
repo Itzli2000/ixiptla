@@ -9,30 +9,55 @@ import { THEME_COLORS, THEME_DARK } from "../components/common/ThemeSwitcher/the
 import "../styles/global.css";
 import type { LayoutProps, Language } from "../types";
 import { useTranslations } from "../i18n/utils";
+import { getAlternateLinks, ogLocale } from "../i18n/alternates";
+import { getNotFoundL10n } from "../i18n/notFound";
 
 interface Props extends LayoutProps {
   /** Transparent navigation bar over a full-bleed first section (home stage). */
   transparentNav?: boolean;
+  /** Keep the page out of search results: robots noindex, no canonical, no hreflang (404). */
+  noindex?: boolean;
 }
+
+/** Size of the default share images (public/images/og-image-{lang}.png). */
+const DEFAULT_OG_SIZE = { width: 1200, height: 630 };
 
 const {
   title,
   description,
   lang = "en" as Language,
   image,
+  imageWidth,
+  imageHeight,
+  imageAlt,
   canonicalURL,
-  alternateURLs,
-  currentArtifact,
   transparentNav = false,
+  noindex = false,
 } = Astro.props;
 
-const ogImage = image || `/images/og-image-${lang}.png`;
 const t = useTranslations(lang);
+const defaultOgImage = `/images/og-image-${lang}.png`;
+const ogImage = image || defaultOgImage;
+// Only claim a size that is known: the default image's, or one the page passes.
+const ogSize =
+  imageWidth && imageHeight
+    ? { width: imageWidth, height: imageHeight }
+    : ogImage === defaultOgImage
+      ? DEFAULT_OG_SIZE
+      : undefined;
+const ogImageType = ogImage.endsWith(".png") ? "image/png" : ogImage.match(/\.jpe?g$/) ? "image/jpeg" : undefined;
+const ogImageAlt = imageAlt ?? t("seo.site.name");
 
 const currentPath = Astro.url.pathname.replace(/^\/?/, "/");
 const siteUrl =
   canonicalURL?.toString() ||
   (Astro.site ? new URL(currentPath, Astro.site).toString() : currentPath);
+const alternates = noindex ? [] : getAlternateLinks(currentPath, Astro.site);
+const otherLocales = alternates
+  .filter((link) => link.hreflang !== "x-default" && link.hreflang !== lang)
+  .map((link) => ogLocale(link.hreflang as Language));
+// The 404 chrome is rendered in Spanish and swapped to English in the browser.
+const l10n = getNotFoundL10n(Astro.url);
 
 // SEO data from translations
 const seoData = {
@@ -41,16 +66,6 @@ const seoData = {
   author: t("seo.site.author"),
   keywords: t("seo.site.keywords"),
 };
-
-// Generate keywords for current page
-let pageKeywords = seoData.keywords;
-if (currentArtifact) {
-  const artifactKeywords = t("seo.artifact.keywordsTemplate")
-    .replace("{culture}", currentArtifact.culture)
-    .replace("{period}", currentArtifact.period)
-    .replace("{material}", currentArtifact.material || "");
-  pageKeywords = `${artifactKeywords}, ${seoData.keywords}`;
-}
 
 // Structured data for the site
 const structuredData: { "@context": string; "@graph": Record<string, unknown>[] } = {
@@ -99,13 +114,21 @@ const structuredData: { "@context": string; "@graph": Record<string, unknown>[] 
     <!-- SEO Meta Tags -->
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={pageKeywords} />
+    <meta name="keywords" content={seoData.keywords} />
     <meta name="author" content={seoData.author} />
-    <meta
-      name="robots"
-      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-    />
-    <meta name="googlebot" content="index, follow" />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex, follow" />
+      ) : (
+        <>
+          <meta
+            name="robots"
+            content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+          />
+          <meta name="googlebot" content="index, follow" />
+        </>
+      )
+    }
 
     <!-- Generator and Site Info -->
     <meta name="generator" content={Astro.generator} />
@@ -113,61 +136,23 @@ const structuredData: { "@context": string; "@graph": Record<string, unknown>[] 
     <meta name="msapplication-TileColor" content={THEME_COLORS[THEME_DARK]} />
 
     <!-- Canonical and Language -->
-    <link rel="canonical" href={siteUrl} />
+    {!noindex && <link rel="canonical" href={siteUrl} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
-
-    {
-      alternateURLs &&
-        Object.entries(alternateURLs).map(([langCode, url]) => (
-          <link rel="alternate" hreflang={langCode} href={url.toString()} />
-        ))
-    }
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={alternateURLs?.en?.toString() || siteUrl}
-    />
+    {alternates.map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.href} />)}
 
     <!-- Open Graph / Facebook -->
-    <meta
-      property="og:type"
-      content={currentArtifact ? "article" : "website"}
-    />
+    <meta property="og:type" content="website" />
     <meta property="og:site_name" content={seoData.siteName} />
     <meta property="og:url" content={siteUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(ogImage, siteUrl).href} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:locale" content={lang === "es" ? "es_MX" : "en_US"} />
-    {
-      alternateURLs &&
-        Object.entries(alternateURLs).map(
-          ([langCode, url]) =>
-            langCode !== lang && (
-              <meta
-                property="og:locale:alternate"
-                content={langCode === "es" ? "es_MX" : "en_US"}
-              />
-            ),
-        )
-    }
-
-    {
-      currentArtifact && (
-        <>
-          <meta property="article:section" content={currentArtifact.culture} />
-          <meta property="article:tag" content={currentArtifact.period} />
-          <meta
-            property="article:tag"
-            content={currentArtifact.material || ""}
-          />
-          <meta property="article:author" content={seoData.author} />
-        </>
-      )
-    }
+    {ogSize && <meta property="og:image:width" content={String(ogSize.width)} />}
+    {ogSize && <meta property="og:image:height" content={String(ogSize.height)} />}
+    {ogImageType && <meta property="og:image:type" content={ogImageType} />}
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:locale" content={ogLocale(lang)} />
+    {otherLocales.map((locale) => <meta property="og:locale:alternate" content={locale} />)}
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -177,12 +162,7 @@ const structuredData: { "@context": string; "@graph": Record<string, unknown>[] 
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(ogImage, siteUrl).href} />
-    <meta
-      name="twitter:image:alt"
-      content={currentArtifact
-        ? `${currentArtifact.title} - ${currentArtifact.culture}`
-        : seoData.siteName}
-    />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Cultural/Museum specific meta tags -->
     <meta name="DC.type" content="Collection" />
@@ -209,6 +189,8 @@ const structuredData: { "@context": string; "@graph": Record<string, unknown>[] 
     <a
       href="#main-content"
       data-astro-reload
+      data-skip-link
+      {...l10n.text("accessibility.skipToContent")}
       class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-v-text focus:text-v-bg focus:px-4 focus:py-2 focus:text-v-15"
     >
       {t("accessibility.skipToContent")}
@@ -219,9 +201,6 @@ const structuredData: { "@context": string; "@graph": Record<string, unknown>[] 
       <slot />
     </main>
     <Footer />
-    <script>
-      import "../scripts/scroll-animations";
-    </script>
   </body>
 </html>
 

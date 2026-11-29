@@ -1,52 +1,68 @@
 ---
 import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
+import { getNotFoundL10n } from "../../../i18n/notFound";
 import type { Language } from "../../../types";
 
 const lang = getLangFromUrl(Astro.url) as Language;
 const currentPath = Astro.url.pathname;
+const l10n = getNotFoundL10n(Astro.url);
 
-const t = useTranslations(lang);
-
-const otherLang: Language = lang === "en" ? "es" : "en";
-// trailingSlash: "never"
-const otherLangPath =
-  currentPath.replace(new RegExp(`^/${lang}(?=/|$)`), `/${otherLang}`).replace(/(.)\/+$/, "$1");
-const otherLangCode = otherLang.toUpperCase();
-const currentLangCode = lang.toUpperCase();
+// The 404 has no counterpart page: it links to the other language's home, and
+// renders both views (ES, then a hidden EN one the 404 script reveals on /en).
+const views: Language[] = l10n.active ? ["es", "en"] : [lang];
 
 // Always shown in the same order, "ES / EN", with the current one as plain text.
 const order: Language[] = ["es", "en"];
+
+const switchers = views.map((view) => {
+  const otherLang: Language = view === "en" ? "es" : "en";
+  // trailingSlash: "never"
+  const otherLangPath = l10n.active
+    ? `/${otherLang}`
+    : currentPath.replace(new RegExp(`^/${view}(?=/|$)`), `/${otherLang}`).replace(/(.)\/+$/, "$1");
+  return { view, otherLang, otherLangPath, t: useTranslations(view) };
+});
 ---
 
-<div
-  class="language-switcher flex items-center text-v-15 text-v-muted"
-  role="navigation"
-  aria-label={t("navigation.languageSwitcher")}
->
-  {
-    order.map((code, index) => (
-      <>
-        {index > 0 && <span aria-hidden="true">/</span>}
-        {code === lang ? (
-          <span class="inline-flex min-h-11 min-w-9 items-center justify-center text-v-text" aria-current="true">
-            {currentLangCode}
-          </span>
-        ) : (
-          <a
-            href={otherLangPath}
-            class="language-switcher-link inline-flex min-h-11 min-w-9 items-center justify-center hover:text-v-text"
-            aria-label={`${otherLangCode}, ${t("navigation.switchLanguage")}`}
-            hreflang={otherLang}
-            lang={otherLang}
-            data-base-href={otherLangPath}
-          >
-            {otherLangCode}
-          </a>
-        )}
-      </>
-    ))
+{
+  switchers.map(({ view, otherLang, otherLangPath, t }) => (
+    <div
+      class="language-switcher flex items-center text-v-15 text-v-muted"
+      role="group"
+      aria-label={t("navigation.languageSwitcher")}
+      data-l10n-view={l10n.active ? view : undefined}
+      hidden={view !== views[0]}
+    >
+      {order.map((code, index) => (
+        <>
+          {index > 0 && <span aria-hidden="true">/</span>}
+          {code === view ? (
+            <span class="inline-flex min-h-11 min-w-11 items-center justify-center text-v-text" aria-current="true">
+              {code.toUpperCase()}
+            </span>
+          ) : (
+            <a
+              href={otherLangPath}
+              class="language-switcher-link inline-flex min-h-11 min-w-11 items-center justify-center hover:text-v-text"
+              aria-label={`${otherLang.toUpperCase()}, ${t("navigation.switchLanguage")}`}
+              hreflang={otherLang}
+              lang={otherLang}
+              data-base-href={l10n.active ? undefined : otherLangPath}
+            >
+              {otherLang.toUpperCase()}
+            </a>
+          )}
+        </>
+      ))}
+    </div>
+  ))
+}
+
+<style>
+  .language-switcher[hidden] {
+    display: none !important;
   }
-</div>
+</style>
 
 <script>
   // The site is static, so the query string (e.g. ?culture=) and hash only

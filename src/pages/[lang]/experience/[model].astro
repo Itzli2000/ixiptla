@@ -4,6 +4,7 @@ import { Scene3D } from "../../../components/three/Scene3D/Scene3D";
 import { getViewerStrings } from "../../../components/three/viewerStrings";
 import { getStartAzimuth } from "../../../components/three/modelViews";
 import ThemeSwitcher from "../../../components/common/ThemeSwitcher/ThemeSwitcher.astro";
+import LanguageSwitcher from "../../../components/common/LanguageSwitcher/LanguageSwitcher.astro";
 import { getArtifactSubline } from "../../../components/artifact/artifactText";
 import ExperienceLayout from "../../../layouts/ExperienceLayout.astro";
 import { useTranslations, getCollectionName, getLocalizedUrl } from "../../../i18n/utils";
@@ -40,7 +41,26 @@ const fichaUrl = artifact
 ---
 
 <ExperienceLayout title={title} description={description} lang={lang}>
-  <main class="experience-stage">
+  <main id="main-content" tabindex="-1" class="experience-stage">
+    <!-- First in the DOM so keyboard focus starts here; it is positioned over the viewer. -->
+    <header class="experience-header">
+      <div class="pointer-events-auto min-w-0">
+        <a href={fichaUrl} class="experience-back">{t("experience.backToPiece")}</a>
+        {
+          artifact && (
+            <>
+              <h1 class="mt-1 font-display text-v-22 sm:text-v-36">{artifact.title}</h1>
+              <p class="mt-1 text-v-15 text-v-muted">{t("experience.replicaPrefix")} {getArtifactSubline(artifact)}</p>
+            </>
+          )
+        }
+      </div>
+      <div class="pointer-events-auto flex shrink-0 items-center gap-1">
+        <LanguageSwitcher />
+        <ThemeSwitcher />
+      </div>
+    </header>
+
     {
       artifact ? (
         <div class="absolute inset-0">
@@ -60,20 +80,6 @@ const fichaUrl = artifact
       )
     }
 
-    <header class="experience-header">
-      <div class="pointer-events-auto min-w-0">
-        <a href={fichaUrl} class="experience-back">{t("experience.backToPiece")}</a>
-        {
-          artifact && (
-            <>
-              <h1 class="mt-1 font-display text-v-22 sm:text-v-36">{artifact.title}</h1>
-              <p class="mt-1 text-v-15 text-v-muted">{t("experience.replicaPrefix")} {getArtifactSubline(artifact)}</p>
-            </>
-          )
-        }
-      </div>
-      <ThemeSwitcher class="pointer-events-auto shrink-0" />
-    </header>
   </main>
 </ExperienceLayout>
 

@@ -48,11 +48,14 @@ export default defineConfig({
     }),
     react(),
     sitemap({
+      // The root only redirects to /es; it is not a page of its own.
+      filter: (page) => new URL(page).pathname !== "/",
+      // Same hreflang codes as the <link rel="alternate"> tags (src/i18n/alternates.ts).
       i18n: {
         defaultLocale: "es",
         locales: {
-          es: "es-MX",
-          en: "en-US",
+          es: "es",
+          en: "en",
         },
       },
     }),

@@ -211,43 +211,6 @@ main[tabindex="-1"]:focus {
 }
 
 /* ============================================
-   Scroll Reveal Animation System
-   ============================================ */
-
-/* Content is only hidden for the entrance animation when JS is running
-   (html.js is set by the inline head script) and the user has not asked
-   for reduced motion. Without JS, or with reduced motion, it stays visible. */
-@media (prefers-reduced-motion: no-preference) {
-  html.js [data-reveal] {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  html.js [data-reveal="left"] {
-    transform: translateX(-20px);
-  }
-
-  html.js [data-reveal="right"] {
-    transform: translateX(20px);
-  }
-
-  html.js [data-reveal="scale"] {
-    transform: scale(0.97);
-  }
-
-  html.js [data-reveal].revealed {
-    opacity: 1;
-    transform: translateY(0) translateX(0) scale(1);
-    transition: opacity 0.9s var(--design-easing-spring),
-      transform 0.9s var(--design-easing-spring);
-  }
-
-  html.js [data-reveal-stagger] > [data-reveal] {
-    transition-delay: calc(var(--reveal-index, 0) * 0.06s);
-  }
-}
-
-/* ============================================
    Theme Transition
    ============================================ */
 

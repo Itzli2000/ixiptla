@@ -45,9 +45,12 @@ export default function ModelError({
             {strings.retryLoad}
           </button>
         )}
-        <button type="button" className={SECONDARY_BUTTON} onClick={() => window.location.reload()}>
-          {strings.reload}
-        </button>
+        {/* Reloading does not bring WebGL back. */}
+        {errorType !== 'webglError' && (
+          <button type="button" className={SECONDARY_BUTTON} onClick={() => window.location.reload()}>
+            {strings.reload}
+          </button>
+        )}
       </div>
     </div>
   );

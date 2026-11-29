@@ -1,32 +1,39 @@
 ---
 import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
+import { getNotFoundL10n } from "../../../i18n/notFound";
 import type { Language } from "../../../types";
 
 const lang = getLangFromUrl(Astro.url) as Language;
 const t = useTranslations(lang);
+const l10n = getNotFoundL10n(Astro.url);
 
 const links = [
-  { href: `/${lang}`, label: t("navigation.home") },
-  { href: `/${lang}/collection`, label: t("navigation.collection") },
-  { href: `/${lang}/about`, label: t("navigation.about") },
-  { href: `/${lang}/contact`, label: t("navigation.contact") },
+  { href: `/${lang}`, key: "navigation.home" },
+  { href: `/${lang}/collection`, key: "navigation.collection" },
+  { href: `/${lang}/about`, key: "navigation.about" },
+  { href: `/${lang}/contact`, key: "navigation.contact" },
 ];
 ---
 
 <footer class="border-t border-v-line bg-v-bg px-4 sm:px-8 py-10 text-v-15 text-v-muted">
   <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
     <div class="max-w-xl space-y-2">
-      <p>{t("footer.notice")}</p>
-      <p>&copy; {t("common.copyright")}</p>
+      <p {...l10n.text("footer.notice")}>{t("footer.notice")}</p>
+      <p>&copy; <span {...l10n.text("common.copyright")}>{t("common.copyright")}</span></p>
     </div>
 
-    <nav aria-label={t("footer.navLabel")}>
+    <nav aria-label={t("footer.navLabel")} {...l10n.aria("footer.navLabel")}>
       <ul class="flex flex-wrap gap-x-6" role="list">
         {
           links.map((link) => (
             <li>
-              <a href={link.href} class="footer-link inline-flex min-h-11 items-center hover:text-v-text">
-                {link.label}
+              <a
+                href={link.href}
+                class="footer-link inline-flex min-h-11 min-w-11 items-center hover:text-v-text"
+                {...l10n.text(link.key)}
+                {...l10n.href}
+              >
+                {t(link.key)}
               </a>
             </li>
           ))

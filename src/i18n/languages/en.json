@@ -34,6 +34,7 @@
     "mobileLabel": "Mobile navigation",
     "homeLink": "Ixiptla home",
     "menuToggle": "Menu",
+    "menuClose": "Close menu",
     "languageSwitcher": "Language",
     "switchLanguage": "View in Spanish"
   },
@@ -81,7 +82,8 @@
       "rotate3D": "Turn in 3D",
       "photoAlt": "Replica of {title}",
       "loading": "Loading the 3D model…",
-      "loadError": "The 3D model could not be loaded. Showing the photo."
+      "loadError": "The 3D model could not be loaded. Showing the photo.",
+      "noWebGL": "This browser cannot show 3D models. Showing the photo."
     },
     "ficha": {
       "title": "Details",
@@ -166,6 +168,7 @@
       "title": "Model Not Available",
       "failedToLoad": "Failed to load 3D model",
       "noModelData": "No model data found",
+      "webglUnavailable": "This browser or device cannot show 3D models (WebGL is not available).",
       "retryLoad": "Retry Load"
     },
     "canvas": {
