@@ -1,8 +1,8 @@
 ---
-import { Image } from "astro:assets";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import { getImageByFilename } from "../../utils/imageMapping";
 import { isKnown } from "../artifact/artifactText";
+import PieceCutout from "../home/PieceCutout.astro";
 import type { Language } from "../../types";
 import type { ArtifactData } from "../../types/collection";
 
@@ -16,24 +16,23 @@ const lang = getLangFromUrl(Astro.url) as Language;
 const t = useTranslations(lang);
 
 const image = getImageByFilename(artifact.image);
-// Astro does not upscale: keep only widths the source PNG can serve.
-const widths = [240, 360, 480, 640].filter((width) => width <= image.width);
-if (!widths.includes(image.width) && image.width < 640) widths.push(image.width);
 ---
 
 <a href={`/${lang}/collection/${artifact.slug}`} class="plate">
   <div class="plate-stage">
-    <span class="plate-floor" aria-hidden="true"></span>
-    <!-- The name below labels the link, so the image would only repeat it. -->
-    <Image
-      transition:name={`artifact-${artifact.slug}`}
-      src={image}
-      alt=""
-      widths={widths}
-      sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 44vw"
-      class="plate-object"
-      loading={index < 4 ? "eager" : "lazy"}
-    />
+    <!-- Cropped to its opaque bounds (see PieceCutout), so every piece stands on
+         the same floor line at the same height, whatever padding its image has.
+         The name below labels the link, so the image would only repeat it. -->
+    <span class="plate-object" transition:name={`artifact-${artifact.slug}`}>
+      <PieceCutout
+        image={image}
+        filename={artifact.image}
+        alt=""
+        pieceHeight={{ mobile: 150, desktop: 230 }}
+        maxPieceWidth={{ mobile: 130, desktop: 210 }}
+        priority={index < 4}
+      />
+    </span>
   </div>
   <h2 class="plate-name">{artifact.title}</h2>
   <p class="plate-meta">{isKnown(artifact.period) ? t("collection.replicaMeta").replace("{culture}", artifact.culture).replace("{period}", artifact.period) : t("home.shelf.replicaMeta").replace("{culture}", artifact.culture)}</p>
@@ -66,24 +65,21 @@ if (!widths.includes(image.width) && image.width < 640) widths.push(image.width)
     );
   }
 
-  /* Same box for every piece, so the cut-outs read at one scale. */
+  /* Same box for every piece, so the cut-outs read at one scale; the piece
+     stands on its bottom edge. */
   .plate-object {
-    position: relative;
-    width: 76%;
-    height: 68%;
-    object-fit: contain;
-    filter: drop-shadow(0 14px 10px var(--v-shadow));
+    container-type: size;
+    position: absolute;
+    inset: 18% 12% 14%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
   }
 
-  .plate-floor {
-    position: absolute;
-    bottom: 14%;
-    left: 50%;
-    width: 52%;
-    height: 14px;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    background: radial-gradient(closest-side, var(--v-shadow), transparent);
+  .plate-object :global(.piece) {
+    --piece-shadow-y: 14px;
+    --piece-shadow-blur: 10px;
+    --piece-floor-h: 14px;
   }
 
   .plate-name {

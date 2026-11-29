@@ -1,6 +1,7 @@
 import { ContactShadows, useGLTF } from '@react-three/drei';
 import { useLayoutEffect, useMemo } from 'react';
 import { Box3, Vector3 } from 'three';
+import { smoothMissingNormals } from './smoothNormals';
 
 /** Height, in scene units, every model is normalized to. The floor sits at -MODEL_HEIGHT / 2. */
 export const MODEL_HEIGHT = 1.6;
@@ -36,6 +37,7 @@ export function Model3D({ modelPath, shadow, onFit }: Model3DProps): JSX.Element
   const { scene } = useGLTF(modelPath, false, true);
 
   const fit = useMemo(() => {
+    smoothMissingNormals(scene);
     const box = new Box3().setFromObject(scene);
     const size = box.getSize(new Vector3());
     const center = box.getCenter(new Vector3());

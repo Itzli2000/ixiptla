@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { getImage } from "astro:assets";
 import { useTranslations } from "../../../i18n/utils";
 import { getLocalizedUrl } from "../../../i18n/routes";
 import { getCollectionName } from "../../../i18n/collections";
@@ -13,6 +14,7 @@ import ArtifactFicha from "../../../components/artifact/ArtifactFicha.astro";
 import CulturalContext from "../../../components/artifact/CulturalContext.astro";
 import ArtifactNavigation from "../../../components/artifact/ArtifactNavigation.astro";
 import { isKnown } from "../../../components/artifact/artifactText";
+import { getImageByFilename } from "../../../utils/imageMapping";
 
 export async function getStaticPaths() {
   const languages: Language[] = ["en", "es"];
@@ -77,7 +79,15 @@ const originalLine = [
   .filter(Boolean)
   .join(" ");
 
-const imagePath = `/images/${artifact.image}`;
+// Share image: the cut-out on the light stage color, 630 px tall, instead of
+// the transparent master (up to 2400 px and several MB for the rendered pieces).
+const shareImage = await getImage({
+  src: getImageByFilename(artifact.image),
+  height: 630,
+  background: "#e9e4da",
+  format: "png",
+});
+const imagePath = shareImage.src;
 const site = Astro.site;
 const canonicalURL = site
   ? new URL(getLocalizedUrl("collection", lang, artifact.slug), site)
@@ -127,6 +137,8 @@ const structuredData = {
   lang={lang}
   image={imageURL}
   imageAlt={imageAlt}
+  imageWidth={Number(shareImage.attributes.width) || undefined}
+  imageHeight={Number(shareImage.attributes.height) || undefined}
   canonicalURL={canonicalURL}
 >
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

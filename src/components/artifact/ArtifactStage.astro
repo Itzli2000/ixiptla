@@ -1,9 +1,9 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { getImageByFilename } from "../../utils/imageMapping";
 import { getModelPath, type ModelId } from "../../data/models";
 import { getViewerStrings } from "../three/viewerStrings";
-import { getStartAzimuth } from "../three/modelViews";
+import { getStageFrame, getStartAzimuth, getStartElevation } from "../three/modelViews";
 import type { TranslationFunction } from "../../i18n/utils";
 
 interface Props {
@@ -19,8 +19,15 @@ const image = getImageByFilename(imageFile);
 const alt = t("artifact.stage.photoAlt").replace("{title}", title);
 
 // The cut-out is drawn at 70% of a 68vh stage and capped at 86% of the width.
+// A rendered piece instead takes the exact place the 3D model will take in the
+// viewer (its 2% transparent margin included), so switching to 3D does not jump.
 const ratio = image.width / image.height;
-const sizes = `min(${(0.7 * 68 * ratio).toFixed(1)}vh, 86vw)`;
+const frame = model ? getStageFrame(model) : undefined;
+const MARGIN = 0.02;
+const objectHeight = frame ? (1 - frame.top - frame.bottom) * (1 + 2 * MARGIN) : 0.7;
+const objectShift = frame ? (frame.top - frame.bottom) / 2 / objectHeight : 0;
+const objectStyle = `--object-h: ${(objectHeight * 100).toFixed(2)}%; --object-shift: ${(objectShift * 100).toFixed(2)}%`;
+const sizes = `min(${(objectHeight * 68 * ratio).toFixed(1)}vh, 86vw)`;
 const widths = [240, 360, 480, 640, 800, 1200].filter((w) => w < image.width).concat(image.width);
 
 const viewer = model
@@ -29,6 +36,7 @@ const viewer = model
       strings: getViewerStrings(t),
       showLoader: false,
       startAzimuth: getStartAzimuth(model),
+      startElevation: getStartElevation(model),
     })
   : undefined;
 ---
@@ -44,13 +52,14 @@ const viewer = model
   data-no-webgl-label={t("artifact.stage.noWebGL")}
 >
   <div class="stage-photo">
-    <div class="stage-object">
-      <Image
+    <div class="stage-object" style={objectStyle}>
+      <Picture
         src={image}
         alt={alt}
         widths={widths}
         sizes={sizes}
-        format="webp"
+        formats={["avif", "webp"]}
+        pictureAttributes={{ style: "display: contents" }}
         loading="eager"
         fetchpriority="high"
         class="stage-image"
@@ -117,8 +126,9 @@ const viewer = model
   .stage-object {
     position: relative;
     display: flex;
-    height: 70%;
+    height: var(--object-h, 70%);
     max-width: 86vw;
+    transform: translateY(var(--object-shift, 0%));
     align-items: flex-end;
     justify-content: center;
   }

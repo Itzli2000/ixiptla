@@ -41,6 +41,8 @@ export interface Scene3DComponentProps {
   onError?: () => void;
   /** Starting camera angle around the model, in degrees (see modelViews.ts). */
   startAzimuth?: number;
+  /** Starting camera height above the horizon, in degrees (see modelViews.ts). */
+  startElevation?: number;
   /** @deprecated Models are normalized to one height now; ignored. */
   initialModelScale?: [number, number, number];
 }
@@ -48,7 +50,6 @@ export interface Scene3DComponentProps {
 /** Camera framing, matched to the stage photo: the piece fills ~70% of the height, seen from just above. */
 const FILL_HEIGHT = 0.7;
 const FILL_WIDTH = 0.8;
-const ELEVATION = MathUtils.degToRad(6);
 const FOV = 35;
 const AUTO_ROTATE_SPEED = 0.9;
 const RESUME_AFTER_MS = 2500;
@@ -108,11 +109,13 @@ function AutoRotateFrames() {
 function FrameCamera({
   fitted,
   azimuth,
+  elevation,
   controlsRef,
   onFramed,
 }: {
   fitted: FittedSize | null;
   azimuth: number;
+  elevation: number;
   controlsRef: RefObject<OrbitControlsImpl | null>;
   onFramed: () => void;
 }) {
@@ -129,8 +132,8 @@ function FrameCamera({
     const byWidth = reach / (2 * FILL_WIDTH * tanHalf * aspect);
     const distance = Math.max(byHeight, byWidth) + fitted.depth / 2;
 
-    const ground = distance * Math.cos(ELEVATION);
-    camera.position.set(ground * Math.sin(azimuth), distance * Math.sin(ELEVATION), ground * Math.cos(azimuth));
+    const ground = distance * Math.cos(elevation);
+    camera.position.set(ground * Math.sin(azimuth), distance * Math.sin(elevation), ground * Math.cos(azimuth));
     camera.near = distance / 50;
     camera.far = distance * 10;
     camera.updateProjectionMatrix();
@@ -179,6 +182,7 @@ export function Scene3D({
   defaultAutoRotate = false,
   showLoader = true,
   startAzimuth = 0,
+  startElevation = 6,
   onReady,
   onError,
 }: Scene3DComponentProps) {
@@ -353,7 +357,7 @@ export function Scene3D({
                 strings={strings.modelError}
               />
             </Suspense>
-            <FrameCamera fitted={fitted} azimuth={MathUtils.degToRad(startAzimuth)} controlsRef={controlsRef} onFramed={handleFramed} />
+            <FrameCamera fitted={fitted} azimuth={MathUtils.degToRad(startAzimuth)} elevation={MathUtils.degToRad(startElevation)} controlsRef={controlsRef} onFramed={handleFramed} />
 
             <OrbitControls
               ref={controlsRef}
