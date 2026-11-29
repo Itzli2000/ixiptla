@@ -7,10 +7,11 @@ const siteUrl = Astro.site?.toString() || "";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>Ixiptla - Mesoamerican Archaeological Replicas</title>
     <meta name="description" content="Discover the richness of Mesoamerican heritage through archaeological replicas and interactive 3D models." />
 
-    <meta http-equiv="refresh" content="0;url=/es" />
+    <noscript><meta http-equiv="refresh" content="0;url=/es" /></noscript>
     <link rel="canonical" href={`${siteUrl}es`} />
 
     <link rel="alternate" hreflang="es" href={`${siteUrl}es`} />

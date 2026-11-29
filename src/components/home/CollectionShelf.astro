@@ -1,0 +1,174 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PieceCutout from './PieceCutout.astro';
+import { useTranslations } from '../../i18n/utils';
+import { getImageByFilename } from '../../utils/imageMapping';
+import { fill } from '../../utils/homeHelpers';
+import type { CollectionStats } from '../../utils/cultures';
+
+interface Props {
+  lang: 'en' | 'es';
+  pieces: Array<CollectionEntry<'artifacts'> | CollectionEntry<'artefactos'>>;
+  stats: CollectionStats;
+}
+
+const { lang, pieces, stats } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="shelf-section" aria-labelledby="shelf-title">
+  <div class="shelf-head">
+    <h2 id="shelf-title" class="font-display text-v-36 text-v-text">{t('home.shelf.title')}</h2>
+    <p class="text-v-15 text-v-muted">
+      {fill(t('home.shelf.count'), { pieces: stats.pieces, models: stats.models3D })}
+    </p>
+  </div>
+
+  <ul class="shelf" role="list" style={`--shelf-count: ${pieces.length}`}>
+    {
+      pieces.map(({ data }) => (
+        <li class="shelf-item">
+          <a href={`/${lang}/collection/${data.slug}`} class="shelf-link">
+            <span class="shelf-stand">
+              <PieceCutout
+                image={getImageByFilename(data.image)}
+                filename={data.image}
+                alt=""
+                pieceHeight={{ mobile: 144, desktop: 176 }}
+                maxPieceWidth={{ mobile: 150, desktop: 170 }}
+              />
+            </span>
+            <span class="shelf-name font-display text-v-17 text-v-text">{data.title}</span>
+            <span class="shelf-meta text-v-14 text-v-muted">
+              {t('home.shelf.replicaMeta').replace('{culture}', data.culture)}
+              {data.has3DModel && (
+                <>
+                  {' '}
+                  <span class="text-v-accent font-medium" aria-hidden="true">3D</span>
+                  <span class="sr-only">{t('home.shelf.model3DSr')}</span>
+                </>
+              )}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .shelf-section {
+    --shelf-gutter: 1rem;
+    padding: 4.5rem var(--shelf-gutter) 5rem;
+  }
+
+  .shelf-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+  }
+
+  /* Below 1024px: a horizontal row that snaps piece by piece. */
+  .shelf {
+    display: flex;
+    margin: 2rem calc(-1 * var(--shelf-gutter)) 0;
+    padding: 0 var(--shelf-gutter);
+    scroll-padding-inline: var(--shelf-gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--v-line) transparent;
+  }
+
+  .shelf-item {
+    flex: 0 0 min(44%, 12rem);
+    scroll-snap-align: start;
+  }
+
+  /* Positioned so the sr-only text stays inside the scroll row. */
+  .shelf-link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    padding: 0 0.5rem 1rem;
+    text-align: center;
+  }
+
+  /* Every piece stands on the same line, at the same visual height
+     (wide pieces are capped by width instead). */
+  .shelf-stand {
+    container-type: size;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 11rem;
+    padding: 1.5rem 0.5rem 0;
+    border-bottom: 1px solid var(--v-line);
+  }
+
+  .shelf-stand :global(.piece) {
+    --piece-shadow-y: 12px;
+    --piece-shadow-blur: 10px;
+    --piece-floor-h: 12px;
+    transition: transform var(--v-duration-ui) ease;
+  }
+
+  .shelf-name {
+    display: block;
+    margin-top: 1rem;
+    line-height: 1.3;
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .shelf-meta {
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  .shelf-link:hover .shelf-name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .shelf-link:hover :global(.piece) {
+      transform: translateY(-4px);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .shelf-section {
+      --shelf-gutter: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shelf-section {
+      --shelf-gutter: 2.5rem;
+      padding-top: 5.5rem;
+      padding-bottom: 6rem;
+    }
+
+    .shelf {
+      display: grid;
+      grid-template-columns: repeat(var(--shelf-count), minmax(0, 1fr));
+      margin: 2.5rem 0 0;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .shelf-stand {
+      height: 13rem;
+      padding-top: 2rem;
+    }
+  }
+</style>

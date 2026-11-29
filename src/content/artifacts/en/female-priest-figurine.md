@@ -1,14 +1,14 @@
 ---
-title: "Female Priest Figurine"
+title: "Female Figurine from Jaina"
 culture: "Maya"
-period: "Clásico (200 - 900 d.C.)"
+period: "Classic (AD 200–900)"
 image: "sacerdotisa.png"
-museum: "Museo Nacional de Antropología"
+museum: "National Museum of Anthropology (Mexico City)"
 location: "Jaina, Campeche"
-dimensions: "No especificadas"
-material: "Cerámica"
-technique: "Figurilla sonaja antropomorfa"
+dimensions: "Not specified"
+material: "Ceramic"
+technique: "Anthropomorphic rattle figurine"
 slug: "female-priest-figurine"
-description: "The Maya formed a highly stratified society; this social hierarchy can be reconstructed from the interpretation of their material remains: the numerous figurines and ceramics found in the burials located on the Island of Jaina, situated on the coast of Campeche, where they were deposited as offerings. This figurine represents a female character of high social rank."
+description: "The Maya formed a highly stratified society; this social hierarchy can be reconstructed from the interpretation of their material remains: the numerous figurines and ceramics found in the burials on the Island of Jaina, on the coast of Campeche, where they were deposited as offerings. This figurine represents a female figure of high social rank."
 has3DModel: false
---- 
+---

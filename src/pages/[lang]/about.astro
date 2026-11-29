@@ -1,0 +1,136 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import BreadcrumbNavigation from "../../components/ui/BreadcrumbNavigation.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getCollectionStats } from "../../utils/cultures";
+import { getImageByFilename } from "../../utils/imageMapping";
+import type { Language } from "../../types";
+import type { BreadcrumbItem } from "../../types/artifact";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "es" } }];
+}
+
+const lang = getLangFromUrl(Astro.url) as Language;
+const t = useTranslations(lang);
+const stats = await getCollectionStats(lang);
+const pieceImage = getImageByFilename("sedente.png");
+
+const breadcrumbItems: BreadcrumbItem[] = [
+  { label: t("navigation.home"), href: `/${lang}` },
+  { label: t("navigation.about"), current: true, ariaCurrent: "page" },
+];
+
+const fill = (text: string) =>
+  text.replace("{models}", String(stats.models3D)).replace("{pieces}", String(stats.pieces));
+
+const sections = [
+  {
+    id: "origin",
+    title: t("about.origin.title"),
+    paragraphs: [t("about.origin.body"), t("about.origin.heritage")],
+  },
+  {
+    id: "process",
+    title: t("about.process.title"),
+    paragraphs: [fill(t("about.process.body")), t("about.process.limits")],
+  },
+  {
+    id: "information",
+    title: t("about.information.title"),
+    paragraphs: [t("about.information.body")],
+  },
+];
+---
+
+<Layout title={t("about.seoTitle")} description={t("about.seoDescription")} lang={lang}>
+  <article class="px-4 sm:px-8 md:px-16 pb-24 max-w-6xl mx-auto">
+    <BreadcrumbNavigation items={breadcrumbItems} lang={lang} t={t} />
+
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <header>
+          <h1 class="font-display text-[2.5rem] sm:text-v-58 leading-[1.05] text-v-text">
+            {t("about.title")}
+          </h1>
+          <p class="mt-6 text-v-19 leading-relaxed text-v-muted max-w-[60ch]">
+            {t("about.intro")}
+          </p>
+        </header>
+
+        <div class="mt-14 space-y-12">
+          {sections.map((section) => (
+            <section id={section.id} aria-labelledby={`${section.id}-title`} class="border-t border-v-line pt-8">
+              <h2 id={`${section.id}-title`} class="font-display text-v-36 leading-tight text-v-text">
+                {section.title}
+              </h2>
+              {section.paragraphs.map((paragraph) => (
+                <p class="mt-5 text-v-17 sm:text-v-19 leading-[1.7] text-v-text max-w-[62ch]">{paragraph}</p>
+              ))}
+            </section>
+          ))}
+
+          <section aria-labelledby="errors-title" class="border-t border-v-line pt-8">
+            <h2 id="errors-title" class="font-display text-v-36 leading-tight text-v-text">
+              {t("about.errors.title")}
+            </h2>
+            <p class="mt-5 text-v-17 sm:text-v-19 leading-[1.7] text-v-text max-w-[62ch]">
+              {t("about.errors.body")}
+            </p>
+            <a href={`/${lang}/contact`} class="v-button mt-8">
+              {t("about.errors.cta")}
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <figure class="about-stage order-first lg:order-none lg:col-span-5 lg:sticky lg:top-28 self-start">
+        <Image
+          src={pieceImage}
+          alt={t("about.imageAlt")}
+          widths={[320, 500]}
+          sizes="(min-width: 1024px) 400px, 70vw"
+          class="about-stage__piece"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <span class="about-stage__floor" aria-hidden="true"></span>
+      </figure>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .about-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    background: radial-gradient(48% 58% at 50% 46%, var(--v-stage-1) 0%, var(--v-stage-2) 48%, var(--v-bg) 82%);
+  }
+
+  @media (min-width: 1024px) {
+    .about-stage {
+      aspect-ratio: 4 / 5;
+    }
+  }
+
+  .about-stage__piece {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    height: 68%;
+    object-fit: contain;
+    filter: drop-shadow(0 32px 24px var(--v-shadow));
+  }
+
+  .about-stage__floor {
+    position: absolute;
+    bottom: 14%;
+    width: 40%;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--v-shadow), transparent);
+  }
+</style>

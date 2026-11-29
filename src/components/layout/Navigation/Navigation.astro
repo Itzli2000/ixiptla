@@ -1,87 +1,120 @@
 ---
-import { Icon } from 'astro-icon/components';
+import { Icon } from "astro-icon/components";
 import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
 import LanguageSwitcher from "../../common/LanguageSwitcher/LanguageSwitcher.astro";
 import ThemeSwitcher from "../../common/ThemeSwitcher/ThemeSwitcher.astro";
 import type { Language } from "../../../types";
+import { getNotFoundL10n } from "../../../i18n/notFound";
 
+interface Props {
+  /** Transparent bar, for pages whose first section is a full-bleed stage (home). */
+  transparent?: boolean;
+}
+
+const { transparent = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url) as Language;
 const t = useTranslations(lang);
+const l10n = getNotFoundL10n(Astro.url);
 
-const routes = {
-  home: `/${lang}`,
-  collection: `/${lang}/collection`,
-  contact: `/${lang}/contact`,
-};
+const home = `/${lang}`;
+const pathname = Astro.url.pathname.replace(/(.)\/+$/, "$1");
 
-const isActive = (route: string) => Astro.url.pathname === route;
+const links = [
+  { href: `/${lang}/collection`, key: "navigation.collection" },
+  { href: `/${lang}/about`, key: "navigation.about" },
+  { href: `/${lang}/contact`, key: "navigation.contact" },
+].map((link) => ({
+  ...link,
+  current: pathname === link.href || pathname.startsWith(`${link.href}/`),
+}));
 ---
 
-<nav
-  class="fixed top-0 z-50 w-full bg-(--oc-background)"
-  aria-label="Main navigation"
+<header
+  class:list={[
+    "site-nav fixed top-0 z-50 w-full",
+    transparent ? "bg-transparent" : "bg-v-bg",
+  ]}
+  data-transparent={transparent ? "true" : undefined}
 >
-  <div class="flex justify-between items-center w-full px-4 sm:px-8 py-3 sm:py-4">
-    <!-- Left side: Logo + Desktop Nav -->
-    <div class="flex items-center gap-8 shrink-0">
-      <a href={routes.home} aria-label="Ixiptla Home" class="flex items-center">
-        <Icon name="logo" class="w-auto h-6 sm:h-8 md:h-10" />
+  <nav aria-label={t("navigation.mainLabel")} {...l10n.aria("navigation.mainLabel")}>
+    <div class="flex h-16 items-center justify-between gap-6 px-4 sm:px-8">
+      <a
+        href={home}
+        class="site-logo inline-flex min-h-11 items-center text-v-text"
+        aria-label={t("navigation.homeLink")}
+        aria-current={pathname === home ? "page" : undefined}
+        {...l10n.aria("navigation.homeLink")}
+        {...l10n.href}
+      >
+        <Icon name="logo" class="block w-auto h-6 sm:h-8 md:h-10" aria-hidden="true" />
       </a>
 
-      <div class="hidden lg:flex gap-8">
-        <a
-          href={routes.home}
-          class:list={[
-            "font-label text-sm uppercase tracking-widest transition-colors duration-300",
-            isActive(routes.home)
-              ? "text-(--oc-primary) border-b-2 border-(--oc-primary) pb-1"
-              : "text-stone-500 hover:text-(--oc-primary)",
-          ]}
-          aria-current={isActive(routes.home) ? "page" : undefined}
+      <div class="flex items-center gap-2 lg:gap-8">
+        <ul class="hidden lg:flex items-center gap-8" role="list">
+          {
+            links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class:list={[
+                    "site-nav-link inline-flex min-h-11 items-center text-v-15",
+                    link.current ? "text-v-accent" : "text-v-muted hover:text-v-text",
+                  ]}
+                  aria-current={link.current ? "page" : undefined}
+                  {...l10n.text(link.key)}
+                  {...l10n.href}
+                >
+                  {t(link.key)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <LanguageSwitcher />
+        <ThemeSwitcher />
+
+        <button
+          class="lg:hidden sidenav-toggle inline-flex items-center justify-center size-11 text-v-muted hover:text-v-text"
+          type="button"
+          aria-label={t("navigation.menuToggle")}
+          {...l10n.aria("navigation.menuToggle")}
+          aria-expanded="false"
+          aria-controls="mobile-sidenav"
         >
-          {t("navigation.home")}
-        </a>
-        <a
-          href={routes.collection}
-          class:list={[
-            "font-label text-sm uppercase tracking-widest transition-colors duration-300",
-            isActive(routes.collection)
-              ? "text-(--oc-primary) border-b-2 border-(--oc-primary) pb-1"
-              : "text-stone-500 hover:text-(--oc-primary)",
-          ]}
-          aria-current={isActive(routes.collection) ? "page" : undefined}
-        >
-          {t("navigation.collection")}
-        </a>
-        <a
-          href={routes.contact}
-          class:list={[
-            "font-label text-sm uppercase tracking-widest transition-colors duration-300",
-            isActive(routes.contact)
-              ? "text-(--oc-primary) border-b-2 border-(--oc-primary) pb-1"
-              : "text-stone-500 hover:text-(--oc-primary)",
-          ]}
-          aria-current={isActive(routes.contact) ? "page" : undefined}
-        >
-          {t("navigation.contact")}
-        </a>
+          <Icon name="mdi:menu" class="block w-6 h-6" aria-hidden="true" />
+        </button>
       </div>
     </div>
+  </nav>
+</header>
 
-    <!-- Right side: Controls -->
-    <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-      <ThemeSwitcher />
-      <LanguageSwitcher />
+<script>
+  // On the home stage the nav starts transparent; once the page scrolls,
+  // give it the page background so content never shows through it.
+  function bindNavScroll() {
+    const nav = document.querySelector<HTMLElement>('.site-nav[data-transparent]');
+    if (!nav) return;
+    const update = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    document.addEventListener('astro:before-swap', () => window.removeEventListener('scroll', update), { once: true });
+  }
+  document.addEventListener('astro:page-load', bindNavScroll);
+</script>
 
-      <button
-        class="lg:hidden sidenav-toggle p-2 text-stone-500 hover:text-(--oc-primary) transition-colors"
-        aria-label="Toggle menu"
-        aria-expanded="false"
-      >
-        <span class="material-symbols-outlined text-2xl">menu</span>
-      </button>
-    </div>
-  </div>
+<style>
+  .site-nav.is-scrolled {
+    background-color: var(--v-bg);
+  }
 
+  .site-nav-link {
+    transition: color var(--v-duration-ui) ease;
+  }
 
-</nav>
+  .site-nav-link[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.4em;
+  }
+</style>

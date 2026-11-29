@@ -1,95 +1,81 @@
 ---
-import { Icon } from "astro-icon/components";
-import type { Language } from "../../types";
+import type { TranslationFunction } from "../../i18n/utils";
 
-interface Props {
-  prevArtifact: {
-    data: {
-      title: string;
-      culture: string;
-      slug: string;
-    };
-  } | null;
-  nextArtifact: {
-    data: {
-      title: string;
-      culture: string;
-      slug: string;
-    };
-  } | null;
-  lang: Language;
-  t: (key: string) => string;
+interface Neighbor {
+  title: string;
+  culture: string;
+  href: string;
 }
 
-const { prevArtifact, nextArtifact, lang, t } = Astro.props;
+interface Props {
+  previous: Neighbor;
+  next: Neighbor;
+  t: TranslationFunction;
+}
 
-const collectionPath = "collection";
+const { previous, next, t } = Astro.props;
 ---
 
-<!-- Navigation Between Artifacts -->
-<section class="px-4 sm:px-6 lg:px-8 py-12 section-sunken">
-  <div class="max-w-7xl mx-auto">
-    <nav class="flex flex-col sm:flex-row justify-between items-center gap-4" aria-label={t("artifact.navigation.breadcrumb")}>
-      {prevArtifact ? (
-        <a
-          href={`/${lang}/${collectionPath}/${prevArtifact.data.slug}`}
-          class="nav-card group w-full justify-around sm:w-auto flex items-center gap-3 rounded-xl px-6 py-4 max-w-sm"
-          aria-label={`${t("artifact.navigation.previous")}: ${prevArtifact.data.title}`}
-        >
-          <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-            <Icon name="mdi:arrow-left-bold" />
-          </div>
-          <div class="text-left">
-            <div class="text-xs text-base-content/60 mb-1">{t("artifact.navigation.previous")}</div>
-            <div class="font-medium text-base-content truncate">{prevArtifact.data.title}</div>
-            <div class="text-xs text-base-content/60">{prevArtifact.data.culture}</div>
-          </div>
-        </a>
-      ) : (
-        <div></div>
-      )}
-
-      {nextArtifact ? (
-        <a
-          href={`/${lang}/${collectionPath}/${nextArtifact.data.slug}`}
-          class="nav-card group w-full justify-around sm:w-auto flex items-center gap-3 rounded-xl px-6 py-4 max-w-sm"
-          aria-label={`${t("artifact.navigation.next")}: ${nextArtifact.data.title}`}
-        >
-          <div class="text-right">
-            <div class="text-xs text-base-content/60 mb-1">{t("artifact.navigation.next")}</div>
-            <div class="font-medium text-base-content truncate">{nextArtifact.data.title}</div>
-            <div class="text-xs text-base-content/60">{nextArtifact.data.culture}</div>
-          </div>
-          <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-            <Icon name="mdi:arrow-right-bold" />
-          </div>
-        </a>
-      ) : (
-        <div></div>
-      )}
-    </nav>
-  </div>
-</section>
+<nav class="pager" aria-label={t("artifact.pager.label")}>
+  <a href={previous.href} class="pager-link" rel="prev">
+    <span class="pager-label">{t("artifact.pager.previous")}</span>
+    <span class="pager-title">{previous.title}</span>
+    <span class="pager-meta">{previous.culture}</span>
+  </a>
+  <a href={next.href} class="pager-link pager-link--next" rel="next">
+    <span class="pager-label">{t("artifact.pager.next")}</span>
+    <span class="pager-title">{next.title}</span>
+    <span class="pager-meta">{next.culture}</span>
+  </a>
+</nav>
 
 <style>
-  .nav-card {
-    background: var(--color-surface-elevated);
-    box-shadow: var(--shadow-premium);
-    transition: transform 0.4s var(--ease-expo-out),
-      box-shadow 0.4s var(--ease-expo-out);
+  .pager {
+    display: grid;
+    gap: 1px;
+    border-top: 1px solid var(--v-line);
   }
 
-  .nav-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-premium-hover);
+  @media (min-width: 640px) {
+    .pager {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .nav-card {
-      transition: none;
+  .pager-link {
+    display: flex;
+    min-height: 2.75rem;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.5rem 0;
+    color: var(--v-text);
+  }
+
+  .pager-link--next {
+    border-top: 1px solid var(--v-line);
+  }
+
+  @media (min-width: 640px) {
+    .pager-link--next {
+      border-top: 0;
+      text-align: right;
     }
-    .nav-card:hover {
-      transform: none;
-    }
+  }
+
+  .pager-label,
+  .pager-meta {
+    font-size: var(--v-size-14);
+    color: var(--v-muted);
+  }
+
+  .pager-title {
+    font-family: var(--v-font-display);
+    font-size: var(--v-size-22);
+    line-height: 1.25;
+    transition: color var(--v-duration-ui) ease;
+  }
+
+  .pager-link:hover .pager-title {
+    color: var(--v-accent);
   }
 </style>

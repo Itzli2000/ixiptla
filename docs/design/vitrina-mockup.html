@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script>if(location.search.includes('light'))document.documentElement.dataset.theme='light'</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ixiptla, Vitrina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --basalto:#1E1F1D; --basalto-2:#272825; --hueso:#ECE7DB; --ceniza:#AAA598;
+  --jade:#5FA893; --linea:#3A3B37;
+  --stage-1:#4A4A44; --stage-2:#2B2C29; --shadow:var(--shadow); --chip:rgba(236,231,219,.08);
+}
+:root[data-theme=light]{
+  --basalto:#E9E5DC; --basalto-2:#DDD8CD; --hueso:#22231F; --ceniza:#5A564E;
+  --jade:#2C6B5B; --linea:#CBC5B8;
+  --stage-1:#FFFFFF; --stage-2:#F1EEE7; --shadow:rgba(60,52,40,.28); --chip:rgba(34,35,31,.06);
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--basalto);color:var(--hueso);font:400 17px/1.6 "Public Sans",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+header.site{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0;position:relative;z-index:2}
+.logo{font:500 28px/1 "Bodoni Moda",serif;text-decoration:none}
+nav{display:flex;gap:28px;font-size:15px}
+nav a{text-decoration:none;color:var(--ceniza)} nav a[aria-current]{color:var(--hueso)}
+.lang{font-size:15px;color:var(--ceniza)} .lang b{color:var(--hueso);font-weight:500}
+
+.stage{position:relative;height:78vh;min-height:560px;display:grid;place-items:center;
+  background:radial-gradient(42% 55% at 50% 46%,var(--stage-1) 0%,var(--stage-2) 45%,var(--basalto) 78%)}
+.stage img{height:64%;filter:drop-shadow(0 40px 30px var(--shadow))}
+.stage .floor{position:absolute;bottom:14%;width:34%;height:22px;border-radius:50%;background:radial-gradient(closest-side,var(--shadow),transparent)}
+.stage .copy{position:absolute;left:40px;bottom:48px;max-width:480px}
+.stage h1{font:400 clamp(40px,4.6vw,66px)/1.04 "Bodoni Moda",serif;letter-spacing:-.01em}
+.stage p{color:var(--ceniza);margin-top:14px;font-size:17px;max-width:40ch}
+.stage .label{position:absolute;right:40px;bottom:48px;text-align:right;font-size:15px;color:var(--ceniza)}
+.stage .label strong{display:block;color:var(--hueso);font:400 22px "Bodoni Moda",serif}
+.stage .label a{color:var(--jade);text-decoration:none;font-weight:500;display:inline-block;margin-top:8px}
+
+.shelf-head{display:flex;justify-content:space-between;align-items:baseline;padding:72px 0 8px}
+.shelf-head h2{font:400 36px/1.1 "Bodoni Moda",serif}
+.shelf-head p{color:var(--ceniza);font-size:15px}
+.shelf{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;align-items:end;padding:40px 0 24px;border-bottom:1px solid var(--linea)}
+.shelf a{text-decoration:none;display:flex;flex-direction:column;align-items:center}
+.shelf img{width:100%;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 16px 12px var(--shadow))}
+.names{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;padding:16px 0 96px}
+.names div{font-size:14px;color:var(--ceniza);text-align:center}
+.names strong{display:block;color:var(--hueso);font:400 17px/1.3 "Bodoni Moda",serif;margin-bottom:4px}
+.names .d3{color:var(--jade);font-weight:500}
+
+.divider{background:var(--hueso);color:var(--basalto);text-align:center;font-size:13px;padding:10px}
+
+.ostage{height:68vh;min-height:480px;display:grid;place-items:center;position:relative;
+  background:radial-gradient(40% 58% at 50% 50%,var(--stage-1) 0%,var(--stage-2) 50%,var(--basalto) 80%)}
+.ostage img{height:70%;filter:drop-shadow(0 40px 30px var(--shadow))}
+.ostage .controls{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.controls button{font:500 14px "Public Sans";padding:9px 16px;background:var(--chip);color:var(--ceniza);border:1px solid var(--linea);border-radius:999px}
+.controls button[aria-pressed=true]{background:var(--hueso);color:var(--basalto);border-color:var(--hueso)}
+.otext{display:grid;grid-template-columns:7fr 5fr;gap:72px;padding:56px 0 96px}
+.otext h1{font:400 58px/1.02 "Bodoni Moda",serif}
+.otext .sub{color:var(--ceniza);margin-top:12px}
+.otext .lede{font-size:19px;line-height:1.7;margin-top:28px;max-width:62ch}
+.ficha h2{font:500 15px "Public Sans";margin:0 0 12px}
+.ficha h2.rep{color:var(--jade);margin-top:32px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15px;border-top:1px solid var(--linea);padding-top:14px}
+dt{color:var(--ceniza)} dd{margin:0}
+</style>
+</head>
+<body>
+<section class="stage">
+  <div class="wrap" style="position:absolute;top:0;left:0;right:0">
+    <header class="site">
+      <a class="logo" href="#">Ixiptla</a>
+      <nav><a href="#" aria-current="page">Colección</a><a href="#">Sobre las réplicas</a><a href="#">Contacto</a></nav>
+      <span class="lang"><b>ES</b> / EN</span>
+    </header>
+  </div>
+  <span class="floor"></span>
+  <img src="../../public/images/mictlan.png" alt="Réplica de Mictlantecuhtli">
+  <div class="copy">
+    <h1>Réplicas que puedes girar en tus manos.</h1>
+    <p>Siete piezas mesoamericanas adquiridas al INAH, cuatro de ellas digitalizadas en 3D.</p>
+  </div>
+  <div class="label"><strong>Mictlantecuhtli</strong>Mexica, Posclásico tardío<br><a href="#">Abrir en 3D</a></div>
+</section>
+
+<div class="wrap">
+  <div class="shelf-head"><h2>La colección</h2><p>7 piezas, 4 con modelo 3D</p></div>
+  <div class="shelf">
+    <a href="#"><img src="../../public/images/colibri.png" alt=""></a>
+    <a href="#"><img src="../../public/images/mictlan.png" alt=""></a>
+    <a href="#"><img src="../../public/images/sedente.png" alt=""></a>
+    <a href="#"><img src="../../public/images/yax.png" alt=""></a>
+    <a href="#"><img src="../../public/images/sacerdotisa.png" alt=""></a>
+    <a href="#"><img src="../../public/images/monito.png" alt=""></a>
+    <a href="#"><img src="../../public/images/mono2.png" alt=""></a>
+  </div>
+  <div class="names">
+    <div><strong>Copa del Colibrí</strong>Mixteca <span class="d3">3D</span></div>
+    <div><strong>Mictlantecuhtli</strong>Mexica <span class="d3">3D</span></div>
+    <div><strong>Figurilla masculina</strong>Teotihuacan <span class="d3">3D</span></div>
+    <div><strong>Yax Pasaj</strong>Maya <span class="d3">3D</span></div>
+    <div><strong>Figurilla de Jaina</strong>Maya</div>
+    <div><strong>Vasija mono</strong>Mexica</div>
+    <div><strong>Figura de mono</strong>Incierta</div>
+  </div>
+</div>
+
+<div class="divider">Ficha de pieza</div>
+
+<section class="ostage">
+  <img src="../../public/images/colibri.png" alt="Copa del Colibrí">
+  <div class="controls"><button aria-pressed="true">Foto</button><button aria-pressed="false">Girar en 3D</button></div>
+</section>
+<div class="wrap">
+  <section class="otext">
+    <div>
+      <h1>Copa del Colibrí</h1>
+      <p class="sub">Mixteca, Posclásico (900–1521 d.C.). Zaachila, Oaxaca.</p>
+      <p class="lede">Un colibrí posado sobre una copa que podría representar una flor. La copa es de tipo códice, con grecas escalonadas que representan serpientes y animales alter ego de los dioses: un jaguar, dos águilas y una zarigüeya.</p>
+    </div>
+    <aside class="ficha">
+      <h2>La pieza original</h2>
+      <dl><dt>Cultura</dt><dd>Mixteca</dd><dt>Periodo</dt><dd>Posclásico</dd><dt>Hallazgo</dt><dd>Tumba 1, Zaachila</dd><dt>Material</dt><dd>Cerámica policroma</dd><dt>Resguardo</dt><dd>Museo Nacional de Antropología</dd></dl>
+      <h2 class="rep">Esta réplica</h2>
+      <dl><dt>Origen</dt><dd>Adquirida al INAH</dd><dt>Captura</dt><dd>Fotogrametría, Polycam</dd></dl>
+    </aside>
+  </section>
+</div>
+</body>
+</html>

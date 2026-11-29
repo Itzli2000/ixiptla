@@ -1,85 +1,56 @@
-import React from 'react';
-import { useTranslations } from '../../../i18n/utils';
-import type { ModelErrorProps as BaseModelErrorProps, ModelErrorType } from '../../../types';
+import type { ModelErrorType } from '../../../types';
+import type { ModelErrorStrings } from '../../three/viewerStrings';
 
-interface ModelErrorProps extends BaseModelErrorProps {
+interface ModelErrorProps {
+  strings: ModelErrorStrings;
+  onRetry?: () => void;
   message?: string;
   variant?: 'default' | 'compact';
   errorType?: ModelErrorType;
 }
 
-export default function ModelError({ 
-  message, 
+const SECONDARY_BUTTON =
+  'inline-flex min-h-11 items-center justify-center border border-(--v-line-strong) bg-v-bg px-4 text-v-15 font-medium text-v-text transition-colors duration-150 hover:bg-v-surface';
+
+/** Model or canvas failure, in the Vitrina palette (solid surfaces, so it reads on either theme). */
+export default function ModelError({
+  strings,
+  message,
   onRetry,
   variant = 'default',
-  lang = 'es',
   errorType = 'loadError'
 }: ModelErrorProps) {
-  const t = useTranslations(lang);
-  
-  const getErrorMessage = () => {
-    if (message) return message;
-    
-    switch (errorType) {
-      case 'failedToLoad':
-        return t('errors.model.failedToLoad');
-      case 'noModelData':
-        return t('errors.model.noModelData');
-      case 'initError':
-        return t('errors.canvas.initError');
-      case 'loadError':
-        return t('errors.canvas.loadError');
-      case 'interactiveError':
-        return t('errors.canvas.interactiveError');
-      case 'animationError':
-        return t('errors.canvas.animationError');
-      default:
-        return t('errors.model.failedToLoad');
-    }
-  };
+  const displayMessage = message ?? strings.messages[errorType] ?? strings.messages.failedToLoad;
 
-  const displayMessage = getErrorMessage();
   if (variant === 'compact') {
     return (
-      <div className="flex items-center justify-center p-4 bg-base-300/30 rounded-lg">
-        <div className="text-center">
-          <div className="text-warning text-2xl mb-2" aria-hidden="true">⚠</div>
-          <p className="text-sm text-base-content/70">{displayMessage}</p>
-          {onRetry && (
-            <button 
-              className="btn btn-xs btn-outline mt-2"
-              onClick={onRetry}
-            >
-              {t('errors.general.retry')}
-            </button>
-          )}
-        </div>
+      <div className="w-64 max-w-[80vw] border border-v-line bg-v-surface p-4 text-center font-text text-v-text">
+        <p className="text-v-15 text-v-text">{displayMessage}</p>
+        {onRetry && (
+          <button type="button" className={`${SECONDARY_BUTTON} mt-3`} onClick={onRetry}>
+            {strings.retry}
+          </button>
+        )}
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col items-center justify-center h-full min-h-[300px] p-8 bg-base-300/20 rounded-xl border border-base-300/50">
-      <div className="text-warning text-5xl mb-4" aria-hidden="true">🔧</div>
-      <h3 className="text-lg font-semibold mb-2">{t('errors.model.title')}</h3>
-      <p className="text-base-content/70 text-center mb-4 max-w-md">
-        {displayMessage}
-      </p>
-      <div className="flex gap-2">
+    <div role="alert" className="max-w-md border border-v-line bg-v-surface p-6 text-center font-text text-v-text">
+      <h3 className="text-v-22">{strings.title}</h3>
+      <p className="mt-2 text-v-15 text-v-muted">{displayMessage}</p>
+      <div className="mt-5 flex flex-wrap justify-center gap-2">
         {onRetry && (
-          <button 
-            className="btn btn-primary btn-sm"
-            onClick={onRetry}
-          >
-            {t('errors.model.retryLoad')}
+          <button type="button" className="v-button" onClick={onRetry}>
+            {strings.retryLoad}
           </button>
         )}
-        <button 
-          className="btn btn-ghost btn-sm"
-          onClick={() => window.location.reload()}
-        >
-          {t('errors.general.reload')}
-        </button>
+        {/* Reloading does not bring WebGL back. */}
+        {errorType !== 'webglError' && (
+          <button type="button" className={SECONDARY_BUTTON} onClick={() => window.location.reload()}>
+            {strings.reload}
+          </button>
+        )}
       </div>
     </div>
   );

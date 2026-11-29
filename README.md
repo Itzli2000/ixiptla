@@ -41,7 +41,6 @@ Ixiptla is designed to present our collection of meticulously crafted archaeolog
 │   ├── styles/        # Global styles
 │   ├── types/         # TypeScript type definitions
 │   └── utils/         # Utility functions
-├── scripts/           # Build and release scripts
 ├── astro.config.mjs   # Astro configuration
 ├── tsconfig.json     # TypeScript configuration
 └── package.json      # Project dependencies
@@ -66,13 +65,18 @@ All commands are run from the root of the project, from a terminal:
 | `yarn dev`               | Starts local dev server at `localhost:4321`      |
 | `yarn build`             | Build your production site to `./dist/`          |
 | `yarn preview`           | Preview your build locally, before deploying     |
-| `yarn prepare-release:patch` | Prepare a patch release                      |
-| `yarn prepare-release:minor` | Prepare a minor release                      |
-| `yarn prepare-release:major` | Prepare a major release                      |
+
+### Releases
+
+Releases use the globally installed `release-cli` (dry run by default; `-x` executes):
+
+```bash
+release-cli release --type minor --issue-id IXIPTLA-<n> --base-branch <branch> -x
+```
 
 ## 📝 License
 
-This project is proprietary and confidential. All rights reserved.
+The site's code and digital 3D models are by Ariel Molina. Ixiptla is a non-commercial educational project: the models were digitized from replicas acquired from INAH, and the original pieces are part of the cultural heritage of their country of origin (for Mexican pieces, the Nation's heritage under INAH's custody).
 
 ## 🤝 Contact
 

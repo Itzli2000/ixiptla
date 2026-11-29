@@ -2,30 +2,35 @@
 import { getCollection } from "astro:content";
 import { getLangFromUrl, useTranslations, getCollectionName } from "../../i18n/utils";
 import Layout from "../../layouts/Layout.astro";
-import CollectionHeader from "./CollectionHeader.astro";
-import FilterToolbarAstro from "./FilterToolbarAstro.astro";
+import CultureChips from "./CultureChips.astro";
 import SearchBoxAstro from "./SearchBoxAstro.astro";
-import ResultsSummary from "./ResultsSummary.astro";
-import EnhancedArtifactCard from "./EnhancedArtifactCard.astro";
+import CollectionPlate from "./CollectionPlate.astro";
 import EmptyState from "./EmptyState.astro";
-import LoadingSkeleton from "./LoadingSkeleton.astro";
 import type { Language } from "../../types";
+import { getCultureFilterValue, normalizeCultureId } from "../../utils/cultures";
 
 const lang = getLangFromUrl(Astro.url) as Language;
 const t = useTranslations(lang);
 
-// Get artifacts from the appropriate collection
-const artifacts = await getCollection(getCollectionName(lang));
-
-// Sort artifacts alphabetically by title
-const sortedArtifacts = artifacts.sort((a, b) =>
-  a.data.title.localeCompare(b.data.title)
+const artifacts = (await getCollection(getCollectionName(lang))).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title, lang)
 );
 
-// SEO metadata
-const pageTitle = `${t("collection.title")} - ${t("collection.subtitle")}`;
-const pageDescription = t("collection.description");
+const models3D = artifacts.filter((artifact) => artifact.data.has3DModel).length;
+const intro = t("collection.description")
+  .replace("{pieces}", String(artifacts.length))
+  .replace("{models}", String(models3D));
 
+const countOne = t("collection.search.countOne");
+const countOther = t("collection.search.countOther");
+const initialCount = (artifacts.length === 1 ? countOne : countOther).replace("{count}", String(artifacts.length));
+
+const cultureLabel = (culture: string) => {
+  const id = normalizeCultureId(culture);
+  return id ? t(`collection.cultures.${id}`) : culture;
+};
+
+const pageTitle = `${t("collection.title")} | ${t("common.brandName")}`;
 const imageURL = `/images/og-image-${lang}.png`;
 const canonicalURL = Astro.site ? new URL(`/${lang}/collection`, Astro.site) : undefined;
 const alternateURLs = Astro.site
@@ -38,280 +43,205 @@ const alternateURLs = Astro.site
 
 <Layout
   title={pageTitle}
-  description={pageDescription}
+  description={intro}
   lang={lang}
   image={imageURL}
   canonicalURL={canonicalURL}
   alternateURLs={alternateURLs}
 >
-  <!-- Collection Header -->
-  <CollectionHeader />
+  <div class="mx-auto max-w-7xl px-4 pb-24 sm:px-8" data-collection>
+    <header class="max-w-3xl">
+      <h1 class="font-display text-v-36 leading-[1.05] lg:text-v-58">{t("collection.title")}</h1>
+      <p class="mt-4 max-w-[60ch] text-v-17 text-v-muted lg:text-v-19">{intro}</p>
+    </header>
 
-  <!-- Main Collection Content -->
-  <main class="collection-main">
-    <div class="max-w-7xl mx-auto px-4 py-8 lg:py-12">
-
-      <!-- Controls Section -->
-      <section class="mb-8 lg:mb-12">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-
-          <!-- Search Box -->
-          <div class="search-container">
-            <SearchBoxAstro
-              placeholder={t("collection.search.placeholder")}
-              className="w-full lg:w-96"
-            />
-          </div>
-        </div>
-      </section>
-
-      <!-- Filter Toolbar -->
-      <FilterToolbarAstro
-        artifacts={sortedArtifacts.map((artifact) => artifact.data)}
-        className="mb-8 lg:mb-12"
-      />
-
-      <!-- Results Summary -->
-      <ResultsSummary
-        totalCount={sortedArtifacts.length}
-        filteredCount={sortedArtifacts.length}
-        hasActiveFilters={false}
-      />
-
-      <!-- Loading Skeleton (hidden by default) -->
-      <LoadingSkeleton
-        count={6}
-        variant="grid"
-        className="loading-skeleton hidden"
-      />
-
-      <!-- Collection Grid -->
-      <section
-        class="collection-grid"
-        aria-label={t("collection.title")}
-        data-collection-grid
-      >
-        <div
-          class="artifacts-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1"
-          data-view-mode="grid"
-        >
-          {sortedArtifacts.map((artifact, index) => (
-            <div
-              class="artifact-item"
-              data-culture={artifact.data.culture.toLowerCase()}
-              data-period={artifact.data.period.toLowerCase()}
-              data-material={artifact.data.material?.toLowerCase() || ''}
-              data-has-3d={Boolean(artifact.data.has3DModel || false)}
-              data-search-text={`${artifact.data.title} ${artifact.data.description} ${artifact.data.culture} ${artifact.data.period} ${artifact.data.material || ''} ${artifact.data.museum}`.toLowerCase()}
-            >
-              <EnhancedArtifactCard
-                artifact={artifact.data}
-                index={index}
-              />
-            </div>
-          ))}
-        </div>
-
-        <!-- Empty State (hidden by default) -->
-        <EmptyState
-          type="no-results"
-          className="empty-state !hidden"
-        />
-      </section>
+    <div class="mt-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+      <CultureChips artifacts={artifacts.map((artifact) => artifact.data)} />
+      <div class="w-full lg:w-72 lg:shrink-0">
+        <SearchBoxAstro />
+      </div>
     </div>
-  </main>
+
+    <p
+      class="mt-8 border-b border-v-line pb-4 text-v-15 text-v-muted"
+      role="status"
+      data-results-count
+      data-count-one={countOne}
+      data-count-other={countOther}
+    >
+      {initialCount}
+    </p>
+
+    <ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4" data-collection-grid>
+      {artifacts.map((artifact, index) => (
+        <li
+          data-collection-item
+          data-culture={getCultureFilterValue(artifact.data.culture)}
+          data-search-text={`${artifact.data.title} ${artifact.data.description} ${artifact.data.culture} ${artifact.data.period} ${artifact.data.material ?? ""} ${artifact.data.museum}`.toLowerCase()}
+        >
+          <CollectionPlate artifact={artifact.data} index={index} />
+        </li>
+      ))}
+    </ul>
+
+    <EmptyState />
+
+    <!-- Chip labels by filter value, for the empty-state copy. -->
+    <script
+      type="application/json"
+      data-culture-labels
+      set:html={JSON.stringify(
+        Object.fromEntries(artifacts.map((artifact) => [getCultureFilterValue(artifact.data.culture), cultureLabel(artifact.data.culture)]))
+      )}
+    />
+  </div>
 </Layout>
 
-<style>
-  .collection-main {
-    min-height: 60vh;
-  }
-
-  .artifacts-grid {
-    min-height: 400px;
-  }
-
-  .artifact-item {
-    opacity: 1;
-    transform: translateY(0);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .artifact-item.hidden {
-    opacity: 0;
-    transform: translateY(20px);
-    pointer-events: none;
-    height: 0;
-    overflow: hidden;
-    margin: 0;
-  }
-
-  .loading-skeleton.visible {
-    display: block;
-  }
-
-  /* Reduced motion */
-  @media (prefers-reduced-motion: reduce) {
-    .artifacts-grid,
-    .artifact-item {
-      transition: none;
-    }
-  }
-</style>
-
 <script>
-  interface FilterState {
-    culture: string;
-    period: string;
-    material: string;
-    has3D: boolean | null;
-    searchQuery: string;
+  import { getCultureFilterValue } from "../../utils/cultureIds";
+
+  const SEARCH_DEBOUNCE_MS = 200;
+
+  /** Lowercase and strip accents, so "teotihuacan" finds "Teotihuacán". */
+  function fold(text: string): string {
+    return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
   }
 
-  class CollectionManager {
-    private grid: HTMLElement | null;
-    private emptyState: HTMLElement | null;
-    private artifactItems: NodeListOf<HTMLElement>;
+  function initCollection(): void {
+    const root = document.querySelector<HTMLElement>("[data-collection]");
+    if (!root) return;
 
-    private filters: FilterState = {
-      culture: 'all',
-      period: 'all',
-      material: 'all',
-      has3D: null,
-      searchQuery: ''
-    };
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-culture-chip]"));
+    const items = Array.from(root.querySelectorAll<HTMLElement>("[data-collection-item]"));
+    const grid = root.querySelector<HTMLElement>("[data-collection-grid]");
+    const count = root.querySelector<HTMLElement>("[data-results-count]");
+    const input = root.querySelector<HTMLInputElement>("[data-search-input]");
+    const form = root.querySelector<HTMLFormElement>("[data-search-form]");
+    const clearSearch = root.querySelector<HTMLButtonElement>("[data-search-clear]");
+    const empty = root.querySelector<HTMLElement>("[data-empty-state]");
+    const emptyTitle = root.querySelector<HTMLElement>("[data-empty-title]");
+    const emptyCulture = root.querySelector<HTMLElement>("[data-empty-culture]");
+    const clearAll = root.querySelector<HTMLButtonElement>("[data-clear-all]");
+    const labels: Record<string, string> = JSON.parse(
+      root.querySelector("[data-culture-labels]")?.textContent ?? "{}"
+    );
 
-    constructor() {
-      this.grid = document.querySelector('[data-collection-grid] .artifacts-grid');
-      this.emptyState = document.querySelector('.empty-state');
-      this.artifactItems = document.querySelectorAll('.artifact-item');
+    const searchTexts = new Map(items.map((item) => [item, fold(item.dataset.searchText ?? "")]));
+    const knownCultures = new Set(chips.map((chip) => chip.dataset.cultureChip));
 
-      this.init();
+    const state = { culture: "all", query: "" };
+    let debounce: number | undefined;
+
+    function cultureFromUrl(): string {
+      const param = new URLSearchParams(window.location.search).get("culture");
+      const value = param ? getCultureFilterValue(param) : "all";
+      return knownCultures.has(value) ? value : "all";
     }
 
-    init() {
-      // Listen for filter and search events
-      document.addEventListener('filtersChanged', this.handleFiltersChanged.bind(this));
-      document.addEventListener('collectionSearch', this.handleSearch.bind(this));
-      document.addEventListener('clearAllFilters', this.clearAllFilters.bind(this));
-
-      // Initial render
-      this.applyFiltersAndSearch();
+    function syncUrl(): void {
+      const url = new URL(window.location.href);
+      if (state.culture === "all") url.searchParams.delete("culture");
+      else url.searchParams.set("culture", state.culture);
+      if (url.href !== window.location.href) history.replaceState(history.state, "", url);
     }
 
-    private handleFiltersChanged(event: CustomEvent) {
-      const { filters } = event.detail;
-      this.filters = { ...this.filters, ...filters };
-      this.applyFiltersAndSearch();
-    }
+    function render(): void {
+      const query = fold(state.query);
+      let visible = 0;
 
-    private handleSearch(event: CustomEvent) {
-      const { query } = event.detail;
-      this.filters.searchQuery = query;
-      this.applyFiltersAndSearch();
-    }
+      for (const item of items) {
+        const matches =
+          (state.culture === "all" || item.dataset.culture === state.culture) &&
+          (!query || (searchTexts.get(item) ?? "").includes(query));
+        item.hidden = !matches;
+        if (matches) visible++;
+      }
 
-    private clearAllFilters() {
-      this.filters = {
-        culture: 'all',
-        period: 'all',
-        material: 'all',
-        has3D: null,
-        searchQuery: ''
-      };
-      this.applyFiltersAndSearch();
-    }
+      for (const chip of chips) {
+        chip.setAttribute("aria-pressed", String(chip.dataset.cultureChip === state.culture));
+      }
 
-    private applyFiltersAndSearch() {
-      let visibleCount = 0;
-      const searchQuery = this.filters.searchQuery.toLowerCase().trim();
+      if (count) {
+        const template = visible === 1 ? count.dataset.countOne : count.dataset.countOther;
+        const text = (template ?? "{count}").replace("{count}", String(visible));
+        if (count.textContent?.trim() !== text) count.textContent = text;
+      }
 
-      this.artifactItems.forEach(item => {
-        let visible = true;
+      if (clearSearch) clearSearch.hidden = !state.query;
 
-        // Culture filter
-        if (this.filters.culture !== 'all') {
-          const itemCulture = item.getAttribute('data-culture');
-          visible = visible && itemCulture === this.filters.culture;
-        }
-
-        // Period filter
-        if (this.filters.period !== 'all') {
-          const itemPeriod = item.getAttribute('data-period');
-          visible = visible && itemPeriod?.includes(this.filters.period) || false;
-        }
-
-        // Material filter
-        if (this.filters.material !== 'all') {
-          const itemMaterial = item.getAttribute('data-material');
-          visible = visible && itemMaterial?.includes(this.filters.material) || false;
-        }
-
-        // 3D filter
-        if (this.filters.has3D !== null) {
-          const itemHas3D = item.getAttribute('data-has-3d') === 'true';
-          visible = visible && (itemHas3D === Boolean(this.filters.has3D));
-        }
-
-        // Search filter
-        if (searchQuery) {
-          const searchText = item.getAttribute('data-search-text') || '';
-          visible = visible && searchText.includes(searchQuery);
-        }
-
-        // Apply visibility
-        if (visible) {
-          item.classList.remove('hidden');
-          visibleCount++;
-        } else {
-          item.classList.add('hidden');
-        }
-      });
-
-      // Update results count
-      this.updateResultsDisplay(visibleCount);
-
-      // Show/hide empty state
-      this.toggleEmptyState(visibleCount === 0);
-    }
-
-    private updateResultsDisplay(count: number) {
-      // Dispatch event for results summary
-      document.dispatchEvent(new CustomEvent('resultsUpdated', {
-        detail: {
-          filteredCount: count,
-          totalCount: this.artifactItems.length,
-          hasActiveFilters: this.hasActiveFilters()
-        }
-      }));
-    }
-
-    private toggleEmptyState(show: boolean) {
-      if (this.emptyState && this.grid) {
-        if (show) {
-          this.emptyState.classList.remove('!hidden');
-          this.emptyState.classList.add('visible');
-          this.grid.style.display = 'none';
-        } else {
-          this.emptyState.classList.add('!hidden');
-          this.emptyState.classList.remove('visible');
-          this.grid.style.display = 'grid';
-        }
+      const isEmpty = visible === 0;
+      if (grid) grid.hidden = isEmpty;
+      if (empty) empty.hidden = !isEmpty;
+      if (isEmpty && emptyTitle) {
+        emptyTitle.textContent = (emptyTitle.dataset.template ?? "").replace("{query}", state.query.trim());
+      }
+      if (emptyCulture) {
+        emptyCulture.hidden = !isEmpty || state.culture === "all";
+        emptyCulture.textContent = (emptyCulture.dataset.template ?? "").replace(
+          "{culture}",
+          labels[state.culture] ?? state.culture
+        );
       }
     }
 
-    private hasActiveFilters(): boolean {
-      return this.filters.culture !== 'all' ||
-             this.filters.period !== 'all' ||
-             this.filters.material !== 'all' ||
-             this.filters.has3D !== null ||
-             this.filters.searchQuery.trim() !== '';
+    function setQuery(query: string): void {
+      window.clearTimeout(debounce);
+      state.query = query;
+      render();
     }
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.culture = chip.dataset.cultureChip ?? "all";
+        syncUrl();
+        render();
+      });
+    });
+
+    input?.addEventListener("input", () => {
+      window.clearTimeout(debounce);
+      if (clearSearch) clearSearch.hidden = !input.value;
+      debounce = window.setTimeout(() => setQuery(input.value), SEARCH_DEBOUNCE_MS);
+    });
+
+    input?.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && input.value) {
+        event.preventDefault();
+        input.value = "";
+        setQuery("");
+      }
+    });
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (input) setQuery(input.value);
+    });
+
+    clearSearch?.addEventListener("click", () => {
+      if (!input) return;
+      input.value = "";
+      setQuery("");
+      input.focus();
+    });
+
+    // Resets the search, the culture and the ?culture= param; focus goes to
+    // the search field, since the button that had it disappears.
+    clearAll?.addEventListener("click", () => {
+      if (input) input.value = "";
+      state.culture = "all";
+      syncUrl();
+      setQuery("");
+      input?.focus();
+    });
+
+    state.culture = cultureFromUrl();
+    // A back/forward restore can leave text in the field.
+    state.query = input?.value ?? "";
+    syncUrl();
+    render();
   }
 
-  let collectionManagerInstance: CollectionManager | null = null;
-
-  document.addEventListener('astro:page-load', () => {
-    collectionManagerInstance = new CollectionManager();
-  });
+  // astro:page-load fires on the first load too (ClientRouter). Listeners are
+  // bound to this page's elements, so a later visit starts clean.
+  document.addEventListener("astro:page-load", initCollection);
 </script>
