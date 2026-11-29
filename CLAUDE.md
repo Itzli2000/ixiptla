@@ -19,11 +19,11 @@ Releases use the globally installed `release-cli` (pnpm global, `~/Library/pnpm/
 
 1. Feature branch → PR to `develop` (merge commit, not squash).
 2. Review `develop` on its Vercel deploy (`preview.ixiptla.com`, protected; use a Vercel share link for QA).
-3. From an up-to-date `develop`, run `release-cli` as a dry run first, then the same command with `-x`:
+3. With `develop` checked out and up to date, run `release-cli` as a dry run first, then the same command with `-x --ci`. The release branch is created from the current HEAD; `--base-branch` is only the PR target, so it must be `main` (`develop` would open the release PR against develop). Untracked files block the CLI: keep local-only files in `.git/info/exclude`.
 
    ```bash
-   release-cli release --type <patch|minor|major> --issue-id IXIPTLA-<NNN> --base-branch develop
-   release-cli release --type <patch|minor|major> --issue-id IXIPTLA-<NNN> --base-branch develop -x
+   release-cli release --type <patch|minor|major> --issue-id IXIPTLA-<NNN> --base-branch main
+   release-cli release --type <patch|minor|major> --issue-id IXIPTLA-<NNN> --base-branch main -x --ci
    ```
 
    It creates `release/<type>-<issueId>`, bumps `package.json`, updates `CHANGELOG.md`, commits `chore(release): ixiptla@<version>`, pushes and opens the PR to `main`.
