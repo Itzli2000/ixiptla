@@ -1,0 +1,301 @@
+---
+import { CONTACT_EMAIL, WEB3FORMS_ENDPOINT } from "../../data/contact";
+import { useTranslations } from "../../i18n/utils";
+import es from "../../i18n/languages/es.json";
+import en from "../../i18n/languages/en.json";
+import type { Language } from "../../types";
+import type { ContactFormMessages } from "../../types/contact";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const subjects = (lang === "es" ? es : en).contact.form.subjects;
+
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
+const formEnabled = web3formsKey.length > 0;
+
+const messages: ContactFormMessages = {
+  sending: t("contact.form.sending"),
+  success: t("contact.form.success"),
+  error: t("contact.form.error"),
+  required: t("contact.form.validation.required"),
+  email: t("contact.form.validation.email"),
+  messageTooShort: t("contact.form.validation.messageTooShort"),
+};
+---
+
+<form
+  id="contact-form"
+  action={WEB3FORMS_ENDPOINT}
+  method="POST"
+  novalidate
+  aria-labelledby="contact-form-title"
+  data-enabled={formEnabled ? "true" : "false"}
+  data-messages={JSON.stringify(messages)}
+  class="contact-form"
+>
+  <h2 id="contact-form-title" class="font-display text-v-36 leading-tight text-v-text">
+    {t("contact.form.title")}
+  </h2>
+
+  <input type="hidden" name="access_key" value={web3formsKey} />
+  <input type="hidden" name="from_name" value="Ixiptla" />
+  <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
+
+  <div class="mt-8 grid gap-6 md:grid-cols-2">
+    <div class="field">
+      <label for="contact-name">{t("contact.form.name")}</label>
+      <input
+        id="contact-name"
+        name="name"
+        type="text"
+        required
+        maxlength="120"
+        autocomplete="name"
+        aria-describedby="contact-name-error"
+        placeholder={t("contact.form.namePlaceholder")}
+      />
+      <p id="contact-name-error" class="field-error" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="contact-email">{t("contact.form.email")}</label>
+      <input
+        id="contact-email"
+        name="email"
+        type="email"
+        required
+        maxlength="200"
+        autocomplete="email"
+        aria-describedby="contact-email-error"
+        placeholder={t("contact.form.emailPlaceholder")}
+      />
+      <p id="contact-email-error" class="field-error" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="field mt-6">
+    <label for="contact-subject">{t("contact.form.subject")}</label>
+    <select id="contact-subject" name="subject">
+      {subjects.map((option) => <option value={option}>{option}</option>)}
+    </select>
+  </div>
+
+  <div class="field mt-6">
+    <label for="contact-message">{t("contact.form.message")}</label>
+    <textarea
+      id="contact-message"
+      name="message"
+      rows="7"
+      required
+      minlength="10"
+      maxlength="5000"
+      aria-describedby="contact-message-error"
+      placeholder={t("contact.form.messagePlaceholder")}></textarea>
+    <p id="contact-message-error" class="field-error" aria-live="polite"></p>
+  </div>
+
+  <div class="mt-8">
+    <button type="submit" class="v-button contact-submit" disabled={!formEnabled}>
+      {t("contact.form.submit")}
+    </button>
+    <p id="contact-status" role="status" aria-live="polite" class="contact-status" hidden></p>
+    {formEnabled ? (
+      <p class="mt-5 text-v-14 leading-relaxed text-v-muted max-w-[60ch]">{t("contact.form.disclaimer")}</p>
+    ) : (
+      <p class="contact-status mt-5" data-state="unavailable">
+        {t("contact.form.unavailable")}{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} class="text-v-accent underline underline-offset-4">{CONTACT_EMAIL}</a>
+      </p>
+    )}
+  </div>
+</form>
+
+<style>
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .field label {
+    font-family: var(--v-font-text);
+    font-size: var(--v-size-15);
+    font-weight: var(--font-weight-base-medium);
+    color: var(--v-text);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    font-family: var(--v-font-text);
+    font-size: var(--v-size-17);
+    line-height: 1.5;
+    color: var(--v-text);
+    background: var(--v-surface);
+    border: 1px solid var(--v-line-strong);
+    border-radius: 0;
+    transition: border-color var(--v-duration-ui) ease;
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--v-muted);
+    opacity: 1;
+  }
+
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: var(--v-muted);
+  }
+
+  /* 2px ring from global.css; the border joins it so the focus reads as one edge. */
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    border-color: var(--v-ring);
+    outline-offset: 0;
+  }
+
+  .field [aria-invalid="true"] {
+    border-color: var(--v-error);
+    box-shadow: inset 3px 0 0 var(--v-error);
+  }
+
+  .field-error {
+    min-height: 1.4rem;
+    font-size: var(--v-size-14);
+    line-height: 1.4;
+    color: var(--v-error);
+  }
+
+  .field-error:empty {
+    min-height: 0;
+  }
+
+  .contact-submit {
+    width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .contact-submit {
+      width: auto;
+      min-width: 12rem;
+    }
+  }
+
+  .contact-submit:disabled {
+    cursor: not-allowed;
+    background: var(--v-surface-strong);
+    color: var(--v-muted);
+  }
+
+  .contact-status {
+    margin-top: 1.25rem;
+    padding: 0.75rem 1rem;
+    font-size: var(--v-size-15);
+    line-height: 1.55;
+    color: var(--v-text);
+    background: var(--v-surface);
+    border-left: 3px solid var(--v-line-strong);
+  }
+
+  .contact-status[data-state="success"] {
+    border-left-color: var(--v-accent);
+  }
+
+  .contact-status[data-state="error"] {
+    border-left-color: var(--v-error);
+  }
+</style>
+
+<script>
+  import type { ContactFormMessages } from "../../types/contact";
+
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+
+  function setFieldError(field: Field, message: string) {
+    const errorEl = document.getElementById(`${field.id}-error`);
+    if (errorEl) errorEl.textContent = message;
+    if (message) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+  }
+
+  function validateField(field: Field, messages: ContactFormMessages): boolean {
+    const value = field.value.trim();
+    let message = "";
+    if (!value) message = messages.required;
+    else if (field.type === "email" && !EMAIL_PATTERN.test(value)) message = messages.email;
+    else if (field.name === "message" && value.length < 10) message = messages.messageTooShort;
+    setFieldError(field, message);
+    return message === "";
+  }
+
+  function setStatus(statusEl: HTMLElement, state: "sending" | "success" | "error" | "idle", text = "") {
+    statusEl.dataset.state = state;
+    statusEl.textContent = text;
+    statusEl.hidden = state === "idle";
+  }
+
+  function initContactForm() {
+    const form = document.getElementById("contact-form") as HTMLFormElement | null;
+    if (!form || form.dataset.bound === "true" || form.dataset.enabled !== "true") return;
+    form.dataset.bound = "true";
+
+    const messages = JSON.parse(form.dataset.messages ?? "{}") as ContactFormMessages;
+    const statusEl = document.getElementById("contact-status") as HTMLElement;
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const fields = Array.from(form.querySelectorAll<Field>("input[required], textarea[required]"));
+
+    fields.forEach((field) => {
+      field.addEventListener("blur", () => validateField(field, messages));
+      field.addEventListener("input", () => {
+        if (field.getAttribute("aria-invalid") === "true") validateField(field, messages);
+      });
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const results = fields.map((field) => validateField(field, messages));
+      const firstInvalid = fields[results.indexOf(false)];
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      setStatus(statusEl, "sending", messages.sending);
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        });
+        const result = (await response.json().catch(() => ({}))) as { success?: boolean };
+        if (!response.ok || !result.success) throw new Error(`Web3Forms responded ${response.status}`);
+        form.reset();
+        setStatus(statusEl, "success", messages.success);
+      } catch (error) {
+        console.error("Contact form submission failed", error);
+        setStatus(statusEl, "error", messages.error);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
+
+  document.addEventListener("astro:page-load", initContactForm);
+</script>

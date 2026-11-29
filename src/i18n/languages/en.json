@@ -262,24 +262,13 @@
     }
   },
   "404": {
-    "title": "Page Not Found",
-    "generic": {
-      "title": "Page Not Found",
-      "description": "Sorry, the page you're looking for doesn't exist or has been moved to another location.",
-      "cta": {
-        "primary": "Go to Home",
-        "secondary": "View Collection"
-      }
-    },
-    "piece": {
-      "title": "Piece Not Found",
-      "description": "Sorry, the piece you're looking for doesn't exist in our collection or has been moved to another location.",
-      "cta": {
-        "primary": "Go to Home",
-        "secondary": "View Collection"
-      }
-    },
-    "description": "Sorry, the page you're looking for doesn't exist or has been moved."
+    "title": "This page does not exist",
+    "description": "The link may be mistyped, or the page may have moved.",
+    "pieceTitle": "This piece is not in the collection",
+    "pieceDescription": "The link may be mistyped. All seven pieces are in the collection.",
+    "home": "Go to home",
+    "collection": "View the collection",
+    "imageAlt": "Replica of the obsidian monkey vessel, lit against a neutral background"
   },
   "errors": {
     "general": {
@@ -310,39 +299,42 @@
     "navLabel": "Footer navigation"
   },
   "contact": {
-    "methods": {
-      "title": "Get in Touch",
-      "description": "Choose the best way to communicate with us according to your needs"
-    },
-    "reasons": {
-      "title": "Why Contact Us?",
-      "description": "Discover the different ways we can collaborate with you"
-    },
-    "header": {
-      "overline": "Ixiptla Virtual Museum",
-      "ref": "Ref: IXP-CONTACT-2024",
-      "status": "Status: Active",
-      "location": "Location: CDMX Node"
+    "seoTitle": "Contact | Ixiptla",
+    "seoDescription": "Write to us about the pieces, an error in the information, educational use of the models or a problem with the site.",
+    "title": "Contact",
+    "intro": "Ixiptla is a personal project. If you have a question about the pieces, spotted an error or want to use the models in a class, write to us.",
+    "aside": {
+      "emailTitle": "Email",
+      "responseTitle": "Response time",
+      "responseBody": "A few days. This is a personal project and we reply as soon as we can.",
+      "topicsTitle": "You can write to us about",
+      "topics": [
+        "Questions about the pieces or about how the models were made.",
+        "Errors in the information, or sources that improve it.",
+        "Educational, non-commercial use of the models.",
+        "Technical problems with the site or the 3D viewer."
+      ]
     },
     "form": {
-      "correspondentName": "Name",
-      "digitalAddress": "Email",
-      "inquiryClassification": "Subject",
-      "transmissionContent": "Message",
-      "submit": "Send",
-      "disclaimer": "Your message is delivered to our inbox through Web3Forms. We only use your details to reply to you.",
-      "unavailable": "The form is not available right now. For now, please reach us by email.",
-      "sending": "Sending...",
-      "success": "Thank you, your message was sent. We will reply as soon as we can.",
-      "error": "We could not send your message. Please try again or reach us by email.",
+      "title": "Send us a message",
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "namePlaceholder": "Your name",
+      "emailPlaceholder": "you@email.com",
+      "messagePlaceholder": "Write your message",
+      "submit": "Send message",
+      "disclaimer": "Your message reaches our inbox through Web3Forms. We only use your details to reply to you.",
+      "unavailable": "The form is not available right now. Please write to us by email instead.",
+      "sending": "Sending your message.",
+      "success": "Thank you, your message was sent. We will reply within a few days.",
+      "error": "We could not send your message. Please try again or write to us by email.",
       "validation": {
         "required": "This field is required.",
         "email": "Please enter a valid email address.",
         "messageTooShort": "Your message must be at least 10 characters long."
       },
-      "namePlaceholder": "FULL NAME",
-      "emailPlaceholder": "YOU@EMAIL.COM",
-      "messagePlaceholder": "WRITE YOUR MESSAGE...",
       "subjects": [
         "General question",
         "Report an error in the information",
@@ -350,14 +342,6 @@
         "Collaboration",
         "Other"
       ]
-    },
-    "sidebar": {
-      "missionTitle": "About the project",
-      "missionText": "Ixiptla is a personal, educational project that digitizes replicas of Mesoamerican pieces to bring them closer to more people.",
-      "readProtocol": "View the Collection",
-      "physicalNode": "Location",
-      "digitalPresence": "Digital Presence",
-      "whyContact": "Why Contact Us?"
     }
   },
   "experience": {
@@ -388,18 +372,20 @@
     }
   },
   "about": {
-    "seoTitle": "About Ixiptla · About the replicas",
+    "seoTitle": "About the replicas | Ixiptla",
     "seoDescription": "Ixiptla is a personal, educational, non-commercial project: 3D models digitized from replicas acquired from INAH.",
-    "overline": "About the replicas",
-    "title": "About Ixiptla",
-    "intro": "Ixiptla —a Nahuatl word that refers to the representation or image of the sacred— is a personal project to bring Mesoamerican heritage closer to more people through 3D models.",
+    "title": "About the replicas",
+    "intro": "Ixiptla is a Nahuatl word that refers to representation, the image of the sacred. This site is a personal project that brings Mesoamerican pieces closer to more people through replicas and 3D models.",
+    "imageAlt": "Replica of the male anthropomorphic figurine, lit against a neutral background",
     "origin": {
       "title": "Origin notice",
-      "body": "Ixiptla is a personal, educational, non-commercial project. The 3D models were digitized from replicas acquired from INAH (Mexico's National Institute of Anthropology and History); they are not scans of original artifacts. The original pieces from Mexico are part of Mexico's national heritage under INAH's custody; those from other countries, such as the Copán piece (Honduras), belong to the heritage of their country of origin."
+      "body": "Ixiptla is a personal, educational, non-commercial project. The 3D models were digitized from replicas acquired from INAH (Mexico's National Institute of Anthropology and History); they are not scans of original artifacts.",
+      "heritage": "The original pieces from Mexico are part of Mexico's national heritage, under INAH's custody. Those from other countries, such as the Copán piece (Honduras), belong to the heritage of their country of origin."
     },
     "process": {
       "title": "How the models were made",
-      "body": "Each model was captured through photogrammetry with the Polycam app (photo mode) on an iPhone, from the physical replica. The collection currently has {pieces} pieces, {models} of them with a 3D model. These are models for general education: they are not metrically accurate and do not replace the scientific documentation of the original pieces."
+      "body": "Each model was captured through photogrammetry with the Polycam app (photo mode) on an iPhone, from the physical replica. The collection currently has {pieces} pieces, {models} of them with a 3D model.",
+      "limits": "These are models for general education: they are not metrically accurate and do not replace the scientific documentation of the original pieces."
     },
     "information": {
       "title": "About the information",

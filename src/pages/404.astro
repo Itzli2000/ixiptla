@@ -1,43 +1,150 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
-import type { Language } from '../types';
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import { useTranslations } from "../i18n/utils";
+import { getImageByFilename } from "../utils/imageMapping";
+import type { Language } from "../types";
 
-const lang = getLangFromUrl(Astro.url) as Language;
-const t = useTranslations(lang);
-
-const isPieceRelated = Astro.url.pathname.includes('/collection/');
-const type = isPieceRelated ? 'piece' : 'generic';
+// Vercel serves this one static file for every missing path, so the language
+// is read from the path in the browser. Without JS (or for a path with no
+// language) both languages show.
+const languages: Language[] = ["es", "en"];
+const copy = languages.map((lang) => {
+  const t = useTranslations(lang);
+  return {
+    lang,
+    title: t("404.title"),
+    description: t("404.description"),
+    pieceTitle: t("404.pieceTitle"),
+    pieceDescription: t("404.pieceDescription"),
+    home: t("404.home"),
+    collection: t("404.collection"),
+  };
+});
+const [es, en] = copy;
+const pieceImage = getImageByFilename("monito.png");
 ---
 
-<Layout title={t('404.title')} description={t('404.description')} lang={lang}>
-  <div class="min-h-[60vh] flex items-center justify-center px-4 section-elevated">
-    <div class="text-center max-w-2xl" data-reveal>
-      <div class="error-number text-8xl lg:text-9xl font-bold mb-4">404</div>
-      <h2 class="text-3xl font-bold text-base-content mb-6">
-        {t(`404.${type}.title`)}
-      </h2>
-      <p class="text-xl text-base-content/70 mb-8">
-        {t(`404.${type}.description`)}
-      </p>
-      <div class="flex gap-4 justify-center">
-        <a href={`/${lang}`} class="btn btn-primary btn-lg" style="box-shadow: var(--shadow-premium);">
-          {t(`404.${type}.cta.primary`)}
-        </a>
-        <a href={`/${lang}/collection`} class="btn btn-outline btn-lg border-base-content/30 text-base-content hover:bg-base-content hover:text-base-100">
-          {t(`404.${type}.cta.secondary`)}
-        </a>
+<Layout title={`${es.title} | ${en.title}`} description={`${es.description} ${en.description}`} lang="es">
+  <div class="px-4 sm:px-8 md:px-16 pb-24 max-w-5xl mx-auto">
+    <div class="grid gap-10 md:grid-cols-12 md:items-center md:gap-14 min-h-[60vh]">
+      <figure class="nf-stage order-last md:col-span-5">
+        <Image src={pieceImage} alt="" widths={[240, 400]} sizes="(min-width: 768px) 320px, 50vw" class="nf-stage__piece" />
+        <span class="nf-stage__floor" aria-hidden="true"></span>
+      </figure>
+
+      <div class="md:col-span-7" id="not-found">
+        <h1 class="font-display text-[2.5rem] sm:text-v-58 leading-[1.05] text-v-text">
+          <span data-nf-lang="es" data-piece={es.pieceTitle} lang="es">{es.title}</span>
+          <span data-nf-both class="nf-divider" aria-hidden="true"></span>
+          <span data-nf-lang="en" data-piece={en.pieceTitle} lang="en" class="block">{en.title}</span>
+        </h1>
+
+        {copy.map((c) => (
+          <div data-nf-lang={c.lang} lang={c.lang} class="nf-block mt-6">
+            <p class="text-v-19 leading-relaxed text-v-muted max-w-[52ch]" data-piece={c.pieceDescription}>
+              {c.description}
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href={`/${c.lang}`} class="v-button">{c.home}</a>
+              <a href={`/${c.lang}/collection`} class="nf-quiet">{c.collection}</a>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </div>
 </Layout>
 
 <style>
-  .error-number {
-    background: linear-gradient(135deg, var(--color-primary-rich), oklch(0.65 0.15 160));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    line-height: 1;
+  .nf-divider {
+    display: block;
+    width: 3rem;
+    margin: 0.75rem 0;
+    border-top: 1px solid var(--v-line-strong);
+  }
+
+  .nf-block:not([hidden]) + .nf-block {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--v-line);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .nf-quiet {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.5rem;
+    font-family: var(--v-font-text);
+    font-size: var(--v-size-15);
+    font-weight: var(--font-weight-base-medium);
+    color: var(--v-text);
+    border: 1px solid var(--v-line-strong);
+    transition: border-color var(--v-duration-ui) ease;
+  }
+
+  .nf-quiet:hover {
+    border-color: var(--v-text);
+  }
+
+  .nf-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    max-width: min(22rem, 70vw);
+    width: 100%;
+    margin-inline: auto;
+    background: radial-gradient(50% 50% at 50% 46%, var(--v-stage-1) 0%, var(--v-stage-2) 50%, var(--v-bg) 85%);
+  }
+
+  .nf-stage__piece {
+    position: relative;
+    z-index: 1;
+    width: 62%;
+    height: auto;
+    filter: drop-shadow(0 24px 18px var(--v-shadow));
+  }
+
+  .nf-stage__floor {
+    position: absolute;
+    bottom: 16%;
+    width: 46%;
+    height: 1rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--v-shadow), transparent);
   }
 </style>
+
+<script>
+  function localizeNotFound() {
+    const root = document.getElementById("not-found");
+    if (!root) return;
+    const segment = window.location.pathname.split("/")[1];
+    const lang = segment === "es" || segment === "en" ? segment : null;
+    const isPiece = /\/(collection|coleccion)\//.test(window.location.pathname);
+
+    if (isPiece) {
+      document.querySelectorAll<HTMLElement>("[data-piece]").forEach((el) => {
+        el.textContent = el.dataset.piece ?? el.textContent;
+      });
+    }
+
+    if (!lang) return;
+    document.querySelectorAll<HTMLElement>("[data-nf-lang]").forEach((el) => {
+      el.hidden = el.dataset.nfLang !== lang;
+    });
+    document.querySelectorAll<HTMLElement>("[data-nf-both]").forEach((el) => {
+      el.hidden = true;
+    });
+    document.documentElement.lang = lang;
+    const h1Text = document.querySelector<HTMLElement>(`h1 [data-nf-lang="${lang}"]`)?.textContent;
+    if (h1Text) document.title = `${h1Text} | Ixiptla`;
+  }
+
+  document.addEventListener("astro:page-load", localizeNotFound);
+</script>
