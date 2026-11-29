@@ -1,8 +1,10 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import BreadcrumbNavigation from "../../components/ui/BreadcrumbNavigation.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import { getCollectionStats } from "../../utils/cultures";
+import { getImageByFilename } from "../../utils/imageMapping";
 import type { Language } from "../../types";
 import type { BreadcrumbItem } from "../../types/artifact";
 
@@ -13,75 +15,121 @@ export function getStaticPaths() {
 const lang = getLangFromUrl(Astro.url) as Language;
 const t = useTranslations(lang);
 const stats = await getCollectionStats(lang);
+const pieceImage = getImageByFilename("sedente.png");
 
 const breadcrumbItems: BreadcrumbItem[] = [
   { label: t("navigation.home"), href: `/${lang}` },
   { label: t("navigation.about"), current: true, ariaCurrent: "page" },
 ];
 
+const fill = (text: string) =>
+  text.replace("{models}", String(stats.models3D)).replace("{pieces}", String(stats.pieces));
+
 const sections = [
-  { id: "origin", title: t("about.origin.title"), body: t("about.origin.body") },
+  {
+    id: "origin",
+    title: t("about.origin.title"),
+    paragraphs: [t("about.origin.body"), t("about.origin.heritage")],
+  },
   {
     id: "process",
     title: t("about.process.title"),
-    body: t("about.process.body")
-      .replace("{models}", String(stats.models3D))
-      .replace("{pieces}", String(stats.pieces)),
+    paragraphs: [fill(t("about.process.body")), t("about.process.limits")],
   },
-  { id: "information", title: t("about.information.title"), body: t("about.information.body") },
+  {
+    id: "information",
+    title: t("about.information.title"),
+    paragraphs: [t("about.information.body")],
+  },
 ];
 ---
 
 <Layout title={t("about.seoTitle")} description={t("about.seoDescription")} lang={lang}>
-  <main class="pb-24 px-4 sm:px-8 md:px-16 mx-auto min-h-screen">
-    <header class="border-b border-(--oc-outline-variant)/15 pb-12 mb-16">
-      <div class="mb-6">
-        <BreadcrumbNavigation items={breadcrumbItems} lang={lang} t={t} />
-      </div>
-      <span class="font-label text-(--oc-tertiary) uppercase tracking-[0.2em] text-xs mb-4 block">
-        {t("about.overline")}
-      </span>
-      <h1 class="font-headline text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-(--oc-primary) leading-none uppercase">
-        {t("about.title")}
-      </h1>
-      <p class="font-body text-(--oc-on-surface-variant) text-lg leading-relaxed mt-8 max-w-3xl">
-        {t("about.intro")}
-      </p>
-    </header>
+  <article class="px-4 sm:px-8 md:px-16 pb-24 max-w-6xl mx-auto">
+    <BreadcrumbNavigation items={breadcrumbItems} lang={lang} t={t} />
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
-      <div class="lg:col-span-8 space-y-16">
-        {sections.map((section) => (
-          <section id={section.id} aria-labelledby={`${section.id}-title`}>
-            <h2
-              id={`${section.id}-title`}
-              class="font-label text-(--oc-primary) uppercase text-xs tracking-widest mb-6 border-l-2 border-(--oc-primary) pl-4"
-            >
-              {section.title}
-            </h2>
-            <p class="font-body text-(--oc-on-surface) text-base sm:text-lg leading-relaxed">
-              {section.body}
-            </p>
-          </section>
-        ))}
-      </div>
-
-      <aside class="lg:col-span-4">
-        <div class="bg-(--oc-surface-container-low) p-8 space-y-6">
-          <h2 class="font-label text-(--oc-tertiary) uppercase text-xs tracking-widest">
-            {t("about.errors.title")}
-          </h2>
-          <p class="font-body text-sm text-(--oc-on-surface-variant) leading-relaxed">
-            {t("about.errors.body")}
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <header>
+          <h1 class="font-display text-[2.5rem] sm:text-v-58 leading-[1.05] text-v-text">
+            {t("about.title")}
+          </h1>
+          <p class="mt-6 text-v-19 leading-relaxed text-v-muted max-w-[60ch]">
+            {t("about.intro")}
           </p>
-          <a
-            href={`/${lang}/contact`}
-            class="inline-block obsidian-gradient text-(--oc-on-primary) px-8 py-3 font-label uppercase text-[10px] tracking-[0.3em] font-bold hover:opacity-90 transition-all"
-          >
-            {t("about.errors.cta")}
-          </a>
+        </header>
+
+        <div class="mt-14 space-y-12">
+          {sections.map((section) => (
+            <section id={section.id} aria-labelledby={`${section.id}-title`} class="border-t border-v-line pt-8">
+              <h2 id={`${section.id}-title`} class="font-display text-v-36 leading-tight text-v-text">
+                {section.title}
+              </h2>
+              {section.paragraphs.map((paragraph) => (
+                <p class="mt-5 text-v-17 sm:text-v-19 leading-[1.7] text-v-text max-w-[62ch]">{paragraph}</p>
+              ))}
+            </section>
+          ))}
+
+          <section aria-labelledby="errors-title" class="border-t border-v-line pt-8">
+            <h2 id="errors-title" class="font-display text-v-36 leading-tight text-v-text">
+              {t("about.errors.title")}
+            </h2>
+            <p class="mt-5 text-v-17 sm:text-v-19 leading-[1.7] text-v-text max-w-[62ch]">
+              {t("about.errors.body")}
+            </p>
+            <a href={`/${lang}/contact`} class="v-button mt-8">
+              {t("about.errors.cta")}
+            </a>
+          </section>
         </div>
-      </aside>
+      </div>
+
+      <figure class="about-stage order-first lg:order-none lg:col-span-5 lg:sticky lg:top-28 self-start">
+        <Image
+          src={pieceImage}
+          alt={t("about.imageAlt")}
+          widths={[320, 500]}
+          sizes="(min-width: 1024px) 400px, 70vw"
+          class="about-stage__piece"
+          loading="eager"
+        />
+        <span class="about-stage__floor" aria-hidden="true"></span>
+      </figure>
     </div>
-  </main>
+  </article>
 </Layout>
+
+<style>
+  .about-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    background: radial-gradient(48% 58% at 50% 46%, var(--v-stage-1) 0%, var(--v-stage-2) 48%, var(--v-bg) 82%);
+  }
+
+  @media (min-width: 1024px) {
+    .about-stage {
+      aspect-ratio: 4 / 5;
+    }
+  }
+
+  .about-stage__piece {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    height: 68%;
+    object-fit: contain;
+    filter: drop-shadow(0 32px 24px var(--v-shadow));
+  }
+
+  .about-stage__floor {
+    position: absolute;
+    bottom: 14%;
+    width: 40%;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--v-shadow), transparent);
+  }
+</style>

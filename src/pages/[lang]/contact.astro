@@ -1,14 +1,13 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import ContactHeader from "../../components/contact/ContactHeader.astro";
-import ContactCard from "../../components/contact/ContactCard.astro";
-import ContactReasonCard from "../../components/contact/ContactReasonCard.astro";
-import { Icon } from "astro-icon/components";
-import { getContactData } from "../../data/contact";
+import BreadcrumbNavigation from "../../components/ui/BreadcrumbNavigation.astro";
+import ContactForm from "../../components/contact/ContactForm.astro";
+import { CONTACT_EMAIL } from "../../data/contact";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import es from "../../i18n/languages/es.json";
 import en from "../../i18n/languages/en.json";
 import type { Language } from "../../types";
+import type { BreadcrumbItem } from "../../types/artifact";
 
 export function getStaticPaths() {
   return [{ params: { lang: "en" } }, { params: { lang: "es" } }];
@@ -16,278 +15,61 @@ export function getStaticPaths() {
 
 const lang = getLangFromUrl(Astro.url) as Language;
 const t = useTranslations(lang);
-const translations = lang === 'es' ? es : en;
-const { hero, contactInfo } = getContactData(lang);
+const topics = (lang === "es" ? es : en).contact.aside.topics;
 
-const formLabels = {
-  name: t('contact.form.correspondentName'),
-  namePlaceholder: t('contact.form.namePlaceholder'),
-  email: t('contact.form.digitalAddress'),
-  emailPlaceholder: t('contact.form.emailPlaceholder'),
-  subject: t('contact.form.inquiryClassification'),
-  message: t('contact.form.transmissionContent'),
-  messagePlaceholder: t('contact.form.messagePlaceholder'),
-  submit: t('contact.form.submit'),
-  disclaimer: t('contact.form.disclaimer'),
-  unavailable: t('contact.form.unavailable'),
-  missionTitle: t('contact.sidebar.missionTitle'),
-  missionText: t('contact.sidebar.missionText'),
-  missionLink: t('contact.sidebar.readProtocol'),
-  nodeTitle: t('contact.sidebar.physicalNode'),
-  presenceTitle: t('contact.sidebar.digitalPresence'),
-};
-
-const subjectOptions = translations.contact.form.subjects;
-
-const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
-const formEnabled = web3formsKey.length > 0;
-
-const formMessages = {
-  sending: t('contact.form.sending'),
-  success: t('contact.form.success'),
-  error: t('contact.form.error'),
-  required: t('contact.form.validation.required'),
-  email: t('contact.form.validation.email'),
-  messageTooShort: t('contact.form.validation.messageTooShort'),
-};
-
-const inputClass = "w-full bg-(--oc-surface-container-lowest) border-none text-(--oc-on-surface) font-body p-4 placeholder:text-(--oc-outline)/30 placeholder:uppercase placeholder:text-[10px] placeholder:tracking-widest focus:border-b-2 focus:border-(--oc-tertiary) focus:ring-0 transition-all aria-[invalid=true]:border-b-2 aria-[invalid=true]:border-(--oc-primary)";
-const labelClass = "font-label text-[10px] uppercase tracking-[0.3em] text-(--oc-tertiary) block mb-4";
-const fieldErrorClass = "field-error font-label text-[10px] tracking-widest text-(--oc-primary) min-h-4";
+const breadcrumbItems: BreadcrumbItem[] = [
+  { label: t("navigation.home"), href: `/${lang}` },
+  { label: t("navigation.contact"), current: true, ariaCurrent: "page" },
+];
 ---
 
-<Layout title={hero.title} description={hero.description} lang={lang}>
-  <main class="pb-24 px-4 sm:px-8 md:px-16 mx-auto min-h-screen">
-    <ContactHeader
-      title={hero.title}
-      subtitle={hero.subtitle}
-      description={hero.description}
-      lang={lang}
-    />
+<Layout title={t("contact.seoTitle")} description={t("contact.seoDescription")} lang={lang}>
+  <div class="px-4 sm:px-8 md:px-16 pb-24 max-w-6xl mx-auto">
+    <BreadcrumbNavigation items={breadcrumbItems} lang={lang} t={t} />
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
-      <!-- Sidebar: Mission & Details -->
-      <aside class="lg:col-span-4 space-y-16 order-2 lg:order-1">
-        <!-- Mission Section -->
-        <section>
-          <h3 class="font-label text-(--oc-primary) uppercase text-xs tracking-widest mb-6 border-l-2 border-(--oc-primary) pl-4">
-            {formLabels.missionTitle}
-          </h3>
-          <p class="font-body text-(--oc-on-surface-variant) text-sm leading-relaxed mb-6">
-            {formLabels.missionText}
-          </p>
-          <a class="font-label text-(--oc-tertiary) uppercase text-[10px] tracking-widest hover:underline decoration-1 transition-all" href={`/${lang}/collection`}>
-            {formLabels.missionLink} &rarr;
+    <header class="max-w-[62ch]">
+      <h1 class="font-display text-[2.5rem] sm:text-v-58 leading-[1.05] text-v-text">{t("contact.title")}</h1>
+      <p class="mt-6 text-v-19 leading-relaxed text-v-muted">{t("contact.intro")}</p>
+    </header>
+
+    <div class="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <ContactForm lang={lang} />
+      </div>
+
+      <aside class="lg:col-span-5 space-y-10 border-t border-v-line pt-8 lg:border-t-0 lg:pt-0 lg:border-l lg:pl-12">
+        <section aria-labelledby="contact-email-title">
+          <h2 id="contact-email-title" class="font-text! text-v-15 font-semibold text-v-text">
+            {t("contact.aside.emailTitle")}
+          </h2>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            class="mt-1 inline-flex min-h-11 items-center text-v-17 text-v-accent underline underline-offset-4 break-all"
+          >
+            {CONTACT_EMAIL}
           </a>
         </section>
 
-        <!-- Contact Methods -->
-        <section>
-          {contactInfo.methods.map((method, index) => (
-            <ContactCard method={method} index={index} />
-          ))}
+        <section aria-labelledby="contact-response-title">
+          <h2 id="contact-response-title" class="font-text! text-v-15 font-semibold text-v-text">
+            {t("contact.aside.responseTitle")}
+          </h2>
+          <p class="mt-2 text-v-17 leading-relaxed text-v-muted">{t("contact.aside.responseBody")}</p>
         </section>
 
-        <!-- Reasons / Why Contact -->
-        <section>
-          <h3 class="font-label text-(--oc-primary) uppercase text-xs tracking-widest mb-6 border-l-2 border-(--oc-primary) pl-4">
-            {t("contact.reasons.title")}
-          </h3>
-          {contactInfo.reasons.map((reason, index) => (
-            <ContactReasonCard reason={reason} index={index} />
-          ))}
+        <section aria-labelledby="contact-topics-title">
+          <h2 id="contact-topics-title" class="font-text! text-v-15 font-semibold text-v-text">
+            {t("contact.aside.topicsTitle")}
+          </h2>
+          <ul class="mt-3 space-y-3">
+            {topics.map((topic) => (
+              <li class="text-v-17 leading-relaxed text-v-muted border-t border-v-line pt-3 first:border-t-0 first:pt-0">
+                {topic}
+              </li>
+            ))}
+          </ul>
         </section>
       </aside>
-
-      <!-- Main Form Section -->
-      <div class="lg:col-span-8 order-1 lg:order-2">
-        <div class="bg-(--oc-surface-container-low) p-6 sm:p-10 md:p-16 relative overflow-hidden">
-          <form
-            id="contact-form"
-            action="https://api.web3forms.com/submit"
-            method="POST"
-            novalidate
-            data-enabled={formEnabled ? "true" : "false"}
-            data-messages={JSON.stringify(formMessages)}
-            class="relative z-10 space-y-12"
-          >
-            <input type="hidden" name="access_key" value={web3formsKey} />
-            <input type="hidden" name="from_name" value="Ixiptla" />
-            <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-              <div class="space-y-4">
-                <label for="contact-name" class={labelClass}>
-                  {formLabels.name}
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  required
-                  maxlength="120"
-                  autocomplete="name"
-                  aria-describedby="contact-name-error"
-                  class={inputClass}
-                  placeholder={formLabels.namePlaceholder}
-                />
-                <p id="contact-name-error" class={fieldErrorClass} aria-live="polite"></p>
-              </div>
-              <div class="space-y-4">
-                <label for="contact-email" class={labelClass}>
-                  {formLabels.email}
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  required
-                  maxlength="200"
-                  autocomplete="email"
-                  aria-describedby="contact-email-error"
-                  class={inputClass}
-                  placeholder={formLabels.emailPlaceholder}
-                />
-                <p id="contact-email-error" class={fieldErrorClass} aria-live="polite"></p>
-              </div>
-            </div>
-
-            <div class="space-y-4">
-              <label for="contact-subject" class={labelClass}>
-                {formLabels.subject}
-              </label>
-              <select
-                id="contact-subject"
-                name="subject"
-                class="w-full bg-(--oc-surface-container-lowest) border-none text-(--oc-on-surface) font-label uppercase text-[10px] tracking-widest p-4 focus:border-b-2 focus:border-(--oc-tertiary) focus:ring-0 transition-all"
-              >
-                {subjectOptions.map((option) => (
-                  <option value={option}>{option}</option>
-                ))}
-              </select>
-            </div>
-
-            <div class="space-y-4">
-              <label for="contact-message" class={labelClass}>
-                {formLabels.message}
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows="6"
-                required
-                minlength="10"
-                maxlength="5000"
-                aria-describedby="contact-message-error"
-                class={`${inputClass} resize-none`}
-                placeholder={formLabels.messagePlaceholder}
-              ></textarea>
-              <p id="contact-message-error" class={fieldErrorClass} aria-live="polite"></p>
-            </div>
-
-            <div class="pt-6">
-              <button
-                type="submit"
-                disabled={!formEnabled}
-                aria-disabled={formEnabled ? undefined : "true"}
-                class="w-full md:w-auto disabled:opacity-50 disabled:cursor-not-allowed obsidian-gradient text-(--oc-on-primary) px-16 py-5 font-label uppercase text-xs tracking-[0.4em] font-bold hover:opacity-90 active:scale-95 transition-all shadow-xl"
-              >
-                {formLabels.submit}
-              </button>
-              <p
-                id="contact-status"
-                role="status"
-                aria-live="polite"
-                class="hidden mt-6 font-body text-sm p-4 border-l-2 data-[state=success]:border-(--oc-tertiary) data-[state=success]:text-(--oc-on-surface) data-[state=error]:border-(--oc-primary) data-[state=error]:text-(--oc-primary) data-[state=sending]:border-(--oc-outline-variant) data-[state=sending]:text-(--oc-on-surface-variant)"
-              ></p>
-              <p class="mt-4 font-label text-[9px] text-(--oc-outline)/50 uppercase tracking-widest text-center md:text-left">
-                {formEnabled ? formLabels.disclaimer : formLabels.unavailable}
-              </p>
-            </div>
-          </form>
-        </div>
-      </div>
     </div>
-  </main>
+  </div>
 </Layout>
-
-<script>
-  type FormMessages = Record<"sending" | "success" | "error" | "required" | "email" | "messageTooShort", string>;
-
-  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  function setFieldError(field: HTMLInputElement | HTMLTextAreaElement, message: string) {
-    const errorEl = document.getElementById(`${field.id}-error`);
-    if (errorEl) errorEl.textContent = message;
-    if (message) field.setAttribute("aria-invalid", "true");
-    else field.removeAttribute("aria-invalid");
-  }
-
-  function validateField(field: HTMLInputElement | HTMLTextAreaElement, messages: FormMessages): boolean {
-    const value = field.value.trim();
-    let message = "";
-    if (!value) message = messages.required;
-    else if (field.type === "email" && !EMAIL_PATTERN.test(value)) message = messages.email;
-    else if (field.name === "message" && value.length < 10) message = messages.messageTooShort;
-    setFieldError(field, message);
-    return message === "";
-  }
-
-  function setStatus(statusEl: HTMLElement, state: "sending" | "success" | "error" | "idle", text = "") {
-    statusEl.dataset.state = state;
-    statusEl.textContent = text;
-    statusEl.classList.toggle("hidden", state === "idle");
-  }
-
-  function initContactForm() {
-    const form = document.getElementById("contact-form") as HTMLFormElement | null;
-    if (!form || form.dataset.bound === "true" || form.dataset.enabled !== "true") return;
-    form.dataset.bound = "true";
-
-    const messages = JSON.parse(form.dataset.messages ?? "{}") as FormMessages;
-    const statusEl = document.getElementById("contact-status") as HTMLElement;
-    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-    const fields = Array.from(
-      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[required], textarea[required]")
-    );
-
-    fields.forEach((field) => {
-      field.addEventListener("blur", () => validateField(field, messages));
-      field.addEventListener("input", () => {
-        if (field.getAttribute("aria-invalid") === "true") validateField(field, messages);
-      });
-    });
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const results = fields.map((field) => validateField(field, messages));
-      const firstInvalid = fields[results.indexOf(false)];
-      if (firstInvalid) {
-        firstInvalid.focus();
-        return;
-      }
-
-      submitBtn.disabled = true;
-      setStatus(statusEl, "sending", messages.sending);
-
-      try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body: new FormData(form),
-        });
-        const result = (await response.json().catch(() => ({}))) as { success?: boolean };
-        if (!response.ok || !result.success) throw new Error(`Web3Forms responded ${response.status}`);
-        form.reset();
-        setStatus(statusEl, "success", messages.success);
-      } catch (error) {
-        console.error("Contact form submission failed", error);
-        setStatus(statusEl, "error", messages.error);
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-  }
-
-  document.addEventListener("astro:page-load", initContactForm);
-</script>
