@@ -1,93 +1,74 @@
 ---
-import { Icon } from 'astro-icon/components';
+import { Icon } from "astro-icon/components";
 import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
 import LanguageSwitcher from "../../common/LanguageSwitcher/LanguageSwitcher.astro";
 import ThemeSwitcher from "../../common/ThemeSwitcher/ThemeSwitcher.astro";
 import type { Language } from "../../../types";
 
+interface Props {
+  /** Transparent bar, for pages whose first section is a full-bleed stage (home). */
+  transparent?: boolean;
+}
+
+const { transparent = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url) as Language;
 const t = useTranslations(lang);
 
-const routes = {
-  home: `/${lang}`,
-  collection: `/${lang}/collection`,
-  about: `/${lang}/about`,
-  contact: `/${lang}/contact`,
-};
+const home = `/${lang}`;
+const pathname = Astro.url.pathname.replace(/(.)\/+$/, "$1");
 
-const isActive = (route: string) => Astro.url.pathname === route;
+const links = [
+  { href: `/${lang}/collection`, label: t("navigation.collection") },
+  { href: `/${lang}/about`, label: t("navigation.about") },
+  { href: `/${lang}/contact`, label: t("navigation.contact") },
+].map((link) => ({
+  ...link,
+  current: pathname === link.href || pathname.startsWith(`${link.href}/`),
+}));
 ---
 
 <nav
-  class="fixed top-0 z-50 w-full bg-(--oc-background)"
+  class:list={[
+    "site-nav fixed top-0 z-50 w-full",
+    transparent ? "bg-transparent" : "bg-v-bg",
+  ]}
   aria-label={t("navigation.mainLabel")}
 >
-  <div class="flex justify-between items-center w-full px-4 sm:px-8 py-3 sm:py-4">
-    <!-- Left side: Logo + Desktop Nav -->
-    <div class="flex items-center gap-8 shrink-0">
-      <a href={routes.home} aria-label={t("navigation.homeLink")} class="flex items-center">
-        <Icon name="logo" class="w-auto h-6 sm:h-8 md:h-10" />
-      </a>
+  <div class="flex h-16 items-center justify-between gap-6 px-4 sm:px-8">
+    <a
+      href={home}
+      class="font-display text-v-22 leading-none text-v-text inline-flex min-h-11 items-center"
+      aria-label={t("navigation.homeLink")}
+      aria-current={pathname === home ? "page" : undefined}
+    >
+      {t("common.brandName")}
+    </a>
 
-      <div class="hidden lg:flex gap-8">
-        <a
-          href={routes.home}
-          class:list={[
-            "font-label text-sm uppercase tracking-widest transition-colors duration-300",
-            isActive(routes.home)
-              ? "text-(--oc-primary) border-b-2 border-(--oc-primary) pb-1"
-              : "text-stone-500 hover:text-(--oc-primary)",
-          ]}
-          aria-current={isActive(routes.home) ? "page" : undefined}
-        >
-          {t("navigation.home")}
-        </a>
-        <a
-          href={routes.collection}
-          class:list={[
-            "font-label text-sm uppercase tracking-widest transition-colors duration-300",
-            isActive(routes.collection)
-              ? "text-(--oc-primary) border-b-2 border-(--oc-primary) pb-1"
-              : "text-stone-500 hover:text-(--oc-primary)",
-          ]}
-          aria-current={isActive(routes.collection) ? "page" : undefined}
-        >
-          {t("navigation.collection")}
-        </a>
-        <a
-          href={routes.about}
-          class:list={[
-            "font-label text-sm uppercase tracking-widest transition-colors duration-300",
-            isActive(routes.about)
-              ? "text-(--oc-primary) border-b-2 border-(--oc-primary) pb-1"
-              : "text-stone-500 hover:text-(--oc-primary)",
-          ]}
-          aria-current={isActive(routes.about) ? "page" : undefined}
-        >
-          {t("navigation.about")}
-        </a>
-        <a
-          href={routes.contact}
-          class:list={[
-            "font-label text-sm uppercase tracking-widest transition-colors duration-300",
-            isActive(routes.contact)
-              ? "text-(--oc-primary) border-b-2 border-(--oc-primary) pb-1"
-              : "text-stone-500 hover:text-(--oc-primary)",
-          ]}
-          aria-current={isActive(routes.contact) ? "page" : undefined}
-        >
-          {t("navigation.contact")}
-        </a>
-      </div>
-    </div>
+    <div class="flex items-center gap-2 lg:gap-8">
+      <ul class="hidden lg:flex items-center gap-8" role="list">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  "site-nav-link inline-flex min-h-11 items-center text-v-15",
+                  link.current ? "text-v-accent" : "text-v-muted hover:text-v-text",
+                ]}
+                aria-current={link.current ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
 
-    <!-- Right side: Controls -->
-    <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-      <ThemeSwitcher />
       <LanguageSwitcher />
+      <ThemeSwitcher />
 
       <button
-        class="lg:hidden sidenav-toggle inline-flex items-center justify-center size-11 text-stone-500 hover:text-(--oc-primary) transition-colors"
+        class="lg:hidden sidenav-toggle inline-flex items-center justify-center size-11 text-v-muted hover:text-v-text"
         type="button"
         aria-label={t("navigation.menuToggle")}
         aria-expanded="false"
@@ -97,6 +78,16 @@ const isActive = (route: string) => Astro.url.pathname === route;
       </button>
     </div>
   </div>
-
-
 </nav>
+
+<style>
+  .site-nav-link {
+    transition: color var(--v-duration-ui) ease;
+  }
+
+  .site-nav-link[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.4em;
+  }
+</style>

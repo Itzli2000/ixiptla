@@ -90,21 +90,23 @@ const titleHighlight = titleWords[titleWords.length - 1];
 </section>
 
 <script is:inline>
+  // Opt-in only: binding every a[href^="#"] hijacked the layout's skip link
+  // (it scrolled without moving focus into main). Links that want a smooth
+  // in-page scroll carry data-smooth-scroll; focus follows the target.
   document.addEventListener('astro:page-load', () => {
-    const scrollLinks = document.querySelectorAll('a[href^="#"]');
+    const scrollLinks = document.querySelectorAll('a[href^="#"][data-smooth-scroll]');
 
     scrollLinks.forEach(link => {
       link.addEventListener('click', (e) => {
-        e.preventDefault();
         const targetId = link.getAttribute('href')?.substring(1);
         const targetElement = targetId ? document.getElementById(targetId) : null;
+        if (!targetElement) return;
 
-        if (targetElement) {
-          targetElement.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
+        e.preventDefault();
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        targetElement.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        if (!targetElement.hasAttribute('tabindex')) targetElement.setAttribute('tabindex', '-1');
+        targetElement.focus({ preventScroll: true });
       });
     });
   });

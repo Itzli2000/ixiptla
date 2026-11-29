@@ -27,3 +27,6 @@ pnpm-debug.log*
 
 # playwright test result
 .playwright-mcp
+
+# generated from @codigo-obsidiana/themes at build time (astro.config.mjs)
+src/styles/generated/

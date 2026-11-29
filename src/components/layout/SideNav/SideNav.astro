@@ -1,5 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components';
 import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
 import type { Language } from "../../../types";
 
@@ -13,37 +12,17 @@ const routes = {
   contact: `/${lang}/contact`,
 };
 
-const pathname = Astro.url.pathname;
+const pathname = Astro.url.pathname.replace(/(.)\/+$/, "$1");
 
 const navItems = [
-  {
-    href: routes.home,
-    label: t("navigation.home"),
-    icon: "mdi:home-outline",
-    isActive: pathname === routes.home || pathname === `${routes.home}/`,
-  },
-  {
-    href: routes.collection,
-    label: t("navigation.collection"),
-    icon: "mdi:view-grid-outline",
-    isActive: pathname.startsWith(routes.collection),
-  },
-  {
-    href: routes.about,
-    label: t("navigation.about"),
-    icon: "mdi:information-outline",
-    isActive: pathname.startsWith(routes.about),
-  },
-  {
-    href: routes.contact,
-    label: t("navigation.contact"),
-    icon: "mdi:email-outline",
-    isActive: pathname.startsWith(routes.contact),
-  },
+  { href: routes.home, label: t("navigation.home"), isActive: pathname === routes.home },
+  { href: routes.collection, label: t("navigation.collection"), isActive: pathname.startsWith(routes.collection) },
+  { href: routes.about, label: t("navigation.about"), isActive: pathname.startsWith(routes.about) },
+  { href: routes.contact, label: t("navigation.contact"), isActive: pathname.startsWith(routes.contact) },
 ];
 ---
 
-<!-- Mobile Sidebar Drawer (hidden by default, opens via hamburger) -->
+<!-- Mobile drawer (hidden by default, opens from the menu button in Navigation) -->
 <div
   class="sidenav-overlay fixed inset-0 bg-black/60 z-[60] hidden"
   aria-hidden="true"
@@ -52,38 +31,33 @@ const navItems = [
 <aside
   id="mobile-sidenav"
   inert
-  class="sidenav-drawer fixed left-0 top-0 h-full flex flex-col pt-8 px-4 bg-(--oc-surface-container-lowest) w-72 z-[70] -translate-x-full transition-transform duration-300 lg:hidden"
+  class="sidenav-drawer fixed left-0 top-0 h-full flex flex-col pt-6 px-6 bg-v-bg border-r border-v-line w-72 z-[70] -translate-x-full transition-transform duration-150 motion-reduce:transition-none lg:hidden"
   aria-label={t("navigation.mobileLabel")}
 >
-  <!-- Header -->
-  <div class="px-4 mb-8">
-    <Icon name="logo" class="w-auto h-8" />
-    <p class="font-label uppercase tracking-widest text-[10px] text-stone-500">
-      {t('common.brandSubtitle')}
-    </p>
-  </div>
+  <p class="font-display text-v-22 leading-none text-v-text mb-8 min-h-11 flex items-center">
+    {t("common.brandName")}
+  </p>
 
-  <!-- Navigation -->
-  <nav class="flex flex-col gap-1">
-    {
-      navItems.map((item) => (
-        <a
-          href={item.href}
-          aria-current={item.isActive ? "page" : undefined}
-          class:list={[
-            "sidenav-link flex items-center gap-4 px-4 py-3 font-label text-xs uppercase tracking-widest transition-all",
-            item.isActive
-              ? "text-(--oc-primary) bg-(--oc-surface-container-high) font-bold border-l-4 border-(--oc-primary)"
-              : "text-(--oc-on-surface-variant) hover:text-(--oc-on-surface) hover:bg-(--oc-surface-container-low)",
-          ]}
-        >
-          <Icon name={item.icon} class="block w-6 h-6 shrink-0" aria-hidden="true" />
-          {item.label}
-        </a>
-      ))
-    }
+  <nav>
+    <ul class="flex flex-col" role="list">
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={item.isActive ? "page" : undefined}
+              class:list={[
+                "sidenav-link flex items-center min-h-11 py-2 text-v-17 border-b border-v-line",
+                item.isActive ? "text-v-accent" : "text-v-text hover:text-v-accent",
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </nav>
-
 </aside>
 
 <script>

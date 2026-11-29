@@ -53,10 +53,10 @@ const pageKeywords = `${lang === "es" ? "experiencia 3D" : "3D experience"}, ${s
     <ThemeHead />
     <meta name="format-detection" content="telephone=no" />
 
-    <!-- Self-hosted fonts (astro.config.mjs) -->
-    <Font cssVariable="--font-inter" />
-    <Font cssVariable="--font-newsreader" />
-    <Font cssVariable="--font-space-grotesk" />
+    <!-- Self-hosted fonts (astro.config.mjs). No preload on purpose: measured
+         with DevTools throttling, preloading the text face made LCP slower. -->
+    <Font cssVariable="--font-bodoni-moda" />
+    <Font cssVariable="--font-public-sans" />
 
     <!-- Favicon and Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

@@ -7,49 +7,58 @@ interface Props {
   t: (key: string) => string;
 }
 
-const { lang, t } = Astro.props;
+const { t } = Astro.props;
 ---
 
-<!-- Back to top button -->
+<!-- Hidden (and out of the tab order) until the page has been scrolled. -->
 <button
   id="back-to-top"
-  class="fixed flex items-center justify-center bottom-3 right-3 z-40 w-12 h-12 bg-primary hover:bg-primary/90 text-primary-content rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 opacity-0 translate-y-4"
+  type="button"
+  class="back-to-top fixed bottom-4 right-4 z-40 flex size-11 items-center justify-center border border-v-line bg-v-bg text-v-text hover:bg-v-surface"
   aria-label={t("artifact.backToTop")}
+  hidden
 >
-  <Icon name="mdi:arrow-up-bold" />
+  <Icon name="mdi:arrow-up" class="size-5" aria-hidden="true" />
 </button>
 
+<style>
+  .back-to-top {
+    transition: background-color var(--v-duration-ui) ease;
+  }
+
+  .back-to-top[hidden] {
+    display: none;
+  }
+</style>
+
 <script>
-  // Back to top button functionality with improved UX
-  document.addEventListener('DOMContentLoaded', () => {
-    const backToTopButton = document.getElementById('back-to-top');
-    
-    if (backToTopButton) {
-      // Show/hide button based on scroll position
-      const toggleButton = () => {
-        if (window.scrollY > 300) {
-          backToTopButton.classList.remove('opacity-0', 'translate-y-4');
-          backToTopButton.classList.add('opacity-100', 'translate-y-0');
-        } else {
-          backToTopButton.classList.add('opacity-0', 'translate-y-4');
-          backToTopButton.classList.remove('opacity-100', 'translate-y-0');
-        }
-      };
-      
-      // Smooth scroll to top
-      const scrollToTop = () => {
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth'
-        });
-      };
-      
-      // Event listeners
-      window.addEventListener('scroll', toggleButton);
-      backToTopButton.addEventListener('click', scrollToTop);
-      
-      // Initial check
-      toggleButton();
-    }
-  });
+  let controller: AbortController | undefined;
+
+  function setupBackToTop(): void {
+    controller?.abort();
+    const button = document.getElementById("back-to-top");
+    if (!button) return;
+    controller = new AbortController();
+    const { signal } = controller;
+
+    const update = () => {
+      button.hidden = window.scrollY <= 300;
+    };
+
+    button.addEventListener(
+      "click",
+      () => {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+        document.querySelector<HTMLElement>("main")?.focus({ preventScroll: true });
+      },
+      { signal },
+    );
+    window.addEventListener("scroll", update, { passive: true, signal });
+    update();
+  }
+
+  // astro:page-load also fires on the first load, and again after each
+  // client-side navigation (DOMContentLoaded only fired once).
+  document.addEventListener("astro:page-load", setupBackToTop);
 </script>

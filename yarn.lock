@@ -336,6 +336,25 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@codigo-obsidiana/design-tokens@npm:3.0.0, @codigo-obsidiana/design-tokens@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "@codigo-obsidiana/design-tokens@npm:3.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40codigo-obsidiana%2Fdesign-tokens%2F3.0.0%2Fc620718a41e16f3f7e831d38cb594ed2bbe71f07"
+  checksum: 10c0/41eb7bf37e0dbce5081c8e23c3573c896f9e1460c2955b4ef0620d20458fbace26537d1bda4bb26a529b5804d3803103d96fea914ef49622aa67237937c26eb4
+  languageName: node
+  linkType: hard
+
+"@codigo-obsidiana/themes@npm:^0.2.0":
+  version: 0.2.0
+  resolution: "@codigo-obsidiana/themes@npm:0.2.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40codigo-obsidiana%2Fthemes%2F0.2.0%2F34e9aeaa465c5e8df8ac5e991706f1920a9adfe0"
+  dependencies:
+    "@codigo-obsidiana/design-tokens": "npm:3.0.0"
+    tslib: "npm:^2.3.0"
+  peerDependencies:
+    "@mui/material": ">=5.0.0"
+  checksum: 10c0/0226ec302dc50940f167f4ccbc224a7dacdac06441d8dd1b21f2d9656d0811e6ceae00ae7fee49af9f6051f2d454b84868d692aa2f909720bb54196668551612
+  languageName: node
+  linkType: hard
+
 "@dimforge/rapier3d-compat@npm:^0.12.0, @dimforge/rapier3d-compat@npm:~0.12.0":
   version: 0.12.0
   resolution: "@dimforge/rapier3d-compat@npm:0.12.0"
@@ -3580,6 +3599,8 @@ __metadata:
   dependencies:
     "@astrojs/react": "npm:4.4.2"
     "@astrojs/sitemap": "npm:3.7.0"
+    "@codigo-obsidiana/design-tokens": "npm:^3.0.0"
+    "@codigo-obsidiana/themes": "npm:^0.2.0"
     "@iconify-json/mdi": "npm:^1.2.3"
     "@react-three/drei": "npm:^10.0.7"
     "@react-three/fiber": "npm:^9.1.2"
@@ -5759,6 +5780,13 @@ __metadata:
   bin:
     tsconfck: bin/tsconfck.js
   checksum: 10c0/269c3c513540be44844117bb9b9258fe6f8aeab026d32aeebf458d5299125f330711429dbb556dbf125a0bc25f4a81e6c24ac96de2740badd295c3fb400f66c4
+  languageName: node
+  linkType: hard
+
+"tslib@npm:^2.3.0":
+  version: 2.9.1
+  resolution: "tslib@npm:2.9.1"
+  checksum: 10c0/8ff46e7a4d19fa62c23483c89cf5ccc3906e742ef6e6d60bd3826b686143b300b4f6f04161cc1cf31a6b11fe70e1058ae4d4e4a108b5c68326d469684736a83c
   languageName: node
   linkType: hard
 

@@ -89,7 +89,7 @@
     "home": "Home",
     "collection": "Collection",
     "contact": "Contact",
-    "about": "About",
+    "about": "About the replicas",
     "mainLabel": "Main navigation",
     "mobileLabel": "Mobile navigation",
     "homeLink": "Ixiptla home",
@@ -345,15 +345,12 @@
     }
   },
   "common": {
-    "brandName": "IXIPTLA",
-    "brandSubtitle": "Digital Excavation Lab",
-    "copyright": "Ixiptla · Site and digital models by Ariel Molina",
-    "brandFull": "IXIPTLA DIGITAL EXCAVATION LAB"
+    "brandName": "Ixiptla",
+    "copyright": "Ixiptla. Site and digital models by Ariel Molina."
   },
   "footer": {
-    "backToTop": "Back to top",
-    "notice": "Non-commercial educational project · Models digitized from INAH replicas.",
-    "noticeLink": "About the replicas"
+    "notice": "Non-commercial educational project. Models digitized from INAH replicas.",
+    "navLabel": "Footer navigation"
   },
   "contact": {
     "methods": {
