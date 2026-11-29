@@ -206,6 +206,12 @@ main[tabindex="-1"]:focus {
   transition: background-color var(--v-duration-ui) ease;
 }
 
+/* Hummingbird logo (src/assets/icons/logo.svg): the file paints black, so
+   follow the link's color (--v-text) to read on both themes. */
+.site-logo svg path {
+  fill: currentColor !important;
+}
+
 .v-button:hover {
   background: color-mix(in oklch, var(--v-text) 86%, var(--v-bg));
 }

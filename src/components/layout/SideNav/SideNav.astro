@@ -41,9 +41,16 @@ const navItems = [
   class="sidenav-drawer fixed left-0 top-0 h-full flex flex-col pt-[0.625rem] px-6 bg-v-bg border-r border-v-line w-72 z-[70] -translate-x-full transition-transform duration-150 motion-reduce:transition-none lg:hidden"
 >
   <div class="mb-8 flex items-center justify-between gap-4">
-    <p class="font-display text-v-22 leading-none text-v-text min-h-11 flex items-center">
-      {t("common.brandName")}
-    </p>
+    <a
+      href={routes.home}
+      class="site-logo inline-flex min-h-11 items-center text-v-text"
+      aria-label={t("navigation.homeLink")}
+      aria-current={pathname === routes.home ? "page" : undefined}
+      {...l10n.aria("navigation.homeLink")}
+      {...l10n.href}
+    >
+      <Icon name="logo" class="block w-auto h-8" aria-hidden="true" />
+    </a>
     <button
       type="button"
       class="sidenav-close -mr-3 inline-flex items-center justify-center size-11 text-v-muted hover:text-v-text"
@@ -142,7 +149,7 @@ const navItems = [
     closeBtn.addEventListener("click", () => closeDrawer({ restoreFocus: true }), {
       signal,
     });
-    drawer.querySelectorAll(".sidenav-link").forEach((link) => {
+    drawer.querySelectorAll("a[href]").forEach((link) => {
       link.addEventListener("click", () => closeDrawer(), { signal });
     });
 
