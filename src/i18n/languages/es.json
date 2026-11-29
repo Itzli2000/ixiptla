@@ -69,81 +69,48 @@
     "3DAvailable": "Con modelo 3D"
   },
   "artifact": {
-    "title": "Pieza",
-    "description": "Descripción de la pieza",
-    "cta": "Ver Pieza",
     "home": "Inicio",
     "collection": "Colección",
-    "culture": "Cultura",
-    "period": "Período",
-    "location": "Ubicación",
-    "museum": "Museo",
-    "technicalInfo": "Información Técnica",
-    "dimensions": "Dimensiones",
-    "material": "Material",
-    "technique": "Técnica",
-    "relatedItems": "Réplicas Relacionadas",
     "explore3D": "Explorar en 3D",
-    "explore3DDescription": "Descubre esta pieza en una experiencia inmersiva 3D que te permite explorar cada detalle desde todos los ángulos.",
-    "viewExperience": "Ver Experiencia",
-    "back": "Regresar",
-    "resetView": "Restablecer Vista",
-    "autoRotate": "Rotación Automática",
-    "instructions": "Usa el mouse para rotar, la rueda para acercar/alejar y arrastra para desplazarte",
     "backToTop": "Volver arriba",
-    "previousRelated": "Pieza relacionada anterior",
-    "nextRelated": "Pieza relacionada siguiente",
-    "close": "Cerrar",
-    "previous": "Pieza anterior",
-    "next": "Pieza siguiente",
-    "details": "Detalles de la réplica",
-    "metadata": {
+    "stage": {
+      "label": "Vista de la pieza",
+      "photo": "Foto",
+      "rotate3D": "Girar en 3D",
+      "photoAlt": "Réplica de {title}",
+      "loading": "Cargando el modelo 3D…",
+      "loadError": "No se pudo cargar el modelo 3D. Se muestra la foto."
+    },
+    "ficha": {
+      "title": "Ficha",
+      "original": "La pieza original",
+      "replica": "Esta réplica",
       "culture": "Cultura",
-      "period": "Período",
-      "dimensions": "Dimensiones",
+      "period": "Periodo",
+      "provenance": "Procedencia",
       "material": "Material",
       "technique": "Técnica",
-      "location": "Ubicación del Museo",
-      "archaeologicalNote": "Esta pieza representa la rica tradición artística mesoamericana, reflejando técnicas y simbolismos que han perdurado a través de generaciones.",
-      "museum": "Museo (pieza original)",
-      "provenance": "Procedencia"
-    },
-    "interaction": {
-      "instructions": "Usa el ratón para rotar, desplaza para hacer zoom, arrastra para mover",
-      "mobileInstructions": "Toca para rotar, pellizca para hacer zoom, arrastra para mover",
-      "resetView": "Restablecer Vista",
-      "autoRotate": "Rotación Automática",
-      "fullscreen": "Pantalla Completa",
-      "loading": "Cargando modelo 3D...",
-      "help": "Ayuda de Controles 3D",
-      "keyboardShortcuts": "Atajos de Teclado",
-      "spaceToRotate": "Espacio: Alternar rotación automática",
-      "ctrlRToReset": "Ctrl+R: Restablecer vista de cámara"
-    },
-    "experience": {
-      "title": "Explorar en 3D",
-      "cta": "Ver Experiencia",
-      "description": "Descubre esta pieza en una experiencia 3D inmersiva que te permite explorar cada detalle desde todos los ángulos.",
-      "enhancedDescription": "Explora el modelo 3D de la réplica, digitalizado por fotogrametría.",
-      "interactiveFeatures": "Características Interactivas",
-      "zoomDetail": "Acerca para ver detalles finos",
-      "rotateView": "Rota para vista completa",
-      "immersiveMode": "Modo Inmersivo"
+      "dimensions": "Dimensiones",
+      "museum": "Resguardo",
+      "origin": "Origen",
+      "originValue": "Adquirida al INAH",
+      "capture": "Captura",
+      "captureValue": "Fotogrametría con Polycam",
+      "model3D": "Modelo 3D",
+      "yes": "Sí",
+      "no": "No",
+      "openViewer": "Abrir el visor 3D"
     },
     "context": {
-      "title": "Contexto Cultural",
-      "description": "Descripción de la Pieza",
-      "subtitle": "Descubre el significado profundo y el contexto histórico de esta extraordinaria pieza arqueológica.",
-      "historicalSignificance": "Significado Histórico",
-      "culturalImportance": "Importancia Cultural",
-      "archaeologicalContext": "Contexto Arqueológico",
-      "craftsmanshipDetails": "Detalles de Artesanía",
-      "culturalLegacy": "Legado Cultural",
-      "educationalResources": "Recursos Educativos",
-      "historicalContextResource": "Contexto Histórico",
-      "geographicLocation": "Ubicación Geográfica",
-      "socialContext": "Contexto Social",
-      "exploreCTA": "Explora más piezas de esta fascinante cultura mesoamericana"
+      "title": "Contexto"
+    },
+    "pager": {
+      "label": "Otras piezas de la colección",
+      "previous": "Pieza anterior",
+      "next": "Pieza siguiente"
+    },
+    "navigation": {
+      "breadcrumb": "Navegación de Ruta"
     },
     "culturalContexts": {
       "Maya": {
@@ -171,33 +138,6 @@
         "artistry": "Los artesanos mixtecos crearon cerámica policroma, tallas en hueso y trabajo en metal considerados entre las expresiones más destacadas del arte mesoamericano.",
         "legacy": "El legado mixteco perdura en sus códices, entre los manuscritos prehispánicos más conocidos, y en técnicas de orfebrería que influyeron en otras regiones de Mesoamérica."
       }
-    },
-    "related": {
-      "title": "Artefactos Relacionados",
-      "subtitle": "Descubre otras piezas fascinantes que comparten historia y tradición cultural con esta extraordinaria obra.",
-      "samePeriod": "Del mismo período",
-      "similarType": "Artefactos similares",
-      "sameCulture": "Más de {culture}",
-      "exploreMore": "Explorar Más",
-      "viewAll": "Ver Todo",
-      "noRelated": "No se encontraron artefactos relacionados",
-      "noRelatedDescription": "No encontramos piezas relacionadas en este momento, pero te invitamos a explorar toda nuestra colección.",
-      "ctaTitle": "Explora toda la colección",
-      "ctaDescription": "Descubre todas las piezas de la colección, con modelos 3D y contexto cultural."
-    },
-    "navigation": {
-      "previous": "Artefacto Anterior",
-      "next": "Siguiente Artefacto",
-      "backToCollection": "Volver a la Colección",
-      "breadcrumb": "Navegación de Ruta",
-      "currentPage": "Página actual"
-    },
-    "accessibility": {
-      "mainImage": "Imagen principal del artefacto",
-      "threeDModel": "Modelo 3D interactivo",
-      "controlsHelp": "Controles de interacción 3D",
-      "skipToContent": "Saltar al contenido",
-      "artifactDetails": "Sección de detalles del artefacto"
     }
   },
   "404": {
@@ -284,13 +224,22 @@
     }
   },
   "experience": {
+    "backToPiece": "Volver a la ficha",
+    "seo": {
+      "title": "{title} en 3D - Ixiptla",
+      "description": "Modelo 3D interactivo de la réplica de {title} ({culture}), digitalizada por fotogrametría."
+    },
+    "viewer": {
+      "ariaLabel": "Modelo 3D interactivo. Arrastra para girarlo y usa la rueda o pellizca para acercarte. Con el visor enfocado: flechas para girar, + y - para acercar, espacio para la rotación automática y R para restablecer la vista.",
+      "loading": "Cargando el modelo 3D…",
+      "resetView": "Restablecer vista",
+      "autoRotate": "Rotación automática",
+      "hintPointer": "Arrastra para girar y usa la rueda para acercarte.",
+      "hintTouch": "Desliza para girar y pellizca para acercarte."
+    },
     "modelNotFound": {
       "title": "Modelo no encontrado - Ixiptla",
       "message": "El modelo solicitado no está disponible"
-    },
-    "autoRotate": {
-      "stop": "Detener Rotación",
-      "start": "Rotación Automática"
     }
   },
   "accessibility": {

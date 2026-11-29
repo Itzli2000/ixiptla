@@ -1,0 +1,127 @@
+---
+import type { TranslationFunction } from "../../i18n/utils";
+
+interface Props {
+  artifact: {
+    culture: string;
+    period: string;
+    location: string;
+    museum: string;
+    material?: string;
+    technique?: string;
+    dimensions?: string;
+  };
+  /** Link to the full-screen 3D viewer, when the piece has a model. */
+  experienceUrl?: string;
+  t: TranslationFunction;
+}
+
+const { artifact, experienceUrl, t } = Astro.props;
+
+// Values are shown as the curated frontmatter gives them, "Desconocido" included.
+const original = [
+  ["culture", artifact.culture],
+  ["period", artifact.period],
+  ["provenance", artifact.location],
+  ["material", artifact.material],
+  ["technique", artifact.technique],
+  ["dimensions", artifact.dimensions],
+  ["museum", artifact.museum],
+].filter((row): row is [string, string] => !!row[1]);
+---
+
+<aside class="ficha" aria-label={t("artifact.ficha.title")}>
+  <h2 class="ficha-title">{t("artifact.ficha.original")}</h2>
+  <dl>
+    {
+      original.map(([key, value]) => (
+        <>
+          <dt>{t(`artifact.ficha.${key}`)}</dt>
+          <dd>{value}</dd>
+        </>
+      ))
+    }
+  </dl>
+
+  <h2 class="ficha-title ficha-title--replica">{t("artifact.ficha.replica")}</h2>
+  <dl>
+    <dt>{t("artifact.ficha.origin")}</dt>
+    <dd>{t("artifact.ficha.originValue")}</dd>
+    {
+      experienceUrl && (
+        <>
+          <dt>{t("artifact.ficha.capture")}</dt>
+          <dd>{t("artifact.ficha.captureValue")}</dd>
+        </>
+      )
+    }
+    <dt>{t("artifact.ficha.model3D")}</dt>
+    <dd>
+      {
+        experienceUrl ? (
+          <>
+            {t("artifact.ficha.yes")}.{" "}
+            <a href={experienceUrl} class="ficha-link">
+              {t("artifact.ficha.openViewer")}
+            </a>
+          </>
+        ) : (
+          t("artifact.ficha.no")
+        )
+      }
+    </dd>
+  </dl>
+</aside>
+
+<style>
+  .ficha-title {
+    margin: 0 0 0.75rem;
+    font-family: var(--v-font-text);
+    font-size: var(--v-size-15);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--v-text);
+  }
+
+  .ficha-title--replica {
+    margin-top: 2rem;
+    color: var(--v-accent);
+  }
+
+  dl {
+    display: grid;
+    /* Same key column in both blocks so they line up. */
+    grid-template-columns: 7.25rem 1fr;
+    gap: 0.5rem 1rem;
+    margin: 0;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--v-line);
+    font-size: var(--v-size-15);
+    line-height: 1.5;
+  }
+
+  dt {
+    color: var(--v-muted);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--v-text);
+  }
+
+  .ficha-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--v-accent);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    /* The 44px target is taller than the text line; pull it back so rows keep their rhythm. */
+    margin-block: -0.75rem;
+  }
+
+  .ficha-link:hover {
+    text-decoration-thickness: 2px;
+  }
+</style>

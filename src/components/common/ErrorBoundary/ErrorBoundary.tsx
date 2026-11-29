@@ -40,14 +40,12 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, State> 
       const { strings } = this.props;
 
       return (
-        <div className="flex flex-col items-center justify-center p-8 bg-base-200 rounded-xl">
-          <div className="text-error text-6xl mb-4" aria-hidden="true">⚠</div>
-          <h3 className="text-xl font-semibold mb-2">{strings.title}</h3>
-          <p className="text-base-content/70 text-center mb-4">
-            {strings.description}
-          </p>
+        <div role="alert" className="max-w-md border border-v-line bg-v-surface p-6 text-center font-text text-v-text">
+          <h3 className="text-v-22">{strings.title}</h3>
+          <p className="mt-2 text-v-15 text-v-muted">{strings.description}</p>
           <button
-            className="btn btn-primary btn-sm"
+            type="button"
+            className="v-button mt-5"
             onClick={() => this.setState({ hasError: false })}
           >
             {strings.retry}

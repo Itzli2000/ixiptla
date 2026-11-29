@@ -26,22 +26,28 @@ export interface ErrorBoundaryStrings {
  */
 export interface ViewerStrings {
   ariaLabel: string;
+  loading: string;
+  resetView: string;
+  autoRotate: string;
+  hintPointer: string;
+  hintTouch: string;
   modelError: ModelErrorStrings;
   errorBoundary: ErrorBoundaryStrings;
 }
 
-const ARIA_LABELS: Record<Language, string> = {
-  es: 'Modelo 3D interactivo. Arrastra para rotar y usa la rueda para hacer zoom. Con el visor enfocado, presiona espacio para auto-rotación o R para resetear la cámara.',
-  en: 'Interactive 3D model. Drag to rotate and use the wheel to zoom. With the viewer focused, press space for auto-rotation or R to reset the camera.',
-};
-
 /**
  * Builds the viewer strings from the server-side translation function. Call it only from Astro frontmatter.
+ * `lang` is accepted for older callers; every text now comes from the i18n JSON through `t`.
  */
-export function getViewerStrings(t: TranslationFunction, lang: Language): ViewerStrings {
+export function getViewerStrings(t: TranslationFunction, _lang?: Language): ViewerStrings {
   const failedToLoad = t('errors.model.failedToLoad');
   return {
-    ariaLabel: ARIA_LABELS[lang],
+    ariaLabel: t('experience.viewer.ariaLabel'),
+    loading: t('experience.viewer.loading'),
+    resetView: t('experience.viewer.resetView'),
+    autoRotate: t('experience.viewer.autoRotate'),
+    hintPointer: t('experience.viewer.hintPointer'),
+    hintTouch: t('experience.viewer.hintTouch'),
     modelError: {
       title: t('errors.model.title'),
       retry: t('errors.general.retry'),
