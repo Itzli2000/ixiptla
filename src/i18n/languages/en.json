@@ -101,28 +101,15 @@
     "imageAlt": "Hummingbird-shaped cup, polychrome ceramic replica"
   },
   "collection": {
-    "title": "Archaeological Replicas Collection",
-    "subtitle": "Ixiptla Museum",
-    "description": "Explore our curated collection of Mesoamerican archaeological replicas: Maya vessels, Mexica sculptures, Teotihuacan figurines and more historical pieces.",
-    "pageDescription": "Catalog of archaeological replicas from Mesoamerican cultures. Each piece includes historical information, crafting techniques and cultural context.",
+    "title": "The collection",
+    "description": "Replicas of Mesoamerican pieces bought from INAH: {pieces} in all, {models} with a 3D model you can turn.",
     "cta": "View Collection",
     "filters": {
-      "title": "Filter Collection",
-      "culture": "Culture",
-      "period": "Period",
-      "material": "Material",
-      "has3D": "3D Available",
-      "clear": "Clear Filters",
-      "apply": "Apply Filters",
-      "only3D": "3D Only",
-      "all": "All",
-      "allPeriods": "All periods",
-      "allMaterials": "All materials"
+      "culture": "Filter by culture"
     },
     "search": {
-      "placeholder": "Search artifacts...",
-      "results": "{count} results found",
-      "noResults": "No artifacts found matching your criteria",
+      "placeholder": "Search the collection",
+      "clear": "Clear the search",
       "countOne": "{count} piece",
       "countOther": "{count} pieces"
     },
@@ -132,45 +119,15 @@
       "acolhua": "Acolhua",
       "mixteca": "Mixtec",
       "teotihuacan": "Teotihuacan",
-      "all": "All Cultures"
+      "all": "All"
     },
-    "view": {
-      "grid": "Grid View",
-      "list": "List View",
-      "toggleView": "Toggle View"
-    },
-    "loading": "Loading collection...",
     "empty": {
-      "title": "No artifacts found",
-      "description": "Try adjusting your filters or search terms",
-      "action": "Clear all filters",
-      "noFilters": "Try using different search terms",
-      "suggestions": {
-        "title": "Suggestions:",
-        "checkSpelling": "Check your search spelling",
-        "useGeneral": "Try more general words",
-        "searchCulture": "Search by culture (Maya, Mexica, Mixtec)",
-        "searchMaterial": "Search by materials (ceramic, jade, obsidian)"
-      },
+      "title": "No piece matches “{query}”",
+      "description": "The search looks at each piece’s name, culture, period, material and description.",
+      "inCulture": "Only {culture} pieces were searched.",
       "clearAll": "Clear search and filters"
     },
-    "errors": {
-      "noArtifacts": {
-        "title": "Collection unavailable",
-        "description": "Could not load artifacts at this time"
-      },
-      "loadingError": {
-        "title": "Loading error",
-        "description": "There was a problem loading the collection"
-      },
-      "unknown": {
-        "title": "Unknown state",
-        "description": "Something went wrong"
-      },
-      "retry": "Retry",
-      "goHome": "Go home"
-    },
-    "3DAvailable": "3D view available"
+    "3DAvailable": "With a 3D model"
   },
   "artifact": {
     "title": "Piece",
