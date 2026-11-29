@@ -34,6 +34,7 @@ const links = [
     "site-nav fixed top-0 z-50 w-full",
     transparent ? "bg-transparent" : "bg-v-bg",
   ]}
+  data-transparent={transparent ? "true" : undefined}
 >
   <nav aria-label={t("navigation.mainLabel")} {...l10n.aria("navigation.mainLabel")}>
     <div class="flex h-16 items-center justify-between gap-6 px-4 sm:px-8">
@@ -88,7 +89,25 @@ const links = [
   </nav>
 </header>
 
+<script>
+  // On the home stage the nav starts transparent; once the page scrolls,
+  // give it the page background so content never shows through it.
+  function bindNavScroll() {
+    const nav = document.querySelector<HTMLElement>('.site-nav[data-transparent]');
+    if (!nav) return;
+    const update = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    document.addEventListener('astro:before-swap', () => window.removeEventListener('scroll', update), { once: true });
+  }
+  document.addEventListener('astro:page-load', bindNavScroll);
+</script>
+
 <style>
+  .site-nav.is-scrolled {
+    background-color: var(--v-bg);
+  }
+
   .site-nav-link {
     transition: color var(--v-duration-ui) ease;
   }
