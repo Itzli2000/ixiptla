@@ -248,13 +248,13 @@
   },
   "seo": {
     "site": {
-      "name": "Ixiptla Virtual Museum",
+      "name": "Ixiptla",
       "description": "Digital collection of Mesoamerican archaeological replicas with interactive 3D experiences",
       "author": "Ariel Molina",
-      "keywords": "virtual museum, mesoamerican archaeology, historical replicas, maya culture, mexica, prehispanic art"
+      "keywords": "archaeological replicas, mesoamerican archaeology, 3D models, maya culture, mexica, prehispanic art"
     },
     "artifact": {
-      "titleTemplate": "{title} - {culture} | Ixiptla Museum",
+      "titleTemplate": "{title} - {culture} | Ixiptla",
       "descriptionTemplate": "Discover {title}, {culture} replica from {period} period. {description}",
       "keywordsTemplate": "{culture}, {period}, mesoamerican archaeology, {material}, prehispanic art"
     }
