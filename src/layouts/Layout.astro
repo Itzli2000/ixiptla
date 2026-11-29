@@ -63,11 +63,6 @@ const structuredData: { "@context": string; "@graph": Record<string, unknown>[] 
       name: seoData.siteName,
       description: seoData.siteDescription,
       inLanguage: lang,
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${Astro.site}${lang}/collection?search={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
     },
     {
       "@type": "Organization",
@@ -83,28 +78,6 @@ const structuredData: { "@context": string; "@graph": Record<string, unknown>[] 
     },
   ],
 };
-
-// Add Cultural Object structured data for artifacts
-if (currentArtifact) {
-  structuredData["@graph"].push({
-    "@type": "CulturalObject",
-    "@id": `${siteUrl}#artifact`,
-    name: currentArtifact.title,
-    description: currentArtifact.description,
-    dateCreated: currentArtifact.period,
-    material: currentArtifact.material,
-    artMedium: currentArtifact.technique,
-    image: new URL(currentArtifact.image, Astro.site).href,
-    about: currentArtifact.culture,
-    isPartOf: {
-      "@type": "Collection",
-      name: seoData.siteName,
-    },
-    maintainer: {
-      "@id": `${Astro.site}#organization`,
-    },
-  });
-}
 ---
 
 <!doctype html>

@@ -67,7 +67,7 @@ const fichaUrl = artifact
           artifact && (
             <>
               <h1 class="mt-1 font-display text-v-22 sm:text-v-36">{artifact.title}</h1>
-              <p class="mt-1 hidden text-v-15 text-v-muted sm:block">{getArtifactSubline(artifact)}</p>
+              <p class="mt-1 text-v-15 text-v-muted">{t("experience.replicaPrefix")} {getArtifactSubline(artifact)}</p>
             </>
           )
         }

@@ -39,7 +39,7 @@ const structuredData = {
       "@type": "ListItem",
       position: index + 1,
       url: new URL(`/${lang}/collection/${data.slug}`, site).href,
-      name: data.title,
+      name: t("artifact.stage.photoAlt").replace("{title}", data.title),
     })),
   },
 };

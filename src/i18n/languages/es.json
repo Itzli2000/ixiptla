@@ -9,19 +9,20 @@
     "keywords": "réplicas arqueológicas, arte mesoamericano, cultura maya, mexica, mixteca, teotihuacana, modelos 3D, réplicas prehispánicas",
     "stage": {
       "title": "Réplicas que puedes girar en tus manos.",
-      "subtitle": "Una colección de {pieces} piezas mesoamericanas adquiridas al INAH, {models} de ellas digitalizadas en 3D.",
+      "subtitle": "{pieces} réplicas de piezas mesoamericanas, adquiridas al INAH; {models} de ellas digitalizadas en 3D.",
       "imageAlt": "Réplica de {title}",
       "open3D": "Abrir en 3D",
-      "openPiece": "Ver la pieza"
+      "openPiece": "Ver la réplica"
     },
     "shelf": {
-      "title": "La colección",
-      "count": "{pieces} piezas, {models} con modelo 3D",
-      "model3DSr": "con modelo 3D"
+      "title": "La colección de réplicas",
+      "count": "{pieces} réplicas, {models} con modelo 3D",
+      "model3DSr": "con modelo 3D",
+      "replicaMeta": "Réplica. {culture}"
     },
     "makingOf": {
       "title": "Cómo se hicieron",
-      "text": "Las réplicas con modelo se capturaron por fotogrametría con Polycam: muchas fotos tomadas alrededor de la pieza se combinan en un modelo 3D que puedes girar en el navegador."
+      "text": "Las réplicas con modelo se capturaron por fotogrametría con Polycam: muchas fotos tomadas alrededor de cada réplica se combinan en un modelo 3D que puedes girar en el navegador."
     }
   },
   "navigation": {
@@ -40,7 +41,7 @@
     "imageAlt": "Copa en forma de colibrí, réplica de cerámica policroma"
   },
   "collection": {
-    "title": "La colección",
+    "title": "La colección de réplicas",
     "description": "Réplicas de piezas mesoamericanas adquiridas al INAH: {pieces} en total, {models} con modelo 3D para girarlas.",
     "cta": "Ver Colección",
     "filters": {
@@ -49,8 +50,8 @@
     "search": {
       "placeholder": "Buscar en la colección",
       "clear": "Borrar la búsqueda",
-      "countOne": "{count} pieza",
-      "countOther": "{count} piezas"
+      "countOne": "{count} réplica",
+      "countOther": "{count} réplicas"
     },
     "cultures": {
       "maya": "Maya",
@@ -61,12 +62,13 @@
       "all": "Todas"
     },
     "empty": {
-      "title": "Ninguna pieza coincide con «{query}»",
-      "description": "La búsqueda revisa el nombre, la cultura, el periodo, el material y la descripción de cada pieza.",
-      "inCulture": "Solo se buscó entre las piezas de la cultura {culture}.",
+      "title": "Ninguna réplica coincide con «{query}»",
+      "description": "La búsqueda revisa el nombre, la cultura, el periodo, el material y la descripción de cada réplica.",
+      "inCulture": "Solo se buscó entre las réplicas de la cultura {culture}.",
       "clearAll": "Limpiar búsqueda y filtros"
     },
-    "3DAvailable": "Con modelo 3D"
+    "3DAvailable": "Con modelo 3D",
+    "replicaMeta": "Réplica. {culture}, {period}"
   },
   "artifact": {
     "home": "Inicio",
@@ -74,7 +76,7 @@
     "explore3D": "Explorar en 3D",
     "backToTop": "Volver arriba",
     "stage": {
-      "label": "Vista de la pieza",
+      "label": "Vista de la réplica",
       "photo": "Foto",
       "rotate3D": "Girar en 3D",
       "photoAlt": "Réplica de {title}",
@@ -105,9 +107,9 @@
       "title": "Contexto"
     },
     "pager": {
-      "label": "Otras piezas de la colección",
-      "previous": "Pieza anterior",
-      "next": "Pieza siguiente"
+      "label": "Otras réplicas de la colección",
+      "previous": "Réplica anterior",
+      "next": "Réplica siguiente"
     },
     "navigation": {
       "breadcrumb": "Navegación de Ruta"
@@ -138,13 +140,17 @@
         "artistry": "Los artesanos mixtecos crearon cerámica policroma, tallas en hueso y trabajo en metal considerados entre las expresiones más destacadas del arte mesoamericano.",
         "legacy": "El legado mixteco perdura en sus códices, entre los manuscritos prehispánicos más conocidos, y en técnicas de orfebrería que influyeron en otras regiones de Mesoamérica."
       }
-    }
+    },
+    "replicaLine": "Réplica de una pieza de la cultura {culture}",
+    "originalHeld": "Original resguardado en {museum}.",
+    "originalProvenance": "Procedencia del original: {location}.",
+    "aboutOriginal": "Sobre la pieza original"
   },
   "404": {
     "title": "Esta página no existe",
     "description": "Puede que el enlace esté mal escrito o que la página haya cambiado de lugar.",
-    "pieceTitle": "Esta pieza no está en la colección",
-    "pieceDescription": "Puede que el enlace esté mal escrito. Las siete piezas están en la colección.",
+    "pieceTitle": "Esta réplica no está en la colección",
+    "pieceDescription": "Puede que el enlace esté mal escrito. Las siete réplicas están en la colección.",
     "home": "Ir al inicio",
     "collection": "Ver la colección",
     "imageAlt": "Réplica de la vasija mono de obsidiana, iluminada sobre un fondo neutro"
@@ -179,16 +185,16 @@
   },
   "contact": {
     "seoTitle": "Contacto | Ixiptla",
-    "seoDescription": "Escríbenos sobre las piezas, un error en la información, el uso educativo de los modelos o un problema con el sitio.",
+    "seoDescription": "Escríbenos sobre las réplicas o las piezas originales, un error en la información, el uso educativo de los modelos o un problema con el sitio.",
     "title": "Contacto",
-    "intro": "Ixiptla es un proyecto personal. Si tienes una pregunta sobre las piezas, encontraste un error o quieres usar los modelos en una clase, escríbenos.",
+    "intro": "Ixiptla es un proyecto personal. Si tienes una pregunta sobre las réplicas o las piezas originales, encontraste un error o quieres usar los modelos en una clase, escríbenos.",
     "aside": {
       "emailTitle": "Correo",
       "responseTitle": "Tiempo de respuesta",
       "responseBody": "Unos días. Es un proyecto personal y respondemos en cuanto podemos.",
       "topicsTitle": "Puedes escribirnos sobre",
       "topics": [
-        "Preguntas sobre las piezas o sobre cómo se hicieron los modelos.",
+        "Preguntas sobre las réplicas, las piezas originales o cómo se hicieron los modelos.",
         "Errores en la información, o fuentes que la mejoren.",
         "Uso educativo de los modelos, sin fines comerciales.",
         "Problemas técnicos con el sitio o con el visor 3D."
@@ -226,7 +232,7 @@
   "experience": {
     "backToPiece": "Volver a la ficha",
     "seo": {
-      "title": "{title} en 3D - Ixiptla",
+      "title": "Réplica de {title} en 3D | Ixiptla",
       "description": "Modelo 3D interactivo de la réplica de {title} ({culture}), digitalizada por fotogrametría."
     },
     "viewer": {
@@ -240,7 +246,8 @@
     "modelNotFound": {
       "title": "Modelo no encontrado - Ixiptla",
       "message": "El modelo solicitado no está disponible"
-    }
+    },
+    "replicaPrefix": "Réplica."
   },
   "accessibility": {
     "skipToContent": "Saltar al contenido",
@@ -254,9 +261,12 @@
       "keywords": "réplicas arqueológicas, arqueología mesoamericana, modelos 3D, cultura maya, mexica, arte prehispánico"
     },
     "artifact": {
-      "titleTemplate": "{title} - {culture} | Ixiptla",
+      "titleTemplate": "Réplica de {title} ({culture}) | Ixiptla",
       "descriptionTemplate": "Descubre {title}, réplica {culture} del período {period}. {description}",
-      "keywordsTemplate": "{culture}, {period}, arqueología mesoamericana, {material}, arte prehispánico"
+      "keywordsTemplate": "{culture}, {period}, arqueología mesoamericana, {material}, arte prehispánico",
+      "descLead": "Réplica de {title}, pieza de la cultura {culture}",
+      "descMuseum": " Original resguardado en {museum}.",
+      "desc3D": " Con modelo 3D."
     }
   },
   "about": {
@@ -272,7 +282,7 @@
     },
     "process": {
       "title": "Cómo se hicieron los modelos",
-      "body": "Cada modelo se capturó por fotogrametría con la app Polycam (modo foto) en un iPhone, a partir de la réplica física. Hoy la colección tiene {pieces} piezas, {models} de ellas con modelo 3D.",
+      "body": "Cada modelo se capturó por fotogrametría con la app Polycam (modo foto) en un iPhone, a partir de la réplica física. Hoy la colección tiene {pieces} réplicas, {models} de ellas con modelo 3D.",
       "limits": "Son modelos de divulgación: no tienen precisión métrica ni sustituyen la documentación científica de las piezas originales."
     },
     "information": {

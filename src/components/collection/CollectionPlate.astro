@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import { getImageByFilename } from "../../utils/imageMapping";
+import { isKnown } from "../artifact/artifactText";
 import type { Language } from "../../types";
 import type { ArtifactData } from "../../types/collection";
 
@@ -35,7 +36,7 @@ if (!widths.includes(image.width) && image.width < 640) widths.push(image.width)
     />
   </div>
   <h2 class="plate-name">{artifact.title}</h2>
-  <p class="plate-meta">{artifact.culture}, {artifact.period}</p>
+  <p class="plate-meta">{isKnown(artifact.period) ? t("collection.replicaMeta").replace("{culture}", artifact.culture).replace("{period}", artifact.period) : t("home.shelf.replicaMeta").replace("{culture}", artifact.culture)}</p>
   {artifact.has3DModel && (
     <p class="plate-3d">
       <span aria-hidden="true">3D</span>

@@ -40,7 +40,7 @@ const t = useTranslations(lang);
             </span>
             <span class="shelf-name font-display text-v-17 text-v-text">{data.title}</span>
             <span class="shelf-meta text-v-14 text-v-muted">
-              {data.culture}
+              {t('home.shelf.replicaMeta').replace('{culture}', data.culture)}
               {data.has3DModel && (
                 <>
                   {' '}

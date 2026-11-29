@@ -47,7 +47,7 @@ const pieceLinkText = model ? t('home.stage.open3D') : t('home.stage.openPiece')
 
     <div class="stage-label">
       <p id="stage-piece-name" class="font-display text-v-22 leading-tight text-v-text">{title}</p>
-      <p class="mt-1 text-v-15 text-v-muted">{culture}, {period}.</p>
+      <p class="mt-1 text-v-15 text-v-muted">{t('home.shelf.replicaMeta').replace('{culture}', culture)}, {period}.</p>
       <a href={pieceHref} class="stage-link text-v-15 text-v-accent" aria-describedby="stage-piece-name">
         {pieceLinkText}
       </a>

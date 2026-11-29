@@ -9,19 +9,20 @@
     "keywords": "archaeological replicas, mesoamerican art, maya culture, mexica, mixtec, teotihuacan, 3D models, prehispanic replicas",
     "stage": {
       "title": "Replicas you can turn in your hands.",
-      "subtitle": "A collection of {pieces} Mesoamerican pieces bought from INAH, {models} of them digitized in 3D.",
+      "subtitle": "{pieces} replicas of Mesoamerican pieces, bought from INAH; {models} of them digitized in 3D.",
       "imageAlt": "Replica of {title}",
       "open3D": "Open in 3D",
-      "openPiece": "See the piece"
+      "openPiece": "See the replica"
     },
     "shelf": {
-      "title": "The collection",
-      "count": "{pieces} pieces, {models} with a 3D model",
-      "model3DSr": "with a 3D model"
+      "title": "The replica collection",
+      "count": "{pieces} replicas, {models} with a 3D model",
+      "model3DSr": "with a 3D model",
+      "replicaMeta": "Replica. {culture}"
     },
     "makingOf": {
       "title": "How they were made",
-      "text": "The replicas with a model were captured by photogrammetry with Polycam: many photos taken around the piece are combined into a 3D model you can turn in your browser."
+      "text": "The replicas with a model were captured by photogrammetry with Polycam: many photos taken around each replica are combined into a 3D model you can turn in your browser."
     }
   },
   "navigation": {
@@ -40,7 +41,7 @@
     "imageAlt": "Hummingbird-shaped cup, polychrome ceramic replica"
   },
   "collection": {
-    "title": "The collection",
+    "title": "The replica collection",
     "description": "Replicas of Mesoamerican pieces bought from INAH: {pieces} in all, {models} with a 3D model you can turn.",
     "cta": "View Collection",
     "filters": {
@@ -49,8 +50,8 @@
     "search": {
       "placeholder": "Search the collection",
       "clear": "Clear the search",
-      "countOne": "{count} piece",
-      "countOther": "{count} pieces"
+      "countOne": "{count} replica",
+      "countOther": "{count} replicas"
     },
     "cultures": {
       "maya": "Maya",
@@ -61,12 +62,13 @@
       "all": "All"
     },
     "empty": {
-      "title": "No piece matches “{query}”",
-      "description": "The search looks at each piece’s name, culture, period, material and description.",
-      "inCulture": "Only {culture} pieces were searched.",
+      "title": "No replica matches “{query}”",
+      "description": "The search looks at each replica’s name, culture, period, material and description.",
+      "inCulture": "Only {culture} replicas were searched.",
       "clearAll": "Clear search and filters"
     },
-    "3DAvailable": "With a 3D model"
+    "3DAvailable": "With a 3D model",
+    "replicaMeta": "Replica. {culture}, {period}"
   },
   "artifact": {
     "home": "Home",
@@ -74,7 +76,7 @@
     "explore3D": "Explore in 3D",
     "backToTop": "Back to top",
     "stage": {
-      "label": "Piece view",
+      "label": "Replica view",
       "photo": "Photo",
       "rotate3D": "Turn in 3D",
       "photoAlt": "Replica of {title}",
@@ -105,9 +107,9 @@
       "title": "Context"
     },
     "pager": {
-      "label": "More pieces in the collection",
-      "previous": "Previous piece",
-      "next": "Next piece"
+      "label": "More replicas in the collection",
+      "previous": "Previous replica",
+      "next": "Next replica"
     },
     "navigation": {
       "breadcrumb": "Breadcrumb Navigation"
@@ -138,13 +140,17 @@
         "artistry": "Mixtec artisans created polychrome pottery, bone carvings and metalwork regarded as some of the most outstanding expressions of Mesoamerican art.",
         "legacy": "The Mixtec legacy endures in their codices, among the best-known pre-Hispanic manuscripts, and in goldsmithing techniques that influenced other regions of Mesoamerica."
       }
-    }
+    },
+    "replicaLine": "Replica of a {culture} piece",
+    "originalHeld": "Original held at {museum}.",
+    "originalProvenance": "Original provenance: {location}.",
+    "aboutOriginal": "About the original piece"
   },
   "404": {
     "title": "This page does not exist",
     "description": "The link may be mistyped, or the page may have moved.",
-    "pieceTitle": "This piece is not in the collection",
-    "pieceDescription": "The link may be mistyped. All seven pieces are in the collection.",
+    "pieceTitle": "This replica is not in the collection",
+    "pieceDescription": "The link may be mistyped. All seven replicas are in the collection.",
     "home": "Go to home",
     "collection": "View the collection",
     "imageAlt": "Replica of the obsidian monkey vessel, lit against a neutral background"
@@ -179,16 +185,16 @@
   },
   "contact": {
     "seoTitle": "Contact | Ixiptla",
-    "seoDescription": "Write to us about the pieces, an error in the information, educational use of the models or a problem with the site.",
+    "seoDescription": "Write to us about the replicas or the original pieces, an error in the information, educational use of the models or a problem with the site.",
     "title": "Contact",
-    "intro": "Ixiptla is a personal project. If you have a question about the pieces, spotted an error or want to use the models in a class, write to us.",
+    "intro": "Ixiptla is a personal project. If you have a question about the replicas or the original pieces, spotted an error or want to use the models in a class, write to us.",
     "aside": {
       "emailTitle": "Email",
       "responseTitle": "Response time",
       "responseBody": "A few days. This is a personal project and we reply as soon as we can.",
       "topicsTitle": "You can write to us about",
       "topics": [
-        "Questions about the pieces or about how the models were made.",
+        "Questions about the replicas, the original pieces or how the models were made.",
         "Errors in the information, or sources that improve it.",
         "Educational, non-commercial use of the models.",
         "Technical problems with the site or the 3D viewer."
@@ -224,9 +230,9 @@
     }
   },
   "experience": {
-    "backToPiece": "Back to the piece",
+    "backToPiece": "Back to the replica page",
     "seo": {
-      "title": "{title} in 3D - Ixiptla",
+      "title": "{title} replica in 3D | Ixiptla",
       "description": "Interactive 3D model of the {title} replica ({culture}), digitized by photogrammetry."
     },
     "viewer": {
@@ -240,7 +246,8 @@
     "modelNotFound": {
       "title": "Model not found - Ixiptla",
       "message": "The requested model is not available"
-    }
+    },
+    "replicaPrefix": "Replica."
   },
   "accessibility": {
     "skipToContent": "Skip to content",
@@ -254,9 +261,12 @@
       "keywords": "archaeological replicas, mesoamerican archaeology, 3D models, maya culture, mexica, prehispanic art"
     },
     "artifact": {
-      "titleTemplate": "{title} - {culture} | Ixiptla",
+      "titleTemplate": "{title} replica ({culture}) | Ixiptla",
       "descriptionTemplate": "Discover {title}, {culture} replica from {period} period. {description}",
-      "keywordsTemplate": "{culture}, {period}, mesoamerican archaeology, {material}, prehispanic art"
+      "keywordsTemplate": "{culture}, {period}, mesoamerican archaeology, {material}, prehispanic art",
+      "descLead": "Replica of {title}, a {culture} piece",
+      "descMuseum": " Original held at {museum}.",
+      "desc3D": " With a 3D model."
     }
   },
   "about": {
@@ -272,7 +282,7 @@
     },
     "process": {
       "title": "How the models were made",
-      "body": "Each model was captured through photogrammetry with the Polycam app (photo mode) on an iPhone, from the physical replica. The collection currently has {pieces} pieces, {models} of them with a 3D model.",
+      "body": "Each model was captured through photogrammetry with the Polycam app (photo mode) on an iPhone, from the physical replica. The collection currently has {pieces} replicas, {models} of them with a 3D model.",
       "limits": "These are models for general education: they are not metrically accurate and do not replace the scientific documentation of the original pieces."
     },
     "information": {

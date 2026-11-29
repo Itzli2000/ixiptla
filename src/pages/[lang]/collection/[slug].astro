@@ -12,7 +12,7 @@ import ArtifactStage from "../../../components/artifact/ArtifactStage.astro";
 import ArtifactFicha from "../../../components/artifact/ArtifactFicha.astro";
 import CulturalContext from "../../../components/artifact/CulturalContext.astro";
 import ArtifactNavigation from "../../../components/artifact/ArtifactNavigation.astro";
-import { getArtifactSubline, isKnown } from "../../../components/artifact/artifactText";
+import { isKnown } from "../../../components/artifact/artifactText";
 
 export async function getStaticPaths() {
   const languages: Language[] = ["en", "es"];
@@ -50,17 +50,32 @@ const neighbor = (offset: number) => {
 
 const model = getModelForSlug(artifact.slug);
 const experienceUrl = model ? `/${lang}/experience/${model}` : undefined;
-const subline = getArtifactSubline(artifact);
 
 const title = t("seo.artifact.titleTemplate")
   .replace("{title}", artifact.title)
   .replace("{culture}", artifact.culture);
 
-const description = t("seo.artifact.descriptionTemplate")
-  .replace("{title}", artifact.title)
-  .replace("{culture}", artifact.culture)
-  .replace("{period}", artifact.period)
-  .replace("{description}", artifact.description.slice(0, 120) + "...");
+// Meta description: always says "replica", never implies the original is here.
+// Unknown values are left out, and it stays within ~160 characters.
+const descLead =
+  t("seo.artifact.descLead").replace("{title}", artifact.title).replace("{culture}", artifact.culture) +
+  (isKnown(artifact.period) ? `, ${artifact.period}` : "") +
+  ".";
+const descMuseum = isKnown(artifact.museum) ? t("seo.artifact.descMuseum").replace("{museum}", artifact.museum) : "";
+const desc3D = model ? t("seo.artifact.desc3D") : "";
+const description = [descLead + descMuseum + desc3D, descLead + desc3D, descLead].find((d) => d.length <= 160) ?? descLead;
+
+// Line under the title: makes clear the page shows a replica, and where the original is.
+const replicaLine =
+  t("artifact.replicaLine").replace("{culture}", artifact.culture) +
+  (isKnown(artifact.period) ? `, ${artifact.period}` : "") +
+  ".";
+const originalLine = [
+  isKnown(artifact.museum) ? t("artifact.originalHeld").replace("{museum}", artifact.museum) : "",
+  isKnown(artifact.location) ? t("artifact.originalProvenance").replace("{location}", artifact.location) : "",
+]
+  .filter(Boolean)
+  .join(" ");
 
 const alternateUrlPaths = getAlternateUrls("collection", artifact.slug);
 const imagePath = `/images/${artifact.image}`;
@@ -100,7 +115,7 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "ItemPage",
   ...(canonicalURL ? { "@id": `${canonicalURL}#page`, url: canonicalURL.toString() } : {}),
-  name: artifact.title,
+  name: t("artifact.stage.photoAlt").replace("{title}", artifact.title),
   inLanguage: lang,
   primaryImageOfPage: imageURL,
   mainEntity: {
@@ -132,8 +147,10 @@ const structuredData = {
         <h1 id="artifact-title" class="font-display text-v-36 leading-[1.05] sm:text-v-58 sm:leading-[1.02]">
           {artifact.title}
         </h1>
-        {subline && <p class="mt-3 text-v-17 text-v-muted">{subline}</p>}
-        <p class="mt-7 max-w-[62ch] text-v-19 leading-[1.7]">{artifact.description}</p>
+        <p class="mt-3 text-v-17 text-v-text">{replicaLine}</p>
+        {originalLine && <p class="mt-1 text-v-17 text-v-muted">{originalLine}</p>}
+        <h2 class="mt-9 font-display text-v-22">{t("artifact.aboutOriginal")}</h2>
+        <p class="mt-3 max-w-[62ch] text-v-19 leading-[1.7]">{artifact.description}</p>
       </div>
       <div class="lg:col-span-5">
         <ArtifactFicha artifact={artifact} experienceUrl={experienceUrl} t={t} />
