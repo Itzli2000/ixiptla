@@ -171,15 +171,17 @@ const pieceLinkText = model ? t('home.stage.open3D') : t('home.stage.openPiece')
     }
   }
 
-  /* The one orchestrated moment on the site: the spotlight turns on, then
-     the piece fades in. Nothing animates under reduced motion. */
+  /* The one orchestrated moment on the site: the spotlight turns on and the
+     piece is lit by it. The piece stays visible from the first paint (an
+     opacity fade from 0 held back LCP by about a second on mobile), it only
+     goes from dim to fully lit. Nothing animates under reduced motion. */
   @media (prefers-reduced-motion: no-preference) {
     .stage-light {
       animation: stage-light-on 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
     }
 
     .stage-object :global(.stage-piece) {
-      animation: stage-piece-in 300ms ease-out 200ms both;
+      animation: stage-piece-lit 300ms ease-out 200ms both;
     }
   }
 
@@ -190,9 +192,9 @@ const pieceLinkText = model ? t('home.stage.open3D') : t('home.stage.openPiece')
     }
   }
 
-  @keyframes stage-piece-in {
+  @keyframes stage-piece-lit {
     from {
-      opacity: 0;
+      filter: brightness(0.45);
     }
   }
 </style>
