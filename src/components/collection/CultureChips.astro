@@ -1,0 +1,74 @@
+---
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import type { Language } from "../../types";
+import type { ArtifactData } from "../../types/collection";
+import { getCultureFilterValue, normalizeCultureId } from "../../utils/cultures";
+
+interface Props {
+  artifacts: ArtifactData[];
+}
+
+const { artifacts } = Astro.props;
+const lang = getLangFromUrl(Astro.url) as Language;
+const t = useTranslations(lang);
+
+// Only cultures that have pieces, labelled in the page language.
+const cultures = [
+  ...new Map(
+    artifacts.map((artifact) => {
+      const id = normalizeCultureId(artifact.culture);
+      return [getCultureFilterValue(artifact.culture), id ? t(`collection.cultures.${id}`) : artifact.culture] as const;
+    })
+  ),
+].sort(([, a], [, b]) => a.localeCompare(b, lang));
+
+const chips = [["all", t("collection.cultures.all")] as const, ...cultures];
+---
+
+<div class="chips" role="group" aria-label={t("collection.filters.culture")} data-culture-chips>
+  {chips.map(([value, label]) => (
+    <button type="button" class="chip" data-culture-chip={value} aria-pressed={value === "all" ? "true" : "false"}>
+      {label}
+    </button>
+  ))}
+</div>
+
+<style>
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .chip {
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 1px solid var(--v-line-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--v-text);
+    font-family: var(--v-font-text);
+    font-size: var(--v-size-15);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color var(--v-duration-ui) ease,
+      color var(--v-duration-ui) ease;
+  }
+
+  .chip:hover {
+    background: var(--v-surface);
+  }
+
+  .chip[aria-pressed="true"] {
+    background: var(--v-text);
+    border-color: var(--v-text);
+    color: var(--v-bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chip {
+      transition: none;
+    }
+  }
+</style>
