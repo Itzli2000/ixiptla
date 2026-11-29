@@ -1,5 +1,54 @@
 # Changelog
 
+## [4.1.0] - 2026-11-29
+
+### Chores
+
+- **vercel**: deploy only main and develop (35b96f7)
+- remove Vitrina compat layer, dead components and museum claims in titles (425ff07)
+- **deps**: remove unused @codigo-obsidiana/design-tokens (acce5f6)
+- replace prepare-release script with global release-cli (9135868)
+- add origin notice and audit site honesty and curatorial data (0069333)
+
+### Bug Fixes
+
+- **nav**: give the transparent home nav the page background once the page scrolls (e1edab2)
+- **nav**: restore the hummingbird logo in the header and drawer (0404705)
+- QA findings (WebGL fallback, 404 language, hreflang, noindex, GSAP, a11y) (3137914)
+- make every text say replica, never imply original pieces (81a1d76)
+- **home**: light the stage piece instead of fading it from transparent (7adca4a)
+- add color-scheme meta to root redirect page to avoid a white flash on dark systems (f3021a7)
+- follow the system theme, accessible mobile drawer and touch targets (537f585)
+- self-host fonts, replace icon font, fix scroll motion and global a11y (2e54315)
+- **3d**: scope viewer keys, render on demand and drop i18n from the island (404ce55)
+- **collection**: correct filter labels, results count and empty-state reset (c7b731f)
+- let root redirect detect browser language before falling back to /es (e544751)
+
+### Features
+
+- **images**: render the four 3D pieces as consistent stage cut-outs (80939e4)
+- redesign the artifact page and 3D experience in the Vitrina style (f462f9e)
+- redesign About, Contact and 404 pages for Vitrina (9552f13)
+- **home**: redesign the home as a Vitrina stage and shelf (c9b7ae0)
+- redesign the collection page as a Vitrina wall of plates (3867ecb)
+- lay the Vitrina foundation (tokens, type, theme, shell) (d0788d9)
+- **contact**: send contact form through Web3Forms (4eb202b)
+- filter collection by ?culture&#x3D; param and restore culture links (94aa11d)
+
+### Documentation
+
+- keep the Ixiptla hummingbird logo in the Vitrina navigation spec (96f37f2)
+- list technical follow-ups for the Vitrina redesign (54a94ca)
+- correct primary button contrast in Vitrina spec (396ce00)
+- add Vitrina visual direction spec and mockup for the redesign (e21c0ae)
+- document release management flow with release-cli (ed4c6c5)
+
+### Performance
+
+- **models**: compress glb models with meshopt and webp textures (117fa16)
+- **home**: load the 3D demo only on click (68697ed)
+
+
 ## [4.0.0] - 2026-03-22
 
 ### Bug Fixes
