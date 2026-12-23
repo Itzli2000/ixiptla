@@ -74,6 +74,8 @@ Releases use the globally installed `release-cli` (dry run by default; `-x` exec
 release-cli release --type minor --issue-id IXIPTLA-<n> --base-branch <branch> -x
 ```
 
+When the release PR reaches `main`, a workflow creates the tag and the GitHub release.
+
 ## 📝 License
 
 The site's code and digital 3D models are by Ariel Molina. Ixiptla is a non-commercial educational project: the models were digitized from replicas acquired from INAH, and the original pieces are part of the cultural heritage of their country of origin (for Mexican pieces, the Nation's heritage under INAH's custody).

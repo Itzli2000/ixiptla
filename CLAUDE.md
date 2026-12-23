@@ -28,7 +28,7 @@ Releases use the globally installed `release-cli` (pnpm global, `~/Library/pnpm/
 
    It creates `release/<type>-<issueId>`, bumps `package.json`, updates `CHANGELOG.md`, commits `chore(release): ixiptla@<version>`, pushes and opens the PR to `main`.
 4. Merge the release PR to `main` (merge commit). Vercel deploys production (`ixiptla.com`).
-5. Create the GitHub release `vX.Y.Z` on the `main` merge commit, with notes generated from the previous tag, marked as latest (`release-cli` does not create tags or releases).
+5. `.github/workflows/release.yml` creates the tag and the GitHub release `vX.Y.Z` on that merge commit, with the notes from `CHANGELOG.md`. Do not create them by hand; if its run fails, fix it before the next merge to `main`. The logic is in `codigo-obsidiana/toolkit` (`release-on-main.yml`).
 
 Commits and PRs in this repo carry no AI attribution trailers.
 
