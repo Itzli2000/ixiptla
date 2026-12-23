@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.1.1] - 2026-12-23
+
+### CI
+
+- publish the tag and release when a new version reaches main (3c019fe)
+
+### Documentation
+
+- fix release-cli base branch in the release flow (97f2d31)
+
+
 ## [4.1.0] - 2026-11-29
 
 ### Chores
